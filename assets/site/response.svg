@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 48" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="ink">
+      <stop stop-color="#5aa1e1" stop-opacity=".25"/>
+      <stop offset=".24" stop-color="#2085d6" stop-opacity=".72"/>
+      <stop offset=".5" stop-color="#67a9da" stop-opacity=".28"/>
+      <stop offset=".76" stop-color="#2085d6" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#5aa1e1" stop-opacity=".25"/>
+    </linearGradient>
+  </defs>
+  <path stroke="#83b9eb" stroke-opacity=".28" stroke-dasharray="3 5" d="M0 24H1440"/>
+  <path stroke="url(#ink)" stroke-width="1.4" d="M0 24h220q10 0 18-2t15 2t17 0t14-3t16 3q12 11 19 0q10-23 18 0q9 35 18 0q9-43 18 0q9 32 18 0q9-25 18 0q9 19 18 0q9-14 18 0q9 10 18 0q9-7 18 0q9 5 18 0q9-3 18 0q10 2 25 0h334q48 0 68-3t40 3t40 0t40 0t40 0t40 0t40 0q20 4 40 0h216"/>
+  <path stroke="#78b6e4" stroke-opacity=".8" stroke-width="1.6" d="M944 24v-3m20 3v-7m20 7v-14m20 14V4m20 20V11m20 13v-8m20 8v-5m20 5v-13m20 13v-8m20 8v-4m20 4v-2"/>
+  <g fill="#78b6e4">
+    <circle cx="944" cy="21" r="2"/><circle cx="964" cy="17" r="2"/>
+    <circle cx="984" cy="10" r="2"/><circle cx="1004" cy="4" r="2"/>
+    <circle cx="1024" cy="11" r="2"/><circle cx="1044" cy="16" r="2"/>
+    <circle cx="1064" cy="19" r="2"/><circle cx="1084" cy="11" r="2"/>
+    <circle cx="1104" cy="16" r="2"/><circle cx="1124" cy="20" r="2"/>
+    <circle cx="1144" cy="22" r="2"/>
+  </g>
+</svg>

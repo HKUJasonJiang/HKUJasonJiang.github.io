@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SeFNO | Jun Jiang (Jason)</title>
+  <meta name="description" content="On a 50 Hz test grid, SeFNO retained a time-history R² of 0.932 after training at 20 Hz. We tested when this stability matters for seismic assessment.">
+  <link rel="icon" href="../assets/site/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/site/fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/site/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site/site.css">
+  <link rel="stylesheet" href="../assets/site/research.css">
+  <script src="../assets/site/site.js" defer></script>
+  <script src="../assets/site/research.js" defer></script>
+</head>
+<body class="subpage">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="scholar" viewBox="0 0 24 24"><path d="M1 9 12 3 23 9 12 15Z" fill="currentColor"/><path d="M5.5 12v5c3.8 3.1 9.2 3.1 13 0v-5M22 10v7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.1c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.96.11-.75.4-1.25.73-1.54-2.55-.29-5.24-1.27-5.24-5.68 0-1.25.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.42-2.69 5.38-5.26 5.67.42.36.78 1.06.78 2.14v3.1c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+    <symbol id="orcid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="currentColor" stroke="none"/><path stroke="white" d="M7 10v7M11 7.5h2.5a4.75 4.75 0 0 1 0 9.5H11Z"/><circle cx="7" cy="7" r="1.2" fill="white" stroke="none"/></symbol>
+    <symbol id="wechat" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M8.8 2C4.1 2 .5 5.1.5 9c0 2.2 1.2 4.1 3.1 5.4l-.9 2.8 3.2-1.7 2.4.5C7.8 11.1 12 7.7 17 8.1 16.5 4.6 13 2 8.8 2Z M16.4 9.2c4 0 7.1 2.6 7.1 5.9 0 1.8-1 3.4-2.7 4.6l.8 2.5-2.8-1.5c-5.3 1.4-9.5-1.8-9.5-5.6 0-3.3 3.2-5.9 7.1-5.9Z"/>
+      <g stroke="none" fill="white"><circle cx="6" cy="7" r="1.2"/><circle cx="11.5" cy="7" r="1.2"/><circle cx="14" cy="14" r="1"/><circle cx="19" cy="14" r="1"/></g>
+    </symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.5 20 12 6 20.5Z" fill="currentColor"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 4h5"/></symbol>
+    <symbol id="braces" viewBox="0 0 24 24"><path d="M9 3H7Q5 3 5 5v4q0 3-3 3 3 0 3 3v4q0 2 2 2h2M15 3h2q2 0 2 2v4q0 3 3 3-3 0-3 3v4q0 2-2 2h-2"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+  </svg>
+
+  <a class="skip" href="#content" data-zh="跳至主要内容">Skip to content</a>
+  <header>
+    <div class="container bar">
+      <a class="brand" href="../index.html#about">
+        <img src="../assets/site/mark.svg" width="46" height="38" alt="">
+        <span data-zh="江俊">Jun Jiang</span>
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="../index.html#about" data-zh="关于我">About</a>
+        <a aria-current="page" href="../index.html#map" data-zh="学术研究">Research</a>
+        <a href="../projects.html" data-zh="个人项目">Projects</a>
+        <a href="../index.html#experience" data-zh="个人经历">Experience</a>
+        <a href="../awards.html" data-zh="荣誉奖项">Awards</a>
+      </nav>
+      <button type="button" id="language" class="inline" lang="zh-Hans">
+        <svg aria-hidden="true"><use href="#globe"/></svg><span data-zh="English">中文</span>
+      </button>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="navigation">
+        <span class="sr-only" data-zh="导航菜单">Menu</span><span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="content"><article class="story container research">
+    <a class="inline more back-map" href="../index.html#map" data-return="seismic-fno"><svg aria-hidden="true"><use href="#up"/></svg><span data-zh="研究与项目">Research &amp; projects</span></a>
+    <div class="story-head with-cover">
+      <span class="ink-note featured"><span class="sr-only">Featured</span></span>
+      <button class="thumbnail paper-cover" type="button" aria-haspopup="dialog">
+    <span class="jacket" style="background-image:url('../content/2026_paper_sefno/images/seismic-fno-cover.jpg')"></span>
+    <img hidden src="../content/2026_paper_sefno/images/seismic-fno-first.jpg" alt="Computer-Aided Civil and Infrastructure Engineering · First page" data-alt-zh="Computer-Aided Civil and Infrastructure Engineering · 论文首页">
+    <span class="inline"><svg aria-hidden="true"><use href="#expand"/></svg><span data-zh="查看论文首页">View first page</span></span>
+  </button>
+      <div class="story-meta">
+        <div class="eyebrow"><span data-zh="研究主线">Main research</span> · SeFNO · 2026</div>
+        <h1>Beyond Fixed-Grid Accuracy: Fourier Neural Operator Surrogates for Deployment-Oriented Seismic Response Assessment</h1>
+        <p class="authors"><span class="author"><strong>Jun Jiang</strong></span>, <span class="author">Chao Dong</span>, <span class="author">Yixuan Ma</span>, <span class="author">Chen Xiong</span>, <span class="author">Xuguang Wang</span>, <span class="author">M. Shahria Alam</span></p>
+
+        <p class="venue">Computer-Aided Civil and Infrastructure Engineering (CACAIE)<span class="year">2026</span></p><a href="https://akaturk.com/journals/18144?lang=en" class="journal-stats">
+    <span>2025 <span data-zh="影响因子">Impact Factor</span> <b>9.2</b></span>
+    <span>SCIE · JCR <b>Q1</b></span>
+    <span><span data-zh="土木工程">Civil Engineering</span> <b>7/193</b></span>
+    <span><span data-zh="前 3.6%">Top 3.6%</span> <svg aria-hidden="true"><use href="#out"/></svg></span>
+  </a>
+        <div class="actions">
+    <a class="inline" href="https://doi.org/10.1016/j.cacaie.2026.100284"><svg aria-hidden="true"><use href="#paper"/></svg><span data-zh="原文">Paper</span></a>
+
+    <a class="inline" href="https://github.com/HKUJasonJiang/Seismic-FNO-Reproducibility"><svg aria-hidden="true"><use href="#github"/></svg><span data-zh="代码">Code</span></a>
+
+
+
+    <button type="button" class="inline cite" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#braces"/></svg>BibTeX</button>
+    <a class="inline" href="https://huggingface.co/datasets/JasonXF/SeFNO"><svg aria-hidden="true"><use href="#out"/></svg><span data-zh="数据集">Dataset</span></a><a class="inline" href="https://doi.org/10.2139/ssrn.7174081"><svg aria-hidden="true"><use href="#out"/></svg><span data-zh="预印本">Preprint</span></a>
+  </div><template class="citation">@article{jiang2026beyond,
+  title = {{Beyond Fixed-Grid Accuracy: Fourier Neural Operator Surrogates for Deployment-Oriented Seismic Response Assessment}},
+  author = {Jiang, Jun and Dong, Chao and Ma, Yixuan and Xiong, Chen and Wang, Xuguang and Alam, M. Shahria},
+  journal = {Computer-Aided Civil and Infrastructure Engineering},
+  volume = {52},
+  pages = {100284},
+  year = {2026},
+  doi = {10.1016/j.cacaie.2026.100284}
+}</template>
+      </div>
+
+    </div>
+    <p class="lead"><span data-zh="如果训练数据每秒采样 50 次，而现场传感器每秒采样 100 次或 200 次，模型还能准确预测屋顶的运动吗？">A model trained on 50 samples per second may encounter a sensor that records 100 or 200. Can it still predict how the roof will move?</span></p>
+    <div class="study-feature"><div class="wave-lab">
+        <div class="wave-head">
+          <h2><span data-zh="屋顶加速度">Roof acceleration</span> <small>m/s²</small></h2>
+          <div class="choices"><button type="button" data-quake="kobe" aria-pressed="true"><span data-zh="神户">Kobe</span> · 100 Hz</button><button type="button" data-quake="michoacan" aria-pressed="false"><span data-zh="米却肯">Michoacán</span> · 200 Hz</button><button type="button" data-quake="elcentro" aria-pressed="false"><span data-zh="埃尔森特罗">El Centro</span> · 50 Hz</button><button type="button" data-quake="sanfernando" aria-pressed="false"><span data-zh="圣费尔南多">San Fernando</span> · 50 Hz</button></div>
+        </div>
+        <div class="wave-axis">
+          <span>+5</span><span>0</span><span>−5</span>
+          <div class="traces">
+            <img data-trace="reference" src="../content/2026_paper_sefno/images/waves/wave-kobe-reference.svg" alt=""><img data-trace="transformer" src="../content/2026_paper_sefno/images/waves/wave-kobe-transformer.svg" alt=""><img data-trace="fno" src="../content/2026_paper_sefno/images/waves/wave-kobe-fno.svg" alt="">
+          </div>
+          <div class="time-axis"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>12 s</span></div>
+        </div>
+        <div class="wave-controls">
+          <button type="button" data-series="reference" aria-pressed="true" class="reference"><i></i><span data-zh="时程分析">NTHA</span>
+
+          </button><button type="button" data-series="transformer" aria-pressed="true" class="transformer"><i></i>Transformer
+            <b>R² <span data-scores="0.1748 0.0646 0.9521 0.8401">0.1748</span></b>
+          </button><button type="button" data-series="fno" aria-pressed="true" class="fno"><i></i>FNO-Large
+            <b>R² <span data-scores="0.9159 0.8160 0.9361 0.7210">0.9159</span></b>
+          </button>
+          <button type="button" class="full-time" aria-pressed="false"><span data-zh="完整 60 秒">Full 60 s</span></button>
+        </div>
+      </div>
+      <p class="feature-note"><span data-zh="切换地震记录，或点击图例显示和隐藏曲线，对比两种模型与非线性时程分析（NTHA）的结果。R² 按完整 60 秒计算。模型均在 50 Hz 下训练，高采样率记录的参考响应由 50 Hz 时程插值得到。">Switch records or toggle a curve to compare predictions with nonlinear time-history analysis (NTHA). R² covers the full 60 seconds. Both models trained at 50 Hz. The reference response is interpolated from 50 Hz for the higher-rate records.</span></p></div>
+    <div class="story-grid">
+      <aside>
+        <a href="#part-1"><span data-zh="结构动力学">Structural dynamics</span></a><a href="#part-2"><span data-zh="傅里叶算子">The Fourier operator</span></a><a href="#part-3"><span data-zh="仿真数据">Simulation data</span></a><a href="#part-4"><span data-zh="模型选择">Model selection</span></a><a href="#part-5"><span data-zh="响应重建">Reconstructing motion</span></a><a href="#part-6"><span data-zh="采样率与数据稀缺">Sampling and scarcity</span></a><a href="#part-7"><span data-zh="设备需求筛查">Equipment screening</span></a><a href="#part-8"><span data-zh="局限与下一步">Limits and next steps</span></a>
+      </aside>
+      <div class="story-body">
+        <section id="part-1">
+          <h2><span data-zh="从地震动到屋顶加速度">From ground motion to roof acceleration</span></h2>
+          <p><span data-zh="在非线性时程分析中，每个时间步都要满足惯性力、阻尼力、恢复力与地震作用之间的平衡。结构屈服后，恢复力取决于加载历史。求解器反复更新刚度和位移，直至残差足够小，再进入下一时间步。">In a nonlinear time-history analysis, the mass, damping and restoring forces must balance the earthquake load at each time step. As the building yields, the restoring force depends on its loading history. The solver updates the stiffness and displacement until the residual is small enough, then advances to the next step.</span></p><p><span data-zh="对成千上万条记录重复这一过程，计算代价很高。我们训练代理模型，以完整的地面加速度时程为输入，一次前向计算得到屋顶加速度时程。">Repeating that sequence for thousands of records is expensive. We trained a surrogate to take the full ground-acceleration history as input and predict the roof-acceleration history in one pass.</span></p>
+          <figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_sefno/images/fig-141.webp" width="1566" height="568" style="aspect-ratio: auto 1566/568" data-alt-zh="结构模拟中的楼层集中质量、恢复力模型与层间位移角阈值。" alt="The floor masses, restoring-force model and drift thresholds used to simulate building response." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="结构模拟中的楼层集中质量、恢复力模型与层间位移角阈值。">The floor masses, restoring-force model and drift thresholds used to simulate building response.</span></figcaption>
+  </figure>
+        </section>
+<section id="part-2">
+          <h2><span data-zh="从杜哈梅积分到傅里叶神经算子">What Duhamel’s integral suggests</span></h2>
+          <p><span data-zh="在线弹性结构中，每个振型的响应由此前荷载的作用累积而成。杜哈梅积分把这个过程写成荷载与该振型脉冲响应的卷积。傅里叶神经算子（FNO）也执行卷积，卷积核则由数据在隐空间中学习得到。">For a linear elastic structure, each vibration mode responds to the accumulated effect of earlier loads. Duhamel’s integral expresses that response as a convolution with the mode’s impulse response. A Fourier neural operator (FNO) also performs a convolution, with a kernel learned from data in a latent space.</span></p><p><span data-zh="网络把特征变换到频域，处理保留的频率模态，再变换回时域。每一层还包含局部线性分支和非线性激活。卷积形式上的联系解释了架构的选择，非线性行为仍需依靠仿真样本学习。">The network transforms features into the frequency domain, mixes a limited number of modes and transforms the result back. A local linear branch and a nonlinear activation complete each layer. The analogy explains the architecture. The network still has to learn nonlinear behavior from simulations.</span></p>
+          <div class="equation">
+      <div><span><span data-zh="模态位移">Modal displacement</span></span>
+      <math display="block"><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo>
+        <msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mrow><msub><mi>h</mi><mi>i</mi></msub><mo>(</mo><mi>t</mi><mo>−</mo><mi>τ</mi><mo>)</mo></mrow>
+        <mrow><msub><mi>p</mi><mi>i</mi></msub><mo>(</mo><mi>τ</mi><mo>)</mo></mrow><mspace width=".15em"/><mi mathvariant="normal">d</mi><mi>τ</mi></math></div>
+      <div><span><span data-zh="学习得到的卷积">Learned convolution</span></span>
+      <math display="block"><mrow><mo>(</mo><msub><mi>K</mi><mi>ϕ</mi></msub><mi>v</mi><mo>)</mo><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo>
+        <msub><mo>∫</mo><mi>D</mi></msub><mrow><msub><mi>κ</mi><mi>ϕ</mi></msub><mo>(</mo><mi>t</mi><mo>−</mo><mi>τ</mi><mo>)</mo></mrow>
+        <mrow><mi>v</mi><mo>(</mo><mi>τ</mi><mo>)</mo></mrow><mspace width=".15em"/><mi mathvariant="normal">d</mi><mi>τ</mi></math></div>
+      </div>
+<figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_sefno/images/fno-model.jpg" width="1880" height="613" style="aspect-ratio: auto 1880/613" data-alt-zh="提升层 P 将信号映射到特征通道，多个傅里叶层处理完整时程，最后由 Q 投影为加速度。" alt="The lifting layer P maps the signal into feature channels. Stacked Fourier layers process the history before Q projects it back to acceleration." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="提升层 P 将信号映射到特征通道，多个傅里叶层处理完整时程，最后由 Q 投影为加速度。">The lifting layer P maps the signal into feature channels. Stacked Fourier layers process the history before Q projects it back to acceleration.</span></figcaption>
+  </figure>
+        </section>
+<section id="part-3">
+          <h2><span data-zh="3,474 条记录、57 个调幅系数与六类建筑">3,474 records, 57 scales and six buildings</span></h2>
+          <p><span data-zh="我们将 K-NET 地震动统一为 50 Hz、60 秒的时程，每条记录按 57 个系数调幅，每种结构对应 198,018 组输入。测试集单独保留 474 条原始记录，同一记录的所有调幅版本都划入同一子集。">We standardized K-NET records to 60 seconds at 50 Hz and applied 57 amplitude factors to each record. This produced 198,018 inputs per structural model. We held out 474 original records for testing and kept every scaled version of a record in the same split.</span></p><p><span data-zh="六类钢筋混凝土结构包括 2、6、10 层框架及 10、14、17 层框架剪力墙结构。每类结构分别训练代理模型，以六层框架作为基准。">Our six reinforced-concrete structures include 2-, 6- and 10-story frames and 10-, 14- and 17-story frame–wall buildings. We trained a separate surrogate for each structure and used the six-story frame as the reference benchmark.</span></p>
+          <figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_sefno/images/fig-140.webp" width="1570" height="654" style="aspect-ratio: auto 1570/654" data-alt-zh="地震动预处理流程，以及所选 K-NET 记录的加速度反应谱分布。" alt="Ground-motion processing and the spread of acceleration response spectra across the selected K-NET records." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="地震动预处理流程，以及所选 K-NET 记录的加速度反应谱分布。">Ground-motion processing and the spread of acceleration response spectra across the selected K-NET records.</span></figcaption>
+  </figure>
+        </section>
+<section id="part-4">
+          <h2><span data-zh="模型需要保留多少频率？">Which frequencies should the model keep?</span></h2>
+          <p><span data-zh="我们分别改变保留的傅里叶模态数、通道宽度和网络深度。增加保留模态数对加速度预测精度的影响最大。FNO-Large 采用 512 个模态、64 个通道和 8 层网络，参数量为 851 万。综合计算开销与精度，我们选择了这一配置，作为对照的 FNO-Huge 则有约 1.01 亿个参数。">We varied the number of Fourier modes, channel width and depth. Retaining more modes had the largest effect on acceleration accuracy. FNO-Large uses 512 modes, 64 channels and eight layers. Its 8.51 million parameters made it a practical choice compared with the 101.33 million in FNO-Huge.</span></p>
+          <div class="gallery">
+      <div class="choices"><button type="button" aria-pressed="true"><span data-zh="模型架构">Architecture</span></button><button type="button" aria-pressed="false"><span data-zh="收敛">Convergence</span></button><button type="button" aria-pressed="false"><span data-zh="模型参数">Parameters</span></button></div>
+      <div class="panel" ><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_sefno/images/fig-145.webp" width="2048" height="512" style="aspect-ratio: auto 2048/512" data-alt-zh="傅里叶神经算子的三项架构选择。" alt="Three architectural choices for the Fourier neural operator." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="傅里叶神经算子的三项架构选择。">Three architectural choices for the Fourier neural operator.</span></figcaption>
+  </figure></div><div class="panel" hidden><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_sefno/images/fig-143.webp" width="1908" height="756" style="aspect-ratio: auto 1908/756" data-alt-zh="六层框架上的参数敏感性与收敛过程。" alt="Parameter sensitivity and convergence on the six-story frame." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="六层框架上的参数敏感性与收敛过程。">Parameter sensitivity and convergence on the six-story frame.</span></figcaption>
+  </figure></div><div class="panel" hidden><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_sefno/images/fig-144.webp" width="1928" height="908" style="aspect-ratio: auto 1928/908" data-alt-zh="六层框架上的模型规模、预测精度与每轮训练耗时。" alt="Model size, accuracy and training time per epoch on the six-story frame." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="六层框架上的模型规模、预测精度与每轮训练耗时。">Model size, accuracy and training time per epoch on the six-story frame.</span></figcaption>
+  </figure></div>
+    </div>
+        </section>
+<section id="part-5">
+          <h2><span data-zh="从时程、频谱和楼层反应谱检验预测">A time history can hide a spectral error</span></h2>
+          <p><span data-zh="我们在五种损伤状态下对比预测与仿真的加速度时程。放大波峰附近的短时段，可以看出峰值出现时刻的偏差。傅里叶幅值谱揭示误差集中在哪些频率，楼层反应谱进一步反映这些偏差对不同自振周期设备的影响。">We compared the predicted and simulated acceleration histories across five damage states. A short window around a peak makes a timing error easy to spot. The Fourier amplitude spectrum shows which frequencies contribute to the discrepancy. The floor response spectrum shows how that discrepancy affects equipment with different natural periods.</span></p>
+          <div class="gallery">
+      <div class="choices"><button type="button" aria-pressed="true"><span data-zh="响应时程">Time histories</span></button><button type="button" aria-pressed="false"><span data-zh="严重损伤">Severe damage</span></button><button type="button" aria-pressed="false"><span data-zh="傅里叶谱">Fourier spectra</span></button><button type="button" aria-pressed="false"><span data-zh="楼层反应谱">Floor spectra</span></button></div>
+      <div class="panel" ><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_sefno/images/fig-147.webp" width="1694" height="1648" style="aspect-ratio: auto 1694/1648" data-alt-zh="从无损、轻微到中等损伤的三个样本，右侧放大波峰附近的短时段。" alt="The first three examples cover no damage, slight damage and moderate damage. Insets show short intervals near peaks." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="从无损、轻微到中等损伤的三个样本，右侧放大波峰附近的短时段。">The first three examples cover no damage, slight damage and moderate damage. Insets show short intervals near peaks.</span></figcaption>
+  </figure></div><div class="panel" hidden><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_sefno/images/fig-148.webp" width="1706" height="1100" style="aspect-ratio: auto 1706/1100" data-alt-zh="严重损伤和完全破坏状态下的两个样本。" alt="The remaining examples cover extensive and complete damage." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="严重损伤和完全破坏状态下的两个样本。">The remaining examples cover extensive and complete damage.</span></figcaption>
+  </figure></div><div class="panel" hidden><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_sefno/images/fig-146.webp" width="1718" height="944" style="aspect-ratio: auto 1718/944" data-alt-zh="频谱中的高频幅值能揭示时程中难以分辨的模型差异。" alt="The high-frequency amplitudes reveal differences between models that are hard to see in the time histories." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="频谱中的高频幅值能揭示时程中难以分辨的模型差异。">The high-frequency amplitudes reveal differences between models that are hard to see in the time histories.</span></figcaption>
+  </figure></div><div class="panel" hidden><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_sefno/images/fig-149.webp" width="1666" height="556" style="aspect-ratio: auto 1666/556" data-alt-zh="谱加速度峰值所在的周期决定了哪些设备受到更强的激励。" alt="The periods at which spectral acceleration peaks determine which equipment is most strongly excited." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="谱加速度峰值所在的周期决定了哪些设备受到更强的激励。">The periods at which spectral acceleration peaks determine which equipment is most strongly excited.</span></figcaption>
+  </figure></div>
+    </div>
+        </section>
+<section id="part-6">
+          <h2><span data-zh="改变采样率，模型排名也随之变化">When the sampling rate changes, the ranking changes</span></h2>
+          <p><span data-zh="在固定 50 Hz 基准上，BiLSTM 和 Transformer 的逐点精度都高于 FNO-Large。BiLSTM 的峰值显存为 15.61 GiB，训练耗时 7.51 小时。FNO-Large 分别为 3.30 GiB 和 2.16 小时。后续迁移实验重点比较 Transformer 与 FNO-Large。">On the fixed 50 Hz benchmark, BiLSTM and Transformer were more accurate point by point than FNO-Large. BiLSTM required 15.61 GiB of peak GPU memory and 7.51 hours to train. FNO-Large used 3.30 GiB and 2.16 hours. We carried Transformer and FNO-Large into the transfer tests.</span></p><p><span data-zh="在下方保持测试网格为 50 Hz，切换训练采样率。用 20 Hz 训练时，FNO-Large 的时程 R² 仍为 0.9319，Transformer 的分数降至零以下。在另一项实验中，同时减少地震动种类和调幅覆盖，将训练集缩至 360 个样本时，两者的 R² 分别为 0.6520 和 0.2738。">Keep the test grid at 50 Hz and change the training rate below. At 20 Hz, FNO-Large retained a time-history R² of 0.9319. The Transformer score fell below zero. In a separate test with just 360 training samples, reducing both record diversity and amplitude coverage gave R² values of 0.6520 and 0.2738 respectively.</span></p>
+          <div class="transfer">
+        <div class="transfer-head"><strong><span data-zh="训练采样率">Training rate</span></strong>
+          <div class="choices"><button type="button" aria-pressed="true">20 Hz</button><button type="button" aria-pressed="false">25 Hz</button><button type="button" aria-pressed="false">50 Hz</button></div>
+          <span><span data-zh="测试采样率 · 50 Hz">Test rate · 50 Hz</span></span>
+        </div>
+        <div aria-live="polite"><div class="transfer-row">
+          <span>FNO-Large</span><div><i></i></div>
+          <strong data-results="0.9319 0.9374 0.9423">0.9319</strong></div><div class="transfer-row">
+          <span>Transformer</span><div><i></i></div>
+          <strong data-results="−0.5242 −0.3486 0.9727">−0.5242</strong></div>
+        </div>
+        <small><span data-zh="六层框架加速度时程的 R²，竖线表示零点。">Time-history R² on the six-story frame. The vertical line marks zero.</span></small>
+      </div>
+<div class="gallery">
+      <div class="choices"><button type="button" aria-pressed="true"><span data-zh="跨采样率与数据稀缺">Transfer &amp; scarcity</span></button><button type="button" aria-pressed="false"><span data-zh="50 Hz 基准">50 Hz benchmark</span></button><button type="button" aria-pressed="false"><span data-zh="六类结构">Six structures</span></button></div>
+      <div class="panel" ><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_sefno/images/fno-scarcity.jpg" width="1600" height="520" style="aspect-ratio: auto 1600/520" data-alt-zh="左图减少调幅系数、地震动种类或两者同时减少。右图改变训练采样率。" alt="The left panel reduces the amplitude factors, ground-motion diversity or both. The right panel changes the training grid." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="左图减少调幅系数、地震动种类或两者同时减少。右图改变训练采样率。">The left panel reduces the amplitude factors, ground-motion diversity or both. The right panel changes the training grid.</span></figcaption>
+  </figure></div><div class="panel" hidden><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_sefno/images/fig-150.webp" width="1898" height="1172" style="aspect-ratio: auto 1898/1172" data-alt-zh="同一六层框架上六种模型的精度、训练时间和峰值显存。" alt="Comparison of six models on the same six-story frame, with the training time and peak memory of each model." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="同一六层框架上六种模型的精度、训练时间和峰值显存。">Comparison of six models on the same six-story frame, with the training time and peak memory of each model.</span></figcaption>
+  </figure></div><div class="panel" hidden><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_sefno/images/fig-154.webp" width="812" height="694" style="aspect-ratio: auto 812/694" data-alt-zh="对六类建筑分别训练模型，每组柱状图表示时程和峰值加速度的预测精度。" alt="The six building models are trained separately. Each pair of bars compares time-history and peak acceleration accuracy." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="对六类建筑分别训练模型，每组柱状图表示时程和峰值加速度的预测精度。">The six building models are trained separately. Each pair of bars compares time-history and peak acceleration accuracy.</span></figcaption>
+  </figure></div>
+    </div>
+        </section>
+<section id="part-7">
+          <h2><span data-zh="从楼层运动到设备响应">What the motion means for equipment</span></h2>
+          <p><span data-zh="面对同一段楼层运动，医院冷水机组与数据中心电池架的响应可能不同。我们用楼层峰值加速度结合 FEMA P-58 易损性曲线筛查构件类别，计算加速度超过给定阈值的累计时长，再用楼层反应谱识别敏感设备周期。">A hospital chiller and a data-center battery rack respond differently to the same floor motion. We used peak floor acceleration with FEMA P-58 fragilities to screen component classes, measured how long acceleration stayed above a threshold and used floor response spectra to identify sensitive equipment periods.</span></p><p><span data-zh="单看峰值，无法知道强振动持续了多久，也无法判断哪些周期的设备受到的激励最强。完整的加速度时程可以支持这两项分析。">A peak alone cannot tell us how long shaking persists or which equipment periods are most strongly excited. The full acceleration history supplies both pieces of information.</span></p>
+          <div class="gallery">
+      <div class="choices"><button type="button" aria-pressed="true"><span data-zh="需求筛查">Screening</span></button><button type="button" aria-pressed="false"><span data-zh="构件示例">Components</span></button></div>
+      <div class="panel" ><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_sefno/images/fig-156.webp" width="1548" height="688" style="aspect-ratio: auto 1548/688" data-alt-zh="加速度超限时长与设备周期筛查。" alt="Acceleration exceedance duration and equipment-period screening." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="加速度超限时长与设备周期筛查。">Acceleration exceedance duration and equipment-period screening.</span></figcaption>
+  </figure></div><div class="panel" hidden><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_sefno/images/fig-155.webp" width="1586" height="580" style="aspect-ratio: auto 1586/580" data-alt-zh="医院和数据中心中对加速度敏感的构件示例。" alt="Examples of acceleration-sensitive components in hospitals and data centers." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="医院和数据中心中对加速度敏感的构件示例。">Examples of acceleration-sensitive components in hospitals and data centers.</span></figcaption>
+  </figure></div>
+    </div>
+        </section>
+<section id="part-8">
+          <h2><span data-zh="从屋顶走向多楼层预测">Beyond a single roof</span></h2>
+          <p><span data-zh="最大加速度或层间位移角可能出现在屋顶以下。单独预测屋顶响应无法定位结构损伤，而且每栋建筑仍需独立训练模型。下一步是用共享模型查询不同楼层的响应，并联合评估结构与非结构构件的地震需求。">The largest acceleration or drift may occur below the roof. A roof-only prediction therefore cannot locate structural damage, and each building still needs its own trained model. Our next step is to query multiple floors in a shared model and assess structural and nonstructural demands together.</span></p>
+
+        </section>
+      </div>
+    </div>
+    <div class="related">
+      <a href="synurbansat.html"><small><span data-zh="← 上一项">← Previous</span></small>SynUrbanSAT</a>
+      <span></span>
+    </div>
+  </article></main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year">2026</span> <span data-zh="江俊">Jun Jiang</span></span>
+      <a class="inline" href="mailto:jasonjiang@connect.hku.hk"><svg aria-hidden="true"><use href="#mail"/></svg>jasonjiang@connect.hku.hk</a>
+      <a class="inline top" href="#content"><span data-zh="回到顶部">Back to top</span><svg aria-hidden="true"><use href="#up"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="popup" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button type="button" class="close" autofocus><svg aria-hidden="true"><use href="#close"/></svg><span class="sr-only" data-zh="关闭">Close</span></button>
+    </div>
+    <img id="preview" alt="" hidden>
+    <div id="cover-preview" hidden></div>
+    <a id="original" class="more" target="_blank" rel="noopener" data-zh="查看原图 ↗" hidden>Open full-size image ↗</a>
+    <div id="reference" hidden>
+      <pre><code></code></pre>
+      <button class="inline" id="copy-citation" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite"></span></button>
+    </div>
+  </dialog>
+</body>
+</html>

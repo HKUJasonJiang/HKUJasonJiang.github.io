@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartSZ | Jun Jiang (Jason)</title>
+  <meta name="description" content="SmartSZ connects BIM, live vibration sensors and earthquake damage simulations for 2,976 buildings in Shenzhen. An AI agent embedded in Unreal Engine retrieves records and turns natural language into scene commands.">
+  <link rel="icon" href="../assets/site/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/site/fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/site/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site/site.css">
+  <link rel="stylesheet" href="../assets/site/research.css">
+  <script src="../assets/site/site.js" defer></script>
+  <script src="../assets/site/research.js" defer></script>
+</head>
+<body class="subpage">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="scholar" viewBox="0 0 24 24"><path d="M1 9 12 3 23 9 12 15Z" fill="currentColor"/><path d="M5.5 12v5c3.8 3.1 9.2 3.1 13 0v-5M22 10v7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.1c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.96.11-.75.4-1.25.73-1.54-2.55-.29-5.24-1.27-5.24-5.68 0-1.25.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.42-2.69 5.38-5.26 5.67.42.36.78 1.06.78 2.14v3.1c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+    <symbol id="orcid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="currentColor" stroke="none"/><path stroke="white" d="M7 10v7M11 7.5h2.5a4.75 4.75 0 0 1 0 9.5H11Z"/><circle cx="7" cy="7" r="1.2" fill="white" stroke="none"/></symbol>
+    <symbol id="wechat" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M8.8 2C4.1 2 .5 5.1.5 9c0 2.2 1.2 4.1 3.1 5.4l-.9 2.8 3.2-1.7 2.4.5C7.8 11.1 12 7.7 17 8.1 16.5 4.6 13 2 8.8 2Z M16.4 9.2c4 0 7.1 2.6 7.1 5.9 0 1.8-1 3.4-2.7 4.6l.8 2.5-2.8-1.5c-5.3 1.4-9.5-1.8-9.5-5.6 0-3.3 3.2-5.9 7.1-5.9Z"/>
+      <g stroke="none" fill="white"><circle cx="6" cy="7" r="1.2"/><circle cx="11.5" cy="7" r="1.2"/><circle cx="14" cy="14" r="1"/><circle cx="19" cy="14" r="1"/></g>
+    </symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.5 20 12 6 20.5Z" fill="currentColor"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 4h5"/></symbol>
+    <symbol id="braces" viewBox="0 0 24 24"><path d="M9 3H7Q5 3 5 5v4q0 3-3 3 3 0 3 3v4q0 2 2 2h2M15 3h2q2 0 2 2v4q0 3 3 3-3 0-3 3v4q0 2-2 2h-2"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+  </svg>
+
+  <a class="skip" href="#content" data-zh="跳至主要内容">Skip to content</a>
+  <header>
+    <div class="container bar">
+      <a class="brand" href="../index.html#about">
+        <img src="../assets/site/mark.svg" width="46" height="38" alt="">
+        <span data-zh="江俊">Jun Jiang</span>
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="../index.html#about" data-zh="关于我">About</a>
+        <a href="../index.html#map" data-zh="学术研究">Research</a>
+        <a aria-current="page" href="../projects.html" data-zh="个人项目">Projects</a>
+        <a href="../index.html#experience" data-zh="个人经历">Experience</a>
+        <a href="../awards.html" data-zh="荣誉奖项">Awards</a>
+      </nav>
+      <button type="button" id="language" class="inline" lang="zh-Hans">
+        <svg aria-hidden="true"><use href="#globe"/></svg><span data-zh="English">中文</span>
+      </button>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="navigation">
+        <span class="sr-only" data-zh="导航菜单">Menu</span><span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="content"><article class="story container project">
+    <a class="inline more back-map" href="../index.html#map" data-return="smartsz"><svg aria-hidden="true"><use href="#up"/></svg><span data-zh="研究与项目">Research &amp; projects</span></a>
+    <div class="story-head ">
+      <span class="ink-note featured"><span class="sr-only">Featured</span></span>
+
+      <div class="story-meta">
+        <div class="eyebrow"><span data-zh="个人项目">Projects</span> · SmartSZ <span class="engine-label">[Unreal Engine]</span> <span class="engine-label">[BIM]</span> <span class="engine-label">[Physics Simulation]</span> <span class="engine-label">[LLM]</span> <span class="engine-label">[MCP]</span> · 2024</div>
+        <h1><span data-zh="智慧与韧性城市中的内嵌 AI 智能体">Smart and resilient cities with embedded AI agents</span></h1>
+
+
+
+        <div class="actions">
+
+
+
+    <a class="inline" href="https://www.bilibili.com/video/BV1Dr421T78Z/"><svg aria-hidden="true"><use href="#out"/></svg><span data-zh="教程 · 电子沙盘与大语言模型">Tutorials · Maps and LLMs</span></a>
+    <a class="inline" href="https://www.bilibili.com/video/BV1jf421z71N/"><svg aria-hidden="true"><use href="#play"/></svg><span data-zh="B 站完整演示">Full demo on Bilibili</span></a>
+
+
+    <a class="inline" href="https://www.bilibili.com/video/BV1i4421U7bR/"><svg aria-hidden="true"><use href="#out"/></svg><span data-zh="大模型接入讲解">LLM integration</span></a><a class="inline" href="https://space.bilibili.com/33311352?spm_id_from=333.1007.0.0"><svg aria-hidden="true"><use href="#out"/></svg><span data-zh="B 站主页">Bilibili channel</span></a>
+  </div>
+      </div>
+      <button type="button" class="thumbnail story-photo" aria-haspopup="dialog">
+    <span class="split-cover" data-project="SmartSZ">
+    <span style="--focus:57%;--bleed:5%"><img src="../content/2024_project_smartsz/images/ue-smart-4.webp" alt="Campus walkthrough" data-alt-zh="校园漫游" draggable="false" loading="lazy"></span><span style="--focus:51%;--bleed:6%"><img src="../content/2024_project_smartsz/images/region-10499.webp" alt="Regional seismic damage" data-alt-zh="区域震害模拟" draggable="false" loading="lazy"></span>
+  </span>
+    <svg aria-hidden="true"><use href="#expand"/></svg>
+  </button>
+    </div>
+    <p class="lead"><span data-zh="以深圳大学粤海校区及周边片区为场景，整合 BIM 与在线振动传感器数据，支持 2,976 栋建筑的区域震害模拟。内嵌在虚幻引擎中的 AI 智能体可以检索资料、理解指令并控制场景。">SmartSZ connects BIM, live vibration sensors and earthquake damage simulations for 2,976 buildings in Shenzhen. An AI agent embedded in Unreal Engine retrieves records and turns natural language into scene commands.</span></p>
+
+    <div class="story-grid">
+      <aside>
+        <a href="#part-1"><span data-zh="从城市到校园">From the city to the campus</span></a><a href="#part-2"><span data-zh="内嵌 AI 智能体">Embedded AI</span></a><a href="#part-3"><span data-zh="区域震害模拟">Regional damage</span></a><a href="#part-4"><span data-zh="振动监测">Vibration monitoring</span></a>
+      </aside>
+      <div class="story-body">
+        <section id="part-1">
+          <h2><span data-zh="从城市到校园">From the city to the campus</span></h2>
+          <p><span data-zh="从深圳地铁线网出发，沿线路定位到深圳大学粤海校区，查看周边的兴趣点。进入校园后，可以切换到第三人称视角，沿着校园道路步行探索。">Start with Shenzhen’s metro network, follow a line to the Yuehai campus and select a nearby point of interest. At street level, you can switch to a third-person view and walk through the campus.</span></p>
+          <figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2024_project_smartsz/images/ue-smart-2.webp" width="1600" height="900" style="aspect-ratio: auto 1600/900" data-alt-zh="深圳城市地图与可选取的兴趣点。" alt="Shenzhen with selectable places of interest." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="深圳城市地图与可选取的兴趣点。">Shenzhen with selectable places of interest.</span></figcaption>
+  </figure>
+<figure class="project-demo">
+        <video controls playsinline preload="none" poster="../content/2024_project_smartsz/images/ue-smart-1.webp" src="../content/2024_project_smartsz/videos/ue-smart.mp4" aria-describedby="demo-caption"></video>
+        <figcaption id="demo-caption"><span data-zh="浏览深圳的交通线路与地图图层。">Exploring transit routes and map layers in Shenzhen.</span> <a href="../content/2024_project_smartsz/videos/ue-smart.mp4"><span data-zh="打开视频">Open video</span> ↗</a></figcaption>
+      </figure>
+<figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2024_project_smartsz/images/ue-smart-4.webp" width="1600" height="900" style="aspect-ratio: auto 1600/900" data-alt-zh="地面视角下的深圳大学。" alt="Exploring Shenzhen University at ground level." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="地面视角下的深圳大学。">Exploring Shenzhen University at ground level.</span></figcaption>
+  </figure>
+        </section>
+<section id="part-2">
+          <h2><span data-zh="虚幻引擎中的内嵌 AI 智能体">An AI agent embedded in Unreal Engine</span></h2>
+          <p><span data-zh="2024 年 7 月，我用 LangChain 和 LangGraph 在城市沙盘中嵌入了 AI 智能体。它可以根据用户意图直接回答问题、通过检索增强生成（RAG）查询校园资料，或向虚幻引擎发送自定义指令。">In July 2024, I used LangChain and LangGraph to embed an AI agent in the city model. The agent can answer questions, retrieve campus records using retrieval-augmented generation (RAG), or send custom commands to Unreal Engine.</span></p><p><span data-zh="输入“介绍一下深大”，系统会直接对话。问“深大有多少师生”，系统会检索校园资料并给出出处。输入“打开设置”，虚幻引擎就会执行对应操作。">“Tell me about Shenzhen University” starts a conversation. “How many students and staff are there?” retrieves campus records and cites the source. “Open settings” runs a command in Unreal Engine without leaving the chat.</span></p>
+          <figure class="project-demo">
+        <video controls playsinline preload="none" poster="../content/2024_project_smartsz/images/ue-smart-3.webp" src="../content/2024_project_smartsz/videos/llm-control.mp4" aria-describedby="demo-caption-2"></video>
+        <figcaption id="demo-caption-2"><span data-zh="2024 年 7 月的原型演示，展示校园问答、资料检索和指令执行。">Campus questions, document retrieval and commands in the July 2024 prototype.</span> <a href="../content/2024_project_smartsz/videos/llm-control.mp4"><span data-zh="打开视频">Open video</span> ↗</a></figcaption>
+      </figure>
+        </section>
+<section id="part-3">
+          <h2><span data-zh="2,976 栋建筑的区域震害模拟">Simulating earthquake damage across 2,976 buildings</span></h2>
+          <p><span data-zh="给定一条地震动记录，SmartSZ 可以接入多自由度（MDOF）模型计算建筑响应，也可以调用 Seismic Transformer 等代理模型进行估计。系统按模拟得到的震害等级为每栋建筑着色，并统计五个等级对应的建筑数量。">For each input ground motion, SmartSZ can compute building responses with a multi-degree-of-freedom (MDOF) model or estimate them with a trained surrogate such as Seismic Transformer. The map colors each building by its simulated damage state and counts the buildings in each of five categories.</span></p><p><span data-zh="切换地震动记录，可以对比不同情景下的震害分布。绿色表示无损伤，黄色为轻微，橙色为中等，红色为严重，黑色为倒塌。">Select a ground motion record to compare scenarios. Green denotes no damage, yellow slight damage, orange moderate damage, red severe damage and black collapse.</span></p>
+          <div class="gallery">
+      <div class="choices"><button type="button" aria-pressed="true"><span data-zh="地震动 10499">GM 10499</span></button><button type="button" aria-pressed="false"><span data-zh="地震动 141382">GM 141382</span></button><button type="button" aria-pressed="false"><span data-zh="地震动 100773 · 三维">GM 100773 · 3D</span></button><button type="button" aria-pressed="false"><span data-zh="地震动 100773 · 俯视">GM 100773 · Map</span></button></div>
+      <div class="panel" ><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2024_project_smartsz/images/region-10499.webp" width="2560" height="1440" style="aspect-ratio: auto 2560/1440" data-alt-zh="2,976 栋建筑中，2,763 栋无损伤，213 栋轻微损伤。" alt="Of 2,976 buildings, 2,763 show no damage and 213 show slight damage." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="2,976 栋建筑中，2,763 栋无损伤，213 栋轻微损伤。">Of 2,976 buildings, 2,763 show no damage and 213 show slight damage.</span></figcaption>
+  </figure></div><div class="panel" hidden><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2024_project_smartsz/images/region-141382.webp" width="2560" height="1440" style="aspect-ratio: auto 2560/1440" data-alt-zh="620 栋无损伤，2,145 栋轻微损伤，211 栋中等损伤。" alt="The map shows 620 buildings with no damage, 2,145 with slight damage and 211 with moderate damage." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="620 栋无损伤，2,145 栋轻微损伤，211 栋中等损伤。">The map shows 620 buildings with no damage, 2,145 with slight damage and 211 with moderate damage.</span></figcaption>
+  </figure></div><div class="panel" hidden><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2024_project_smartsz/images/region-100773.webp" width="2560" height="1440" style="aspect-ratio: auto 2560/1440" data-alt-zh="该情景模拟得到 2,806 栋严重损伤、170 栋倒塌。" alt="This simulation puts 2,806 buildings in the severe damage category and 170 in the collapse category." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="该情景模拟得到 2,806 栋严重损伤、170 栋倒塌。">This simulation puts 2,806 buildings in the severe damage category and 170 in the collapse category.</span></figcaption>
+  </figure></div><div class="panel" hidden><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2024_project_smartsz/images/map-100773.webp" width="2560" height="1440" style="aspect-ratio: auto 2560/1440" data-alt-zh="同一条地震动记录下的区域俯视图，展示不同街区的模拟震害分布。" alt="A wider view of the same ground motion shows the distribution of simulated damage across the district." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="同一条地震动记录下的区域俯视图，展示不同街区的模拟震害分布。">A wider view of the same ground motion shows the distribution of simulated damage across the district.</span></figcaption>
+  </figure></div>
+    </div>
+        </section>
+<section id="part-4">
+          <h2><span data-zh="单体响应与在线振动监测">Building response and live monitoring</span></h2>
+          <p><span data-zh="在三维地图中点选一栋楼，可以查看结构类型、建筑高度和层数。SmartSZ 还可以在线读取振动传感器数据。时程曲线显示振动峰值出现的时刻，频谱反映信号的主要频率成分。">Select a building to inspect its structural system, height and number of floors. SmartSZ can also read live data from vibration sensors. The time history shows when motion peaks, while the frequency spectrum shows which frequencies dominate the signal.</span></p><p><span data-zh="下面展示同一栋 17 层建筑理工楼 L1 的模拟结果。切换输入地震动，可以对比楼层响应与震害等级的变化。">The examples below show simulated responses for the same 17-story building, L1. Switch records to see how the response and damage classification change.</span></p>
+          <div class="gallery">
+      <div class="choices"><button type="button" aria-pressed="true"><span data-zh="无损伤">No damage</span></button><button type="button" aria-pressed="false"><span data-zh="中等损伤">Moderate</span></button><button type="button" aria-pressed="false"><span data-zh="严重损伤">Severe</span></button></div>
+      <div class="panel" ><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2024_project_smartsz/images/l1-10499.webp" width="2560" height="1440" style="aspect-ratio: auto 2560/1440" data-alt-zh="理工楼 L1 在地震动 10499 下的模拟响应。上图为时程，下图为频谱。" alt="L1 under ground motion 10499. The upper plot shows the time history and the lower plot shows the spectrum." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="理工楼 L1 在地震动 10499 下的模拟响应。上图为时程，下图为频谱。">L1 under ground motion 10499. The upper plot shows the time history and the lower plot shows the spectrum.</span></figcaption>
+  </figure></div><div class="panel" hidden><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2024_project_smartsz/images/l1-118256.webp" width="2560" height="1440" style="aspect-ratio: auto 2560/1440" data-alt-zh="输入地震动 118256，理工楼 L1 的模拟结果为中等损伤。" alt="Ground motion 118256 produces moderate damage in the L1 model." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="输入地震动 118256，理工楼 L1 的模拟结果为中等损伤。">Ground motion 118256 produces moderate damage in the L1 model.</span></figcaption>
+  </figure></div><div class="panel" hidden><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2024_project_smartsz/images/l1-113827.webp" width="2560" height="1440" style="aspect-ratio: auto 2560/1440" data-alt-zh="输入地震动 113827，同一栋建筑的模拟结果为严重损伤。" alt="Ground motion 113827 produces severe damage in the same building model." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="输入地震动 113827，同一栋建筑的模拟结果为严重损伤。">Ground motion 113827 produces severe damage in the same building model.</span></figcaption>
+  </figure></div>
+    </div>
+        </section>
+      </div>
+    </div>
+    <div class="related">
+      <a href="superccte.html"><small><span data-zh="← 上一项">← Previous</span></small>SmartCCTE</a>
+      <a href="city-massing.html"><small><span data-zh="下一项 →">Next →</span></small>Procedural City</a>
+    </div>
+  </article></main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year">2026</span> <span data-zh="江俊">Jun Jiang</span></span>
+      <a class="inline" href="mailto:jasonjiang@connect.hku.hk"><svg aria-hidden="true"><use href="#mail"/></svg>jasonjiang@connect.hku.hk</a>
+      <a class="inline top" href="#content"><span data-zh="回到顶部">Back to top</span><svg aria-hidden="true"><use href="#up"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="popup" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button type="button" class="close" autofocus><svg aria-hidden="true"><use href="#close"/></svg><span class="sr-only" data-zh="关闭">Close</span></button>
+    </div>
+    <img id="preview" alt="" hidden>
+    <div id="cover-preview" hidden></div>
+    <a id="original" class="more" target="_blank" rel="noopener" data-zh="查看原图 ↗" hidden>Open full-size image ↗</a>
+    <div id="reference" hidden>
+      <pre><code></code></pre>
+      <button class="inline" id="copy-citation" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite"></span></button>
+    </div>
+  </dialog>
+</body>
+</html>

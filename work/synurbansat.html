@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SynUrbanSAT | Jun Jiang (Jason)</title>
+  <meta name="description" content="We use synthetic satellite images to train models to recover building heights from one real image. Our dataset covers 20,097 tiles across 20 cities.">
+  <link rel="icon" href="../assets/site/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/site/fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/site/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site/site.css">
+  <link rel="stylesheet" href="../assets/site/research.css">
+  <script src="../assets/site/site.js" defer></script>
+  <script src="../assets/site/research.js" defer></script>
+</head>
+<body class="subpage">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="scholar" viewBox="0 0 24 24"><path d="M1 9 12 3 23 9 12 15Z" fill="currentColor"/><path d="M5.5 12v5c3.8 3.1 9.2 3.1 13 0v-5M22 10v7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.1c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.96.11-.75.4-1.25.73-1.54-2.55-.29-5.24-1.27-5.24-5.68 0-1.25.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.42-2.69 5.38-5.26 5.67.42.36.78 1.06.78 2.14v3.1c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+    <symbol id="orcid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="currentColor" stroke="none"/><path stroke="white" d="M7 10v7M11 7.5h2.5a4.75 4.75 0 0 1 0 9.5H11Z"/><circle cx="7" cy="7" r="1.2" fill="white" stroke="none"/></symbol>
+    <symbol id="wechat" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M8.8 2C4.1 2 .5 5.1.5 9c0 2.2 1.2 4.1 3.1 5.4l-.9 2.8 3.2-1.7 2.4.5C7.8 11.1 12 7.7 17 8.1 16.5 4.6 13 2 8.8 2Z M16.4 9.2c4 0 7.1 2.6 7.1 5.9 0 1.8-1 3.4-2.7 4.6l.8 2.5-2.8-1.5c-5.3 1.4-9.5-1.8-9.5-5.6 0-3.3 3.2-5.9 7.1-5.9Z"/>
+      <g stroke="none" fill="white"><circle cx="6" cy="7" r="1.2"/><circle cx="11.5" cy="7" r="1.2"/><circle cx="14" cy="14" r="1"/><circle cx="19" cy="14" r="1"/></g>
+    </symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.5 20 12 6 20.5Z" fill="currentColor"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 4h5"/></symbol>
+    <symbol id="braces" viewBox="0 0 24 24"><path d="M9 3H7Q5 3 5 5v4q0 3-3 3 3 0 3 3v4q0 2 2 2h2M15 3h2q2 0 2 2v4q0 3 3 3-3 0-3 3v4q0 2-2 2h-2"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+  </svg>
+
+  <a class="skip" href="#content" data-zh="跳至主要内容">Skip to content</a>
+  <header>
+    <div class="container bar">
+      <a class="brand" href="../index.html#about">
+        <img src="../assets/site/mark.svg" width="46" height="38" alt="">
+        <span data-zh="江俊">Jun Jiang</span>
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="../index.html#about" data-zh="关于我">About</a>
+        <a aria-current="page" href="../index.html#map" data-zh="学术研究">Research</a>
+        <a href="../projects.html" data-zh="个人项目">Projects</a>
+        <a href="../index.html#experience" data-zh="个人经历">Experience</a>
+        <a href="../awards.html" data-zh="荣誉奖项">Awards</a>
+      </nav>
+      <button type="button" id="language" class="inline" lang="zh-Hans">
+        <svg aria-hidden="true"><use href="#globe"/></svg><span data-zh="English">中文</span>
+      </button>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="navigation">
+        <span class="sr-only" data-zh="导航菜单">Menu</span><span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="content"><article class="story container research">
+    <a class="inline more back-map" href="../index.html#map" data-return="synurbansat"><svg aria-hidden="true"><use href="#up"/></svg><span data-zh="研究与项目">Research &amp; projects</span></a>
+    <div class="story-head with-cover">
+      <span class="ink-note featured"><span class="sr-only">Featured</span></span><span class="ink-note fresh"><span class="sr-only">New!</span></span>
+      <button class="thumbnail paper-cover" type="button" aria-haspopup="dialog">
+
+    <img  src="../content/2026_paper_synurbansat/images/syn-first.jpg" alt="arXiv preprint · First page" data-alt-zh="arXiv preprint · 论文首页">
+    <span class="inline"><svg aria-hidden="true"><use href="#expand"/></svg><span data-zh="预印本首页">Preprint preview</span></span>
+  </button>
+      <div class="story-meta">
+        <div class="eyebrow"><span data-zh="研究主线">Main research</span> · SynUrbanSAT · 2026</div>
+        <h1><span data-zh="面向城市三维语义重建的可控卫星数据合成">Controllable Satellite Data Synthesis for Urban Semantic 3D Reconstruction</span></h1>
+        <p class="authors"><span class="author"><strong>Jun Jiang</strong><sup>*</sup></span>, <span class="author">Yixuan Ma<sup>*</sup></span>, <span class="author">Weizhou Zhang</span>, <span class="author">Jiahui Liu</span>, <span class="author">Chirui Chang</span>, <span class="author">Fengyang Ye</span>, <span class="author">Donglin Yang</span>, <span class="author">Xiaojuan Qi<sup>†</sup></span>, <span class="author">Xuguang Wang<sup>†</sup></span></p>
+        <p class="contribution"><span data-zh="* 共同第一作者 · † 通讯作者">* Equal contribution · † Corresponding authors</span></p>
+        <p class="venue"><span data-zh="arXiv 预印本">arXiv preprint</span><span class="year">2026</span></p>
+        <div class="actions">
+    <a class="inline" href="https://hkujasonjiang.github.io/SynUrbanSAT/paper/synurbansat-manuscript.pdf"><svg aria-hidden="true"><use href="#paper"/></svg><span data-zh="预印本 PDF">Preprint PDF</span></a>
+    <a class="inline" href="#film"><svg aria-hidden="true"><use href="#play"/></svg><span data-zh="观看短片">Watch film</span></a>
+    <a class="inline" href="https://github.com/HKUJasonJiang/SynUrbanSAT"><svg aria-hidden="true"><use href="#github"/></svg><span data-zh="代码">Code</span></a>
+
+
+    <a class="inline" href="https://hkujasonjiang.github.io/SynUrbanSAT/"><svg aria-hidden="true"><use href="#out"/></svg><span data-zh="项目主页">Project site</span></a>
+    <button type="button" class="inline cite" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#braces"/></svg>BibTeX</button>
+    <a class="inline" href="https://huggingface.co/datasets/JasonXF/SynthUrbanSAT-20k"><svg aria-hidden="true"><use href="#out"/></svg><span data-zh="数据集">Dataset</span></a>
+  </div><template class="citation">@unpublished{jiang2026synurbansat,
+  title = {{SynUrbanSAT: Controllable Satellite Data Synthesis for Urban Semantic 3D Reconstruction}},
+  author = {Jiang, Jun and Ma, Yixuan and Zhang, Weizhou and Liu, Jiahui and Chang, Chirui and Ye, Fengyang and Yang, Donglin and Qi, Xiaojuan and Wang, Xuguang},
+  note = {arXiv preprint},
+  year = {2026},
+  url = {https://hkujasonjiang.github.io/SynUrbanSAT/paper/synurbansat-manuscript.pdf}
+}</template>
+      </div>
+
+    </div>
+    <p class="lead"><span data-zh="用合成卫星影像训练的模型，能还原真实城市的建筑吗？短片展示了六个街区的重建结果，每个街区只用一张真实影像。">Can a model trained on synthetic satellite imagery recover the buildings in a real city? The film shows six reconstructions, each from a single real image.</span></p>
+    <div class="study-feature" id="film"><figure class="project-film" id="synurbansat-player">
+        <video controls playsinline preload="none" width="1600" height="900"
+          poster="../content/2026_paper_synurbansat/images/film-poster.jpg" src="../content/2026_paper_synurbansat/videos/synurbansat.mp4" data-zh-src="../content/2026_paper_synurbansat/videos/synurbansat-zh.mp4"
+          aria-label="SynUrbanSAT project film" data-label-zh="SynUrbanSAT 项目短片"></video>
+        <div class="film-chapters" role="group" aria-label="Film chapters" data-label-zh="短片章节">
+          <button type="button" data-seek="2.5">
+            <span class="stamp">0:03</span><span data-zh="六个街区">Six scenes</span>
+          </button><button type="button" data-seek="12.5">
+            <span class="stamp">0:13</span><span data-zh="数据合成">Data synthesis</span>
+          </button><button type="button" data-seek="37.5">
+            <span class="stamp">0:38</span><span data-zh="三维对比">3D comparison</span>
+          </button><button type="button" data-seek="50">
+            <span class="stamp">0:50</span><span data-zh="测试结果">Results</span>
+          </button>
+        </div>
+        <figcaption>
+          <span data-zh="短片将建筑高度放大至两倍，便于观察。评分使用原始高度。">The film doubles building heights for visibility. Scores use the original heights.</span>
+          <span>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span>
+        </figcaption>
+      </figure></div>
+    <div class="story-grid">
+      <aside>
+        <a href="#part-1"><span data-zh="数据瓶颈">The data problem</span></a><a href="#part-2"><span data-zh="场景构建">Scene construction</span></a><a href="#part-3"><span data-zh="双条件控制">Dual conditioning</span></a><a href="#part-4"><span data-zh="浏览数据集">Explore the dataset</span></a><a href="#part-5"><span data-zh="影像质量">Image quality</span></a><a href="#part-6"><span data-zh="下游任务">Downstream tests</span></a><a href="#part-7"><span data-zh="跨城市重建">City transfer</span></a>
+      </aside>
+      <div class="story-body">
+        <section id="part-1">
+          <h2><span data-zh="为什么建筑高度难以学习">Why height is hard to learn</span></h2>
+          <p><span data-zh="城市尺度的地震与风环境模拟都需要建筑的形状和高度。在接近垂直的卫星视角下，两栋建筑即使相差许多层，屋顶也可能占据相同的像素面积。不同城市的植被和阴影还会改变影像外观。">City-scale earthquake and wind simulations need the shape and height of buildings. In a nearly vertical satellite view, two roofs can cover the same number of pixels even when one building is many stories taller. Trees and shadows also look different from city to city.</span></p><p><span data-zh="要从影像中学习地物类别和高度，每张图都需要额外的标注。激光雷达或立体影像可以提供高度，但轻微的配准误差就可能让屋顶落在旁边的道路上。逐个城市人工校正的成本很高。">Training a model to recover height and land cover requires a second source of information for each image. LiDAR and stereo imagery can supply heights, but a small registration error can put a roof on the road beside it. Manual corrections are expensive to repeat across cities.</span></p>
+          <figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_synurbansat/images/syn-teaser.webp" width="2000" height="884" style="aspect-ratio: auto 2000/884" data-alt-zh="上排为卫星影像，下排为对应的三维重建。地物与墙面按类别着色，屋顶颜色表示离地高度。" alt="Each satellite image above is paired with a reconstruction below. Color identifies the ground cover and walls, and the roof colors encode height above ground." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="上排为卫星影像，下排为对应的三维重建。地物与墙面按类别着色，屋顶颜色表示离地高度。">Each satellite image above is paired with a reconstruction below. Color identifies the ground cover and walls, and the roof colors encode height above ground.</span></figcaption>
+  </figure>
+        </section>
+<section id="part-2">
+          <h2><span data-zh="先建三维场景，再合成卫星影像">Building the scene before generating the image</span></h2>
+          <p><span data-zh="我们从 OpenStreetMap 获取道路、水体、绿地和建筑轮廓，再用程序生成植被并赋予建筑高度。将场景投影到同一相机视角，就得到逐像素对齐的语义图与高度图。">We start with roads, water, green space and building footprints from OpenStreetMap. A procedural model places vegetation and assigns building heights. We project the scene into a camera view to get a semantic map and a height map at the same pixels.</span></p><p><span data-zh="这两张图共同引导 FLUX.2-dev 扩散模型合成 RGB 影像。移动相机会改变投影，调整文字提示则能在固定场景中改变季节或局部外观。">Those maps guide the FLUX.2-dev diffusion model that generates the RGB image. Moving the camera changes the projection. Changing the prompt lets us explore seasons and local details while keeping the underlying scene fixed.</span></p>
+          <div class="gallery">
+      <div class="choices"><button type="button" aria-pressed="true"><span data-zh="生成流程">Pipeline</span></button><button type="button" aria-pressed="false"><span data-zh="场景控制">Scene controls</span></button><button type="button" aria-pressed="false"><span data-zh="外观变化">Appearance</span></button></div>
+      <div class="panel" ><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_synurbansat/images/syn-pipeline.webp" width="2200" height="1462" style="aspect-ratio: auto 2200/1462" data-alt-zh="从同一场景导出高度、语义标签、多边形和三维几何，并用它们生成卫星影像。" alt="The same scene supplies the height, semantic labels, polygons and 3D geometry used to synthesize a satellite view." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="从同一场景导出高度、语义标签、多边形和三维几何，并用它们生成卫星影像。">The same scene supplies the height, semantic labels, polygons and 3D geometry used to synthesize a satellite view.</span></figcaption>
+  </figure></div><div class="panel" hidden><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_synurbansat/images/syn-scene-controls.webp" width="2200" height="392" style="aspect-ratio: auto 2200/392" data-alt-zh="固定街道布局，分别改变植被、建筑高度和相机角度。" alt="Trees, building heights and camera angles can change independently of the street layout." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="固定街道布局，分别改变植被、建筑高度和相机角度。">Trees, building heights and camera angles can change independently of the street layout.</span></figcaption>
+  </figure></div><div class="panel" hidden><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_synurbansat/images/syn-prompt-control.webp" width="2200" height="331" style="aspect-ratio: auto 2200/331" data-alt-zh="改变文字提示，可以调整季节或屋顶材质等局部外观。" alt="Changing the prompt changes the season or a local detail such as a roof surface." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="改变文字提示，可以调整季节或屋顶材质等局部外观。">Changing the prompt changes the season or a local detail such as a roof surface.</span></figcaption>
+  </figure></div>
+    </div>
+        </section>
+<section id="part-3">
+          <h2><span data-zh="如何用语义和高度共同控制同一个像素">How a class label and a height guide the same pixel</span></h2>
+          <p><span data-zh="“建筑”是离散类别，12 米是连续的测量值。异构双条件适配器（HDCA）用类别嵌入表示语义，用傅里叶特征表示高度。两个卷积分支分别提取特征，再通过学习得到的门控机制融合，作为 ControlNet 的输入。">“Building” is a category, while 12 meters is a measurement. Our heterogeneous dual-condition adapter (HDCA) uses class embeddings for the first and Fourier features for the second. Two convolutional branches encode these signals before a learned gate combines them for ControlNet.</span></p><p><span data-zh="我们精修了 400 个真实 US3D 样本的标注，用它们适配影像生成器。固定建筑轮廓后，可以单独修改高度，观察生成影像是否随之改变。">We refined labels for 400 real US3D examples and used them to adapt the image generator. We can then change the height of a building while holding its footprint fixed and check how the generated image responds.</span></p>
+          <figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_synurbansat/images/syn-adapter.webp" width="1800" height="637" style="aspect-ratio: auto 1800/637" data-alt-zh="两个分支分别提取类别边界与高度变化信息。" alt="The two branches preserve the difference between a category boundary and a change in height." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="两个分支分别提取类别边界与高度变化信息。">The two branches preserve the difference between a category boundary and a change in height.</span></figcaption>
+  </figure>
+        </section>
+<section id="part-4">
+          <h2><span data-zh="从四个街区看 SynUrbanSAT-20">SynUrbanSAT-20 in four neighborhoods</span></h2>
+          <p><span data-zh="SynUrbanSAT-20 覆盖 20 座城市的 20,097 个互不重叠的地块。每张影像为 1,024 × 1,024 像素，覆盖 512 × 512 米，分辨率为每像素 0.5 米。每张影像都配有语义标签、高度图、多边形、点云和三维网格。">SynUrbanSAT-20 covers 20,097 non-overlapping tiles in 20 cities. Each 1,024 × 1,024 image covers 512 × 512 meters at 0.5 meters per pixel. Every image comes with semantic labels, a height map, polygons, a point cloud and a 3D mesh.</span></p><p><span data-zh="选择街区并拖动分隔线，对照合成影像和不同图层。三维网格和点云展示同一街区的空间形态。">Choose a neighborhood and drag the divider to compare the synthetic image with another layer. The mesh and point cloud show the same block in three dimensions.</span></p>
+          <div class="compare" id="tile-explorer">
+        <div class="inputs">
+          <label><span data-zh="街区">Tile</span><select id="city">
+            <option value="28" selected>Lincoln-0005</option><option value="36">Vaihingen-0051</option><option value="44">Columbia-0057</option><option value="52">Omaha-0056</option>
+          </select></label>
+          <label><span data-zh="对照图层">Compare with</span><select id="layer">
+            <option value="6" data-zh="语义分割">Semantics</option><option value="7" data-zh="高度">Height</option><option value="4" data-zh="多边形">Polygons</option><option value="2" data-zh="参考影像">Reference RGB</option><option value="1" data-zh="OpenStreetMap">OpenStreetMap</option>
+          </select></label>
+        </div>
+        <div class="compare-images">
+          <img src="../content/2026_paper_synurbansat/images/tiles/fig-34.webp" alt="Semantics" id="target">
+          <img src="../content/2026_paper_synurbansat/images/tiles/fig-28.webp" alt="Synthetic RGB" data-alt-zh="合成 RGB" id="rgb">
+          <span class="divider" aria-hidden="true">↔</span>
+          <label><span class="sr-only"><span data-zh="调节合成影像占比">Reveal synthetic image</span></span><input type="range" min="0" max="100" value="50"></label>
+        </div>
+        <div class="compare-labels"><span><span data-zh="合成 RGB">Synthetic RGB</span></span><span id="target-name"></span></div>
+        <div class="derived">
+          <div data-offset="3"><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_synurbansat/images/tiles/fig-31.webp" width="768" height="768" style="aspect-ratio: auto 768/768" data-alt-zh="三维网格" alt="3D mesh" loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="三维网格">3D mesh</span></figcaption>
+  </figure></div><div data-offset="5"><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_synurbansat/images/tiles/fig-33.webp" width="768" height="768" style="aspect-ratio: auto 768/768" data-alt-zh="点云" alt="Point cloud" loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="点云">Point cloud</span></figcaption>
+  </figure></div>
+        </div>
+        <small>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></small>
+      </div>
+        </section>
+<section id="part-5">
+          <h2><span data-zh="影像看起来真实，几何也准确吗？">Does a realistic image preserve its geometry?</span></h2>
+          <p><span data-zh="以真实 US3D 影像为参照，我们合成的图像在 DINOv2 特征空间中取得了对比方法里最低的 FID 和 KID。我们在选择生成器时也使用了这组 US3D 影像，因此这两项分数只反映这组对比。即使整体外观接近真实影像，某一栋建筑的高度仍可能有误。">Compared with real US3D imagery in DINOv2 feature space, our images had the lowest FID and KID among the tested generators. We also used this US3D reference to select the generator, so these scores describe that specific comparison. A convincing image can still contain a building of the wrong height.</span></p><p><span data-zh="为了检验几何控制能力，我们固定布局，单独修改目标高度。在 81.6% 的测试中，估计高度与修改方向一致。在标注一致性测试中，语义分割的平均交并比为 70.07%，高度均方根误差为 2.86 米。">To test geometric control, we changed the requested height while keeping the layout fixed. A height estimator followed the direction of the edit in 81.6% of cases. On the label agreement test, segmentation reached 70.07% mean IoU and height RMSE was 2.86 m.</span></p>
+          <figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_synurbansat/images/syn-coverage-fidelity.webp" width="2200" height="858" style="aspect-ratio: auto 2200/858" data-alt-zh="城市构成、DINOv2 特征分布及与真实 US3D 影像的距离。FID 和 KID 越低，两组分布越接近。" alt="The city mix, the DINOv2 embedding and the distance from real US3D imagery. Lower FID and KID indicate closer distributions." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="城市构成、DINOv2 特征分布及与真实 US3D 影像的距离。FID 和 KID 越低，两组分布越接近。">The city mix, the DINOv2 embedding and the distance from real US3D imagery. Lower FID and KID indicate closer distributions.</span></figcaption>
+  </figure>
+        </section>
+<section id="part-6">
+          <h2><span data-zh="用合成数据替换真实影像会怎样？">What happens when synthetic data replaces real images?</span></h2>
+          <p><span data-zh="我们用 DINOv2 骨干网络和 DPT 解码器分别训练语义分割与高度估计模型。逐步提高合成影像在训练集中的比例后，在 US3D 和 GAMUS 上测试。替换比例越高，生成方法的选择越重要。">We trained separate DINOv2 and DPT models for segmentation and height estimation. We gradually replaced real training images with synthetic ones and evaluated on US3D and GAMUS. At high replacement rates, the choice of generator made a large difference.</span></p><p><span data-zh="另一组实验固定 SynRS3D 的几何布局，只改变纹理来源。在 US3D 上，道路、建筑和水体的平均交并比从 61.65% 提升至 64.74%，高度均方根误差从 7.15 米降至 5.27 米。">We also kept the SynRS3D layouts identical and changed only the texture source. On US3D, mean IoU for road, building and water rose from 61.65% to 64.74%, while height RMSE fell from 7.15 m to 5.27 m.</span></p>
+          <div class="gallery">
+      <div class="choices"><button type="button" aria-pressed="true"><span data-zh="合成数据替换">Synthetic replacement</span></button><button type="button" aria-pressed="false"><span data-zh="相同布局">Matched layouts</span></button><button type="button" aria-pressed="false"><span data-zh="标签一致性">Label agreement</span></button></div>
+      <div class="panel" ><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_synurbansat/images/syn-mix.jpg" width="1550" height="624" style="aspect-ratio: auto 1550/624" data-alt-zh="左图为语义分割，右图为高度误差。横轴表示用合成数据替换真实训练样本的比例。" alt="Left, semantic segmentation. Right, height error. The curves track how performance changes as synthetic images replace real examples." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="左图为语义分割，右图为高度误差。横轴表示用合成数据替换真实训练样本的比例。">Left, semantic segmentation. Right, height error. The curves track how performance changes as synthetic images replace real examples.</span></figcaption>
+  </figure></div><div class="panel" hidden><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_synurbansat/images/fig-66.webp" width="2050" height="1087" style="aspect-ratio: auto 2050/1087" data-alt-zh="在相同 SynRS3D 布局上，更换影像生成方式会改变下游任务表现。" alt="On the same SynRS3D layouts, changing the image generator changes the downstream predictions." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="在相同 SynRS3D 布局上，更换影像生成方式会改变下游任务表现。">On the same SynRS3D layouts, changing the image generator changes the downstream predictions.</span></figcaption>
+  </figure></div><div class="panel" hidden><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_synurbansat/images/fig-61.webp" width="2050" height="711" style="aspect-ratio: auto 2050/711" data-alt-zh="最后一行衡量生成影像与指定语义和高度条件的一致程度。" alt="The last row measures how closely the generated images reflect the intended semantic and height conditions." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="最后一行衡量生成影像与指定语义和高度条件的一致程度。">The last row measures how closely the generated images reflect the intended semantic and height conditions.</span></figcaption>
+  </figure></div>
+    </div>
+        </section>
+<section id="part-7">
+          <h2><span data-zh="目标城市的布局有什么用？">When local layouts matter</span></h2>
+          <p><span data-zh="每组模型都用 400 张影像训练。我们用建筑体积交并比（IoU）衡量预测体积与真实体积的重叠程度。采用目标城市布局后，在 US3D 和 GAMUS 完整测试集上分别达到 37.09% 和 44.11%，TopAir 的对应结果为 30.44% 和 41.40%。">We trained each model on 400 images and measured how much the predicted building volumes overlapped with the reference buildings. With layouts from the target cities, volume IoU reached 37.09% on US3D and 44.11% on GAMUS. TopAir reached 30.44% and 41.40% respectively. These scores cover the full test sets.</span></p><p><span data-zh="在 GAMUS 上，将杰克逊维尔和奥马哈的布局换成纽约、费城和华盛顿特区的布局后，体积交并比从 43.71% 提升到 44.11%。两组实验在 US3D 上使用了相同的城市布局。重建效果仍受当地地图覆盖程度、训练影像与目标城市外观差异的影响。">For GAMUS, switching from Jacksonville and Omaha layouts to New York City, Philadelphia and Washington, D.C. raised volume IoU from 43.71% to 44.11%. Both experiments used the same cities for US3D. The results still depend on local map coverage and how closely the training imagery resembles the target city.</span></p>
+          <div class="gallery">
+      <div class="choices"><button type="button" aria-pressed="true"><span data-zh="城市布局">City layouts</span></button><button type="button" aria-pressed="false"><span data-zh="生成器">Generator</span></button><button type="button" aria-pressed="false"><span data-zh="条件控制">Conditioning</span></button></div>
+      <div class="panel" ><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_synurbansat/images/syn-reconstruction.webp" width="2800" height="1753" style="aspect-ratio: auto 2800/1753" data-alt-zh="最后两列比较固定布局与目标城市布局。图中分数对应单个场景，上两行来自 US3D，下两行来自 GAMUS。" alt="The last two columns compare fixed and target-city layouts. The scores here refer to individual scenes in US3D (top) and GAMUS (bottom)." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="最后两列比较固定布局与目标城市布局。图中分数对应单个场景，上两行来自 US3D，下两行来自 GAMUS。">The last two columns compare fixed and target-city layouts. The scores here refer to individual scenes in US3D (top) and GAMUS (bottom).</span></figcaption>
+  </figure></div><div class="panel" hidden><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_synurbansat/images/fig-69.webp" width="2050" height="544" style="aspect-ratio: auto 2050/544" data-alt-zh="在两组基准上，适配后的生成器都提升了分割精度和建筑体积交并比。" alt="Adapting the generator improves segmentation and building-volume overlap in both benchmarks." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="在两组基准上，适配后的生成器都提升了分割精度和建筑体积交并比。">Adapting the generator improves segmentation and building-volume overlap in both benchmarks.</span></figcaption>
+  </figure></div><div class="panel" hidden><figure>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+      <img src="../content/2026_paper_synurbansat/images/fig-70.webp" width="2050" height="585" style="aspect-ratio: auto 2050/585" data-alt-zh="HDCA 更准确地响应高度变化，单独使用语义条件则能更好地保留部分语义边界。" alt="HDCA follows height changes more closely. Semantic-only conditioning preserves some class boundaries better." loading="lazy">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button><figcaption><span data-zh="HDCA 更准确地响应高度变化，单独使用语义条件则能更好地保留部分语义边界。">HDCA follows height changes more closely. Semantic-only conditioning preserves some class boundaries better.</span></figcaption>
+  </figure></div>
+    </div>
+        </section>
+      </div>
+    </div>
+    <div class="related">
+      <a href="digital-twin.html"><small><span data-zh="← 上一项">← Previous</span></small>Seismic Digital Twin</a>
+      <a href="seismic-fno.html"><small><span data-zh="下一项 →">Next →</span></small>SeFNO</a>
+    </div>
+  </article></main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year">2026</span> <span data-zh="江俊">Jun Jiang</span></span>
+      <a class="inline" href="mailto:jasonjiang@connect.hku.hk"><svg aria-hidden="true"><use href="#mail"/></svg>jasonjiang@connect.hku.hk</a>
+      <a class="inline top" href="#content"><span data-zh="回到顶部">Back to top</span><svg aria-hidden="true"><use href="#up"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="popup" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button type="button" class="close" autofocus><svg aria-hidden="true"><use href="#close"/></svg><span class="sr-only" data-zh="关闭">Close</span></button>
+    </div>
+    <img id="preview" alt="" hidden>
+    <div id="cover-preview" hidden></div>
+    <a id="original" class="more" target="_blank" rel="noopener" data-zh="查看原图 ↗" hidden>Open full-size image ↗</a>
+    <div id="reference" hidden>
+      <pre><code></code></pre>
+      <button class="inline" id="copy-citation" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite"></span></button>
+    </div>
+  </dialog>
+</body>
+</html>

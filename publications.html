@@ -1,32 +1,268 @@
----
-layout: default
-title : Publications
-navbar_title: Publications
-body_attr: >-
-  data-spy="scroll" data-target="#navbar-year" data-offset="100"
----
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publications | Jun Jiang (Jason)</title>
+  <meta name="description" content="Publications by Jun Jiang at the University of Hong Kong.">
+  <link rel="icon" href="assets/site/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/site/fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/site/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site/site.css">
+  <link rel="stylesheet" href="assets/site/research.css">
+  <script src="assets/site/site.js" defer></script>
+  <script src="assets/site/research.js" defer></script>
+</head>
+<body class="subpage">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="scholar" viewBox="0 0 24 24"><path d="M1 9 12 3 23 9 12 15Z" fill="currentColor"/><path d="M5.5 12v5c3.8 3.1 9.2 3.1 13 0v-5M22 10v7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.1c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.96.11-.75.4-1.25.73-1.54-2.55-.29-5.24-1.27-5.24-5.68 0-1.25.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.42-2.69 5.38-5.26 5.67.42.36.78 1.06.78 2.14v3.1c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+    <symbol id="orcid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="currentColor" stroke="none"/><path stroke="white" d="M7 10v7M11 7.5h2.5a4.75 4.75 0 0 1 0 9.5H11Z"/><circle cx="7" cy="7" r="1.2" fill="white" stroke="none"/></symbol>
+    <symbol id="wechat" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M8.8 2C4.1 2 .5 5.1.5 9c0 2.2 1.2 4.1 3.1 5.4l-.9 2.8 3.2-1.7 2.4.5C7.8 11.1 12 7.7 17 8.1 16.5 4.6 13 2 8.8 2Z M16.4 9.2c4 0 7.1 2.6 7.1 5.9 0 1.8-1 3.4-2.7 4.6l.8 2.5-2.8-1.5c-5.3 1.4-9.5-1.8-9.5-5.6 0-3.3 3.2-5.9 7.1-5.9Z"/>
+      <g stroke="none" fill="white"><circle cx="6" cy="7" r="1.2"/><circle cx="11.5" cy="7" r="1.2"/><circle cx="14" cy="14" r="1"/><circle cx="19" cy="14" r="1"/></g>
+    </symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.5 20 12 6 20.5Z" fill="currentColor"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 4h5"/></symbol>
+    <symbol id="braces" viewBox="0 0 24 24"><path d="M9 3H7Q5 3 5 5v4q0 3-3 3 3 0 3 3v4q0 2 2 2h2M15 3h2q2 0 2 2v4q0 3 3 3-3 0-3 3v4q0 2-2 2h-2"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+  </svg>
 
-{% assign pubs_by_year = site.publications | sort: "date" | reverse | group_by_exp: "item", "item.date | date: '%Y'" %}
-
-<div class="row">
-    <div class="col-12 col-lg-10">
-        {% for year in pubs_by_year %}
-        {% assign num_papers = year.items | size %}
-        <h2 class="pt-4" id="year-{{ year.name }}">{{ year.name }}</h2>
-        <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
-            {% for item in year.items %}
-                {% include widgets/publication_item.html item=item hide_bottom_border=forloop.last first=forloop.first last=forloop.last %}
-            {% endfor %}
-        </div>
-        {% endfor %}
+  <a class="skip" href="#content" data-zh="跳至主要内容">Skip to content</a>
+  <header>
+    <div class="container bar">
+      <a class="brand" href="index.html#about">
+        <img src="assets/site/mark.svg" width="46" height="38" alt="">
+        <span data-zh="江俊">Jun Jiang</span>
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html#about" data-zh="关于我">About</a>
+        <a aria-current="page" href="index.html#map" data-zh="学术研究">Research</a>
+        <a href="projects.html" data-zh="个人项目">Projects</a>
+        <a href="index.html#experience" data-zh="个人经历">Experience</a>
+        <a href="awards.html" data-zh="荣誉奖项">Awards</a>
+      </nav>
+      <button type="button" id="language" class="inline" lang="zh-Hans">
+        <svg aria-hidden="true"><use href="#globe"/></svg><span data-zh="English">中文</span>
+      </button>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="navigation">
+        <span class="sr-only" data-zh="导航菜单">Menu</span><span></span><span></span><span></span>
+      </button>
     </div>
+  </header>
 
-    <div class="col-2 d-none d-lg-block">
-        <div id="navbar-year" class="nav nav-pills flex-column sticky-top" style="top: 80px">
-            {% for year in pubs_by_year %}
-            <a class="nav-link d-block" href="#year-{{ year.name }}">{{ year.name }}</a>
-            {% endfor %}
-        </div>
+  <main id="content"><section id="publications" class="block " aria-labelledby="publications-heading">
+    <div class="container">
+      <div class="section-head">
+        <h1 id="publications-heading"><span data-zh="学术论文">Publications</span></h1>
+        <a class="inline more" href="https://scholar.google.com/citations?user=LXgk4RMAAAAJ"><span data-zh="谷歌学术">Google Scholar</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <article class="publication research">
+    <span class="ink-note featured"><span class="sr-only">Featured</span></span><span class="ink-note fresh"><span class="sr-only">New!</span></span>
+    <button type="button" class="film-poster" aria-haspopup="dialog" aria-controls="film-synurbansat"
+    aria-label="Watch SynUrbanSAT · 1:03" data-label-zh="播放 SynUrbanSAT 短片 · 1:03">
+    <img class="work-photo" src="content/2026_paper_synurbansat/images/film-poster.jpg" alt="" draggable="false"><span class="inline"><svg aria-hidden="true"><use href="#play"/></svg><span data-zh="观看短片">Watch film</span>1:03</span>
+  </button>
+    <div class="pub-info">
+      <h3 lang="en"><a href="work/synurbansat.html">SynUrbanSAT: Controllable Satellite Data Synthesis for Urban Semantic 3D Reconstruction</a></h3>
+      <p class="authors" lang="en"><span class="author"><strong>Jun Jiang</strong></span>, <span class="author">Yixuan Ma</span>, <span class="author">Weizhou Zhang</span>, <span class="author">Jiahui Liu</span>, <span class="author">Chirui Chang</span>, <span class="author">Fengyang Ye</span>, <span class="author">Donglin Yang</span>, <span class="author">Xiaojuan Qi</span>, <span class="author">Xuguang Wang</span></p>
+      <p class="venue"><span data-zh="arXiv 预印本">arXiv preprint</span><span class="year">2026</span><span class="pub-lane"><span data-zh="研究主线">Main research</span></span></p>
+      <div class="actions">
+    <a class="inline" href="https://hkujasonjiang.github.io/SynUrbanSAT/paper/synurbansat-manuscript.pdf"><svg aria-hidden="true"><use href="#paper"/></svg><span data-zh="预印本 PDF">Preprint PDF</span></a>
+
+    <a class="inline" href="https://github.com/HKUJasonJiang/SynUrbanSAT"><svg aria-hidden="true"><use href="#github"/></svg><span data-zh="代码">Code</span></a>
+
+
+    <a class="inline" href="https://hkujasonjiang.github.io/SynUrbanSAT/"><svg aria-hidden="true"><use href="#out"/></svg><span data-zh="项目主页">Project site</span></a>
+    <button type="button" class="inline cite" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#braces"/></svg>BibTeX</button>
+    <button type="button" class="inline summary" aria-expanded="false" aria-controls="summary-synurbansat"><span data-zh="简介">Summary</span><svg aria-hidden="true"><use href="#down"/></svg></button>
+  </div><template class="citation">@unpublished{jiang2026synurbansat,
+  title = {{SynUrbanSAT: Controllable Satellite Data Synthesis for Urban Semantic 3D Reconstruction}},
+  author = {Jiang, Jun and Ma, Yixuan and Zhang, Weizhou and Liu, Jiahui and Chang, Chirui and Ye, Fengyang and Yang, Donglin and Qi, Xiaojuan and Wang, Xuguang},
+  note = {arXiv preprint},
+  year = {2026},
+  url = {https://hkujasonjiang.github.io/SynUrbanSAT/paper/synurbansat-manuscript.pdf}
+}</template>
+      <p hidden id="summary-synurbansat" class="abstract"><span data-zh="我们用合成卫星影像训练模型，从单张真实影像还原建筑。数据集覆盖 20 座城市的 20,097 个街区。">We use synthetic satellite images to train models to recover building heights from one real image. Our dataset covers 20,097 tiles across 20 cities.</span> <a class="inline more" href="work/synurbansat.html"><span data-zh="查看详情">Explore</span> <svg aria-hidden="true"><use href="#out"/></svg></a></p>
     </div>
+  </article>
+<article class="publication research">
+    <span class="ink-note featured"><span class="sr-only">Featured</span></span>
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+    <img src="content/2026_paper_sefno/images/fno-model.jpg" width="960" height="540" alt="SeFNO layers for predicting floor acceleration from ground motion." data-alt-zh="SeFNO 从地震动预测楼层加速度的网络结构。" loading="lazy">
+    <svg aria-hidden="true"><use href="#expand"/></svg>
+  </button>
+    <div class="pub-info">
+      <h3 lang="en"><a href="work/seismic-fno.html">Beyond Fixed-Grid Accuracy: Fourier Neural Operator Surrogates for Deployment-Oriented Seismic Response Assessment</a></h3>
+      <p class="authors" lang="en"><span class="author"><strong>Jun Jiang</strong></span>, <span class="author">Chao Dong</span>, <span class="author">Yixuan Ma</span>, <span class="author">Chen Xiong</span>, <span class="author">Xuguang Wang</span>, <span class="author">M. Shahria Alam</span></p>
+      <p class="venue">Computer-Aided Civil and Infrastructure Engineering (CACAIE)<span class="year">2026</span> <a class="venue-metrics" href="https://akaturk.com/journals/18144?lang=en">2025 IF 9.2 · JCR Q1</a><span class="pub-lane"><span data-zh="研究主线">Main research</span></span></p>
+      <div class="actions">
+    <a class="inline" href="https://doi.org/10.1016/j.cacaie.2026.100284"><svg aria-hidden="true"><use href="#paper"/></svg><span data-zh="原文">Paper</span></a>
 
-</div>
+    <a class="inline" href="https://github.com/HKUJasonJiang/Seismic-FNO-Reproducibility"><svg aria-hidden="true"><use href="#github"/></svg><span data-zh="代码">Code</span></a>
+
+
+
+    <button type="button" class="inline cite" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#braces"/></svg>BibTeX</button>
+    <button type="button" class="inline summary" aria-expanded="false" aria-controls="summary-seismic-fno"><span data-zh="简介">Summary</span><svg aria-hidden="true"><use href="#down"/></svg></button>
+  </div><template class="citation">@article{jiang2026beyond,
+  title = {{Beyond Fixed-Grid Accuracy: Fourier Neural Operator Surrogates for Deployment-Oriented Seismic Response Assessment}},
+  author = {Jiang, Jun and Dong, Chao and Ma, Yixuan and Xiong, Chen and Wang, Xuguang and Alam, M. Shahria},
+  journal = {Computer-Aided Civil and Infrastructure Engineering},
+  volume = {52},
+  pages = {100284},
+  year = {2026},
+  doi = {10.1016/j.cacaie.2026.100284}
+}</template>
+      <p hidden id="summary-seismic-fno" class="abstract"><span data-zh="在 20 Hz 数据上训练后，SeFNO 在 50 Hz 测试网格上的加速度时程 R² 仍达 0.932。我们研究了这种稳定性对地震响应评估的意义。">On a 50 Hz test grid, SeFNO retained a time-history R² of 0.932 after training at 20 Hz. We tested when this stability matters for seismic assessment.</span> <a class="inline more" href="work/seismic-fno.html"><span data-zh="查看详情">Explore</span> <svg aria-hidden="true"><use href="#out"/></svg></a></p>
+    </div>
+  </article>
+<article class="publication collab">
+
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+    <img src="content/2026_paper_seismllm/images/fig-187.webp" width="960" height="540" alt="An example of visual evidence and the resulting explanation." data-alt-zh="视觉证据和评估说明示例。" loading="lazy">
+    <svg aria-hidden="true"><use href="#expand"/></svg>
+  </button>
+    <div class="pub-info">
+      <h3 lang="en"><a href="work/seis-mllm.html">A dual-retrieval augmented Multimodal Large Language Model framework for automatic post-earthquake building safety evaluation</a></h3>
+      <p class="authors" lang="en"><span class="author">Yixuan Ma</span>, <span class="author"><strong>Jun Jiang</strong></span>, <span class="author">Shuo Wang</span>, <span class="author">Jiahui Liu</span>, <span class="author">Xiaojuan Qi</span>, <span class="author">Xuguang Wang</span></p>
+      <p class="venue">Advanced Engineering Informatics (AEI)<span class="year">2026</span> <a class="venue-metrics" href="https://akaturk.com/journals/23640?lang=en">2025 IF 11.5 · JCR Q1</a><span class="pub-lane"><span data-zh="合作研究">Collaborations</span></span></p>
+      <div class="actions">
+    <a class="inline" href="https://doi.org/10.1016/j.aei.2026.105126"><svg aria-hidden="true"><use href="#paper"/></svg><span data-zh="原文">Paper</span></a>
+
+    <a class="inline" href="https://github.com/MAYIXUAN836/SeisMLLM"><svg aria-hidden="true"><use href="#github"/></svg><span data-zh="代码">Code</span></a>
+
+
+
+    <button type="button" class="inline cite" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#braces"/></svg>BibTeX</button>
+    <button type="button" class="inline summary" aria-expanded="false" aria-controls="summary-seis-mllm"><span data-zh="简介">Summary</span><svg aria-hidden="true"><use href="#down"/></svg></button>
+  </div><template class="citation">@article{ma2026seismllm,
+  title = {{A dual-retrieval augmented Multimodal Large Language Model framework for automatic post-earthquake building safety evaluation}},
+  author = {Ma, Yixuan and Jiang, Jun and Wang, Shuo and Liu, Jiahui and Qi, Xiaojuan and Wang, Xuguang},
+  journal = {Advanced Engineering Informatics},
+  volume = {76},
+  pages = {105126},
+  year = {2026},
+  doi = {10.1016/j.aei.2026.105126}
+}</template>
+      <p hidden id="summary-seis-mllm" class="abstract"><span data-zh="SeisMLLM 从震后建筑照片中识别损伤，同时检索相似的历史震例和工程评估条文，解释建筑安全评估的依据。">SeisMLLM retrieves both past earthquake cases and engineering criteria to assess building safety from photos taken after an earthquake.</span> <a class="inline more" href="work/seis-mllm.html"><span data-zh="查看详情">Explore</span> <svg aria-hidden="true"><use href="#out"/></svg></a></p>
+    </div>
+  </article>
+<article class="publication collab">
+
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+    <img src="content/2026_paper_eventmllm/images/fig-188.webp" width="960" height="540" alt="The same scene viewed at different exposures and through an event camera." data-alt-zh="不同曝光条件下的同一场景及事件相机记录。" loading="lazy">
+    <svg aria-hidden="true"><use href="#expand"/></svg>
+  </button>
+    <div class="pub-info">
+      <h3 lang="en"><a href="work/event-mllm.html">Learning to See through Illumination Extremes with Event Streaming in Multimodal Large Language Models</a></h3>
+      <p class="authors" lang="en"><span class="author">Baoheng Zhang</span>, <span class="author">Jiahui Liu</span>, <span class="author">Gui Zhao</span>, <span class="author">Weizhou Zhang</span>, <span class="author">Yixuan Ma</span>, <span class="author"><strong>Jun Jiang</strong></span>, <span class="author">Yingxian Chen</span>, <span class="author">Wilton W.T. Fok</span>, <span class="author">Xiaojuan Qi</span>, <span class="author">Hayden Kwok-Hay So</span></p>
+      <p class="venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)<span class="year">2026</span> <a class="venue-metrics" href="https://www.its.ac.id/drpm/wp-content/uploads/sites/71/2026/11/DP_DRPM-ITS_008-Katalog_Jurnal_Top_Tier_per_Bidang_QS.pdf#page=21">2025 CiteScore 49.1</a><span class="pub-lane"><span data-zh="合作研究">Collaborations</span></span></p>
+      <div class="actions">
+    <a class="inline" href="https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Learning_to_See_through_Illumination_Extremes_with_Event_Streaming_in_CVPR_2026_paper.pdf"><svg aria-hidden="true"><use href="#paper"/></svg><span data-zh="原文">Paper</span></a>
+
+
+
+
+
+    <button type="button" class="inline cite" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#braces"/></svg>BibTeX</button>
+    <button type="button" class="inline summary" aria-expanded="false" aria-controls="summary-event-mllm"><span data-zh="简介">Summary</span><svg aria-hidden="true"><use href="#down"/></svg></button>
+  </div><template class="citation">@inproceedings{zhang2026event,
+  title = {{Learning to See through Illumination Extremes with Event Streaming in Multimodal Large Language Models}},
+  author = {Zhang, Baoheng and Liu, Jiahui and Zhao, Gui and Zhang, Weizhou and Ma, Yixuan and Jiang, Jun and Chen, Yingxian and Fok, Wilton W.T. and Qi, Xiaojuan and So, Hayden Kwok-Hay},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  year = {2026},
+  url = {https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Learning_to_See_through_Illumination_Extremes_with_Event_Streaming_in_CVPR_2026_paper.pdf}
+}</template>
+      <p hidden id="summary-event-mllm" class="abstract"><span data-zh="强光或黑暗让相机丢失细节时，亮度变化仍能提供运动物体的线索。">When glare or darkness erases detail in a camera frame, changes in brightness can still reveal moving objects.</span> <a class="inline more" href="work/event-mllm.html"><span data-zh="查看详情">Explore</span> <svg aria-hidden="true"><use href="#out"/></svg></a></p>
+    </div>
+  </article>
+<article class="publication research">
+
+    <button type="button" class="thumbnail" aria-haspopup="dialog">
+    <img src="content/2025_paper_digitaltwin/images/digital-twin.webp" width="960" height="540" alt="The monitoring interface links a sensor to its location in the building." data-alt-zh="平台将传感器读数关联到建筑中的具体位置。" loading="lazy">
+    <svg aria-hidden="true"><use href="#expand"/></svg>
+  </button>
+    <div class="pub-info">
+      <h3 lang="en"><a href="work/digital-twin.html">Game engine-empowered digital twin for seismic damage simulation of buildings</a></h3>
+      <p class="authors" lang="en"><span class="author"><strong>Jun Jiang</strong></span>, <span class="author">Chen Xiong</span>, <span class="author">Zhen Xu</span>, <span class="author">Liu Mei</span>, <span class="author">Lixiao Li</span>, <span class="author">Wujian Long</span></p>
+      <p class="venue">Engineering Structures (ES)<span class="year">2025</span> <a class="venue-metrics" href="https://akaturk.com/journals/15652?lang=en">2025 IF 7.6 · JCR Q1</a><span class="pub-lane"><span data-zh="研究主线">Main research</span></span></p>
+      <div class="actions">
+    <a class="inline" href="https://doi.org/10.1016/j.engstruct.2025.119839"><svg aria-hidden="true"><use href="#paper"/></svg><span data-zh="原文">Paper</span></a>
+
+
+
+
+
+    <button type="button" class="inline cite" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#braces"/></svg>BibTeX</button>
+    <button type="button" class="inline summary" aria-expanded="false" aria-controls="summary-digital-twin"><span data-zh="简介">Summary</span><svg aria-hidden="true"><use href="#down"/></svg></button>
+  </div><template class="citation">@article{jiang2025game,
+  title = {{Game engine-empowered digital twin for seismic damage simulation of buildings}},
+  author = {Jiang, Jun and Xiong, Chen and Xu, Zhen and Mei, Liu and Li, Lixiao and Long, Wujian},
+  journal = {Engineering Structures},
+  volume = {330},
+  pages = {119839},
+  year = {2025},
+  doi = {10.1016/j.engstruct.2025.119839}
+}</template>
+      <p hidden id="summary-digital-twin" class="abstract"><span data-zh="地震来临时，建筑和里面的物品会怎样运动？我们在虚幻引擎中同时模拟两者。">What happens to a building and the objects inside it when an earthquake strikes? We simulated both in Unreal Engine.</span> <a class="inline more" href="work/digital-twin.html"><span data-zh="查看详情">Explore</span> <svg aria-hidden="true"><use href="#out"/></svg></a></p>
+    </div>
+  </article>
+    </div>
+</section><dialog id="film-synurbansat" class="film-dialog" aria-labelledby="film-title-synurbansat">
+    <div class="dialog-head">
+      <h2 id="film-title-synurbansat">SynUrbanSAT · <span data-zh="项目短片">Project film</span></h2>
+      <button type="button" class="close" autofocus><svg aria-hidden="true"><use href="#close"/></svg><span class="sr-only"><span data-zh="关闭">Close</span></span></button>
+    </div>
+    <figure class="project-film" id="synurbansat-player">
+        <video controls playsinline preload="none" width="1600" height="900"
+          poster="content/2026_paper_synurbansat/images/film-poster.jpg" src="content/2026_paper_synurbansat/videos/synurbansat.mp4" data-zh-src="content/2026_paper_synurbansat/videos/synurbansat-zh.mp4"
+          aria-label="SynUrbanSAT project film" data-label-zh="SynUrbanSAT 项目短片"></video>
+        <div class="film-chapters" role="group" aria-label="Film chapters" data-label-zh="短片章节">
+          <button type="button" data-seek="2.5">
+            <span class="stamp">0:03</span><span data-zh="六个街区">Six scenes</span>
+          </button><button type="button" data-seek="12.5">
+            <span class="stamp">0:13</span><span data-zh="数据合成">Data synthesis</span>
+          </button><button type="button" data-seek="37.5">
+            <span class="stamp">0:38</span><span data-zh="三维对比">3D comparison</span>
+          </button><button type="button" data-seek="50">
+            <span class="stamp">0:50</span><span data-zh="测试结果">Results</span>
+          </button>
+        </div>
+        <figcaption>
+          <span data-zh="短片将建筑高度放大至两倍，便于观察。评分使用原始高度。">The film doubles building heights for visibility. Scores use the original heights.</span>
+          <span>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span>
+        </figcaption>
+      </figure>
+  </dialog></main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year">2026</span> <span data-zh="江俊">Jun Jiang</span></span>
+      <a class="inline" href="mailto:jasonjiang@connect.hku.hk"><svg aria-hidden="true"><use href="#mail"/></svg>jasonjiang@connect.hku.hk</a>
+      <a class="inline top" href="#content"><span data-zh="回到顶部">Back to top</span><svg aria-hidden="true"><use href="#up"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="popup" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button type="button" class="close" autofocus><svg aria-hidden="true"><use href="#close"/></svg><span class="sr-only" data-zh="关闭">Close</span></button>
+    </div>
+    <img id="preview" alt="" hidden>
+    <div id="cover-preview" hidden></div>
+    <a id="original" class="more" target="_blank" rel="noopener" data-zh="查看原图 ↗" hidden>Open full-size image ↗</a>
+    <div id="reference" hidden>
+      <pre><code></code></pre>
+      <button class="inline" id="copy-citation" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite"></span></button>
+    </div>
+  </dialog>
+</body>
+</html>

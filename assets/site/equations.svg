@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <title>Structural dynamics and diffusion — pen lettering</title>
+  <!-- Pen strokes on a y=24 baseline. The second pass adds pressure on downstrokes. -->
+  <defs>
+    <path id="m" d="M0 14Q5 7 4 14L1 24Q7 10 11 11Q14 11 9 24C18 6 22 9 18 18Q14 28 22 21"/>
+    <path id="x" d="M0 14C10 4 5 28 14 22M14 11C11 8 6 24 1 24Q-1 24 0 22M4 12Q6 13 8 20" />
+    <path id="c" d="M11 14C14 5 2 12 1 20Q0 29 13 20M3 15Q0 20 2 23"/>
+    <path id="k" d="M0 24C10 -5 13 -2 4 12M3 18Q14 7 12 13Q11 16 4 17Q10 28 14 21"/>
+    <path id="p" d="M5 10Q4 17 -1 33M4 16C16 2 21 23 4 24L2 23M4 17L1 28"/>
+    <path id="t" d="M9 4C7 9 -5 34 10 20M0 12L12 11M6 11L3 20"/>
+    <path id="left" d="M11 2Q-2 14 5 29M4 13Q2 18 4 26"/>
+    <path id="right" d="M4 2Q14 16 0 29M7 9Q9 16 6 21"/>
+    <path id="comma" d="M2 26Q8 20 1 30"/>
+    <path id="plus" d="M0 17L14 16M8 10L6 24"/>
+    <path id="equals" d="M0 13L16 12M-1 20L15 19"/>
+    <path id="approx" d="M0 14C6 4 12 21 18 10M-1 21C6 11 12 28 17 17"/>
+    <path id="s" d="M10 13C15 6 -1 11 4 16C19 24 -4 27 1 21M5 16L9 20"/>
+    <path id="theta" d="M11 2C5 2 -5 25 5 25C14 25 20 -1 10 2M3 14L13 13M5 8Q0 17 2 22"/>
+    <path id="epsilon" d="M14 13C13 6 0 14 6 17L10 17C-4 16 -1 30 14 21M4 19Q0 22 4 24"/>
+    <path id="nabla" d="M1 4Q8 5 23 3L9 25ZM2 5L9 23"/>
+    <path id="l" d="M4 15C18 -1 9 -6 3 14Q-2 32 11 19M4 13Q1 20 3 23"/>
+    <path id="o" d="M10 11C3 8 -4 27 5 24C11 22 15 8 8 12Q7 17 15 14M4 13L2 18"/>
+    <path id="g" d="M12 13C11 6 -3 20 2 23Q5 25 13 11C11 26 5 39 -2 33Q-5 30 15 21M12 15L9 25"/>
+    <path id="E" d="M4 4L22 3L21 7M8 4L2 24L19 23L20 20M5 14L16 13M11 4L5 24"/>
+    <path id="G" d="M21 9C28 -7 2 5 1 19C0 29 16 24 20 14M11 16L23 14M19 15L16 26M6 9Q-1 19 4 23"/>
+    <path id="H" d="M2 23L9 3M18 4L12 25M0 15L21 13M8 4L3 22M17 5L13 23"/>
+    <path id="e" d="M1 19C14 17 12 6 5 12C-3 20 0 30 13 20M4 14L2 19"/>
+    <path id="gamma" d="M0 12Q7 5 6 26C5 42 1 29 14 10"/>
+    <path id="i" d="M5 11Q-3 30 8 21M7 5L7.4 4" />
+    <path id="n" d="M0 14Q8 5 1 24C9 8 16 7 12 17Q7 29 16 21"/>
+    <path id="omega" d="M6 10C-5 21 4 31 11 17C9 34 25 16 19 10M3 14Q0 20 3 23M11 18Q10 23 13 24"/>
+    <path id="d" d="M13 13C10 5 -3 22 2 24Q9 25 18 1Q5 32 16 21"/>
+    <g id="wd"><use href="#omega"/><use href="#d" transform="translate(20 16) scale(.59)"/></g>
+    <g id="xt"><use href="#x"/><use href="#t" transform="translate(14 15) scale(.65)"/></g>
+    <g id="time"><use href="#left"/><use x="11" href="#t"/><use x="24" href="#right"/></g>
+    <g id="input"><use href="#xt"/><use x="23" href="#comma"/><use x="34" href="#t"/></g>
+  </defs>
+  <g id="motion">
+    <title>mẍ + cẋ + kx = p(t)</title>
+    <use href="#m"/><use x="24" href="#x"/>
+    <path d="M30 5l.4 -1M36 5l.4 -1M84 5l.5 -1" stroke-width="3"/>
+    <use x="44" href="#plus"/><use x="64" href="#c"/><use x="77" href="#x"/>
+    <use x="99" href="#plus"/><use x="120" href="#k"/><use x="135" href="#x"/>
+    <use x="157" href="#equals"/><use x="182" href="#p"/><use x="198" href="#time"/>
+  </g>
+  <g id="green">
+    <title>G(t) = H(t) exp(−γt) sin(ω_d t) / (mω_d), γ = c/(2m), ω_d² = k/m − γ²</title>
+    <use href="#G"/><use x="23" href="#time"/><use x="64" href="#equals"/>
+    <g transform="translate(90 -12) scale(.86)">
+      <use href="#H"/><use x="21" href="#time"/><use x="58" href="#e"/>
+      <g transform="translate(72 -4) scale(.66)"><path d="M0 16L12 15"/><use x="15" href="#gamma"/><use x="32" href="#t"/></g>
+      <use x="109" href="#s"/><use x="122" href="#i"/><use x="132" href="#n"/>
+      <use x="149" href="#left"/><use x="161" href="#wd"/><use x="194" href="#t"/><use x="207" href="#right"/>
+    </g>
+    <path d="M88 17Q148 15 276 15" stroke-width="1.35"/>
+    <g transform="translate(160 17) scale(.8)"><use href="#m"/><use x="24" href="#wd"/></g>
+  </g>
+  <g id="score">
+    <title>s_θ(x,t) ≈ ∇_x log p_t(x)</title>
+    <use href="#s"/><use href="#theta" transform="translate(12 14) scale(.7)"/>
+    <use x="25" href="#left"/><use x="37" href="#x"/><use x="53" href="#comma"/><use x="63" href="#t"/><use x="77" href="#right"/>
+    <use x="94" href="#approx"/><use x="121" href="#nabla"/><use href="#x" transform="translate(136 14) scale(.7)"/>
+    <use x="154" href="#l"/><use x="165" href="#o"/><use x="181" href="#g"/>
+    <use x="204" href="#p"/><use href="#t" transform="translate(219 14) scale(.7)"/>
+    <use x="231" href="#left"/><use x="243" href="#x"/><use x="261" href="#right"/>
+  </g>
+  <g id="noise">
+    <title>ε_θ(x_t,t) ≈ 𝔼[ε | x_t,t]</title>
+    <use href="#epsilon"/><use href="#theta" transform="translate(15 14) scale(.7)"/>
+    <use x="29" href="#left"/><use x="41" href="#input"/><use x="89" href="#right"/>
+    <use x="106" href="#approx"/><use x="133" href="#E"/>
+    <path d="M172 3L164 3L160 30L169 30M199 3L196 30M266 3H274L270 30H261"/>
+    <use x="176" href="#epsilon"/><use x="209" href="#input"/>
+  </g>
+</svg>

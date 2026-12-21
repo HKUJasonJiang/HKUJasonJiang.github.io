@@ -39,12 +39,12 @@
   <header>
     <div class="container bar">
       <a class="brand" href="#about">
-        <img src="assets/site/mark.svg" width="46" height="38" alt="">
+        <img src="assets/site/mark.svg" width="38" height="38" alt="">
         <span data-zh="江俊">Jun Jiang</span>
       </a>
       <nav id="navigation" aria-label="Main">
         <a href="#about" aria-current="location" data-zh="关于我">About</a>
-        <a href="#map" data-zh="学术研究">Research</a>
+        <a href="#research" data-zh="学术研究">Research</a>
         <a href="#projects" data-zh="个人项目">Projects</a>
         <a href="#experience" data-zh="个人经历">Experience</a>
         <a href="#awards" data-zh="荣誉奖项">Awards</a>
@@ -79,7 +79,7 @@
             </div>
           </div>
           <div class="bio">
-            <p class="focus"><span data-zh="我的研究聚焦于">My research focuses on interdisciplinary topics such as </span><a href="#map" data-zh="基于物理的深度学习">physics-based deep learning</a><span data-zh="等跨学科课题。我专注于结构抗震评估与生成式模型。">. I specialize in the seismic assessment of structures and in generative models.</span></p>
+            <p class="focus"><span data-zh="我的研究聚焦于">My research focuses on interdisciplinary topics such as </span><a href="#research" data-zh="基于物理的深度学习">physics-based deep learning</a><span data-zh="等跨学科课题。我专注于结构抗震评估与生成式模型。">. I specialize in the seismic assessment of structures and in generative models.</span></p>
             <p class="advisors"><span data-zh="我的博士生导师是">I’m supervised by </span><a href="https://www.civil.hku.hk/pp-wangxg.html" data-zh="王旭光">Xuguang Wang</a><span data-zh="，联合导师是"> and co‑supervised by </span><a href="https://ece.hku.hk/people/xjqi/" data-zh="齐晓娟">Xiaojuan Qi</a><span data-zh="。">.</span>
               <span class="labs"><span data-zh="我是 AURORA（极光）实验室和 ">I’m a member of the AURORA Lab and the </span><a href="https://cvmi.hku.hk/" data-zh="CVMI 实验室">CVMI Lab</a><span data-zh="的成员。">.</span></span></p>
           </div>
@@ -233,274 +233,13 @@ freq = np.fft.rfftfreq
       </ul>
     </section>
 
-    <section class="journey" id="map" aria-labelledby="map-title">
-  <div class="container">
-    <div class="map-heading">
-      <div class="work-title">
-        <h2 id="map-title"><span data-zh="学术研究">Research</span><span class="entry-count">5</span></h2>
-        <div class="view-switch" role="group" aria-label="View" data-label-zh="视图">
-          <button type="button" class="inline" data-view="list" aria-pressed="true" aria-controls="work-list">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.6M3 12h.6M3 19h.6"/></svg><span data-zh="列表">List</span>
-          </button>
-          <button type="button" class="inline" data-view="map" aria-pressed="false" aria-controls="track">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg><span data-zh="地图">Map</span>
-          </button>
-        </div>
-      </div>
-      <a class="inline more browse-all" href="publications.html"><span data-zh="全部论文">All publications</span><svg aria-hidden="true"><use href="#out"/></svg></a>
-      <div class="legend" role="group" aria-labelledby="map-title" hidden>
-        <button type="button" class="research" data-toggle="research" aria-pressed="true" aria-controls="track"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.1 6.8 11 12 5.5"/></svg><span data-zh="研究主线">Research</span></button><button type="button" class="project" data-toggle="project" aria-pressed="true" aria-controls="track"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.1 6.8 11 12 5.5"/></svg><span data-zh="个人项目">Projects</span></button><button type="button" class="collab" data-toggle="collab" aria-pressed="true" aria-controls="track"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.1 6.8 11 12 5.5"/></svg><span data-zh="合作研究">Collaborations</span></button>
-      </div>
-      <div class="map-tools" hidden>
-        <button class="filter-toggle" type="button" aria-controls="map-options" aria-expanded="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></svg>
-          <span data-zh="筛选">Filter</span><span class="num-hidden" hidden></span>
-        </button>
-        <div id="map-options" hidden>
-          <div class="option-head"><strong><span data-zh="显示内容">Visible work</span></strong><button type="button" data-reset><span data-zh="显示全部">Show all</span></button></div>
-          <div class="options-body">
-            <div class="period-options">
-              <label class="period-title"><input type="checkbox" checked data-group="2022">2022</label>
-              <label class="project"><input type="checkbox" data-work="szubigproject" checked>
-              SmartSZU</label><label class="project"><input type="checkbox" data-work="superccte" checked>
-              SmartCCTE</label>
-            </div><div class="period-options">
-              <label class="period-title"><input type="checkbox" checked data-group="2024">2024</label>
-              <label class="project"><input type="checkbox" data-work="smartsz" checked>
-              SmartSZ</label>
-            </div><div class="period-options">
-              <label class="period-title"><input type="checkbox" checked data-group="2025">2025</label>
-              <label class="research"><input type="checkbox" data-work="digital-twin" checked>
-              Seismic Digital Twin</label>
-            </div><div class="period-options">
-              <label class="period-title"><input type="checkbox" checked data-group="2026">2026</label>
-              <label class="project"><input type="checkbox" data-work="city-massing" checked>
-              <span data-zh="程序化城市">Procedural City</span></label><label class="research"><input type="checkbox" data-work="synurbansat" checked>
-              SynUrbanSAT</label><label class="collab"><input type="checkbox" data-work="event-mllm" checked>
-              Event-MLLM</label><label class="collab"><input type="checkbox" data-work="seis-mllm" checked>
-              SeisMLLM</label><label class="research"><input type="checkbox" data-work="seismic-fno" checked>
-              SeFNO</label>
-            </div>
-          </div>
-          <div class="option-foot"><span class="tally" aria-live="polite"></span><button type="button" class="done"><span data-zh="完成">Done</span></button></div>
-        </div>
-      </div>
-    </div>
-    <div class="arrows" hidden>
-      <button type="button" class="prev" aria-controls="track"><svg aria-hidden="true"><use href="#up"/></svg><span class="sr-only"><span data-zh="向左浏览">Scroll left</span></span></button>
-      <div class="date-index">
-        <button type="button" data-jump="2022" aria-controls="track">2022</button><button type="button" data-jump="2024" aria-controls="track">2024</button><button type="button" data-jump="2025" aria-controls="track">2025</button><button type="button" data-jump="2026" aria-controls="track">2026</button>
-      </div>
-      <button type="button" class="next" aria-controls="track"><svg aria-hidden="true"><use href="#up"/></svg><span class="sr-only"><span data-zh="向右浏览">Scroll right</span></span></button>
-    </div>
-    <div class="atlas" hidden>
-      <div id="track" tabindex="0" aria-labelledby="map-title">
-        <div class="network">
-          <svg aria-hidden="true" class="route"></svg>
-          <div class="dates" aria-hidden="true"><span data-date="2022">2022</span><span data-date="2024">2024</span><span data-date="2025">2025</span><span data-date="2026">2026</span></div>
-          <ol class="stops project" data-lane="project" aria-label="Projects" data-label-zh="个人项目">
-            <li data-id="szubigproject" data-period="2022" data-preview="content/2022_project_smartszu/images/ue-szu-1.webp">
-      <a href="work/szubigproject.html?view=map" draggable="false">
-        <span class="mini"><span class="split-cover" data-project="SmartSZU" aria-hidden="true">
-    <span style="--focus:32%;--bleed:3%"><img src="content/2022_project_smartszu/images/canghai-campus.webp" alt="Canghai Campus" data-alt-zh="沧海校区全景" draggable="false" loading="lazy"></span><span style="--focus:46%;--bleed:5%"><img src="content/2022_project_smartszu/images/ue-szu-2.webp" alt="Fourth-floor cutaway" data-alt-zh="四层剖面" draggable="false" loading="lazy"></span>
-  </span></span>
-        <span class="marker"></span>
-        <strong>SmartSZU</strong>
-
-        <span class="sr-only">2022</span>
-      </a>
-
-      <div class="teaser" hidden>
-        <span class="peek-meta">
-
-          <span class="peek-date"><span data-zh="个人项目">Projects</span> · 2022</span>
-        </span>
-        <strong>SmartSZU <span class="engine-label">[Unreal Engine]</span> <span class="engine-label">[BIM]</span> <span class="engine-label">[Physics Simulation]</span></strong>
-
-        <span class="description"><span data-zh="深圳大学沧海校区的数字孪生将 BIM 建筑模型与 GIS 地理数据结合，支持物理仿真。管理人员可以逐层管理楼宇，访客可以了解各学院及其设施。">The Canghai campus digital twin combines BIM models, GIS data and physics simulation. Campus staff can manage buildings floor by floor, while visitors can explore the colleges and their facilities.</span></span>
-        <span class="inline"><span data-zh="查看详情">Explore</span> <svg aria-hidden="true"><use href="#out"/></svg></span>
-      </div>
-    </li>
-<li data-id="superccte" data-period="2022" data-preview="content/2022_project_smartccte/images/ue-ccte-1.webp">
-      <a href="work/superccte.html?view=map" draggable="false">
-        <span class="mini"><span class="split-cover" data-project="SmartCCTE" aria-hidden="true">
-    <span style="--focus:56%;--bleed:16%"><img src="content/2022_project_smartccte/images/ue-ccte-3.webp" alt="Room temperatures" data-alt-zh="房间温度监测" draggable="false" loading="lazy"></span><span style="--focus:45%;--bleed:26%"><img src="content/2022_project_smartccte/images/ue-ccte-1.webp" alt="Third-person walkthrough" data-alt-zh="第三人称漫游" draggable="false" loading="lazy"></span>
-  </span></span>
-        <span class="marker"></span>
-        <strong>SmartCCTE</strong>
-
-        <span class="sr-only">2022</span>
-      </a>
-
-      <div class="teaser" hidden>
-        <span class="peek-meta">
-
-          <span class="peek-date"><span data-zh="个人项目">Projects</span> · 2022</span>
-        </span>
-        <strong>SmartCCTE <span class="engine-label">[Unreal Engine]</span> <span class="engine-label">[BIM]</span> <span class="engine-label">[PointCloud]</span> <span class="engine-label">[VR]</span></strong>
-
-        <span class="description"><span data-zh="为深圳大学土木与交通工程学院搭建楼宇与实验室数字孪生，融合 BIM、实测点云和温湿度传感器数据，支持设施管理和 VR 交互。">SmartCCTE combines BIM, measured point clouds and live temperature and humidity readings for Shenzhen University’s College of Civil and Transportation Engineering. Staff can manage facilities and explore laboratories in VR.</span></span>
-        <span class="inline"><span data-zh="查看详情">Explore</span> <svg aria-hidden="true"><use href="#out"/></svg></span>
-      </div>
-    </li>
-<li data-id="smartsz" data-period="2024" data-preview="content/2024_project_smartsz/images/region-10499.webp">
-      <a href="work/smartsz.html?view=map" draggable="false">
-        <span class="mini"><span class="split-cover" data-project="SmartSZ" aria-hidden="true">
-    <span style="--focus:57%;--bleed:5%"><img src="content/2024_project_smartsz/images/ue-smart-4.webp" alt="Campus walkthrough" data-alt-zh="校园漫游" draggable="false" loading="lazy"></span><span style="--focus:51%;--bleed:6%"><img src="content/2024_project_smartsz/images/region-10499.webp" alt="Regional seismic damage" data-alt-zh="区域震害模拟" draggable="false" loading="lazy"></span>
-  </span></span>
-        <span class="marker"></span>
-        <strong>SmartSZ</strong>
-
-        <span class="sr-only">2024</span>
-      </a>
-
-      <div class="teaser" hidden>
-        <span class="peek-meta">
-          <span class="ink-note featured"><span class="sr-only">Featured</span></span>
-          <span class="peek-date"><span data-zh="个人项目">Projects</span> · 2024</span>
-        </span>
-        <strong>SmartSZ <span class="engine-label">[Unreal Engine]</span> <span class="engine-label">[BIM]</span> <span class="engine-label">[Physics Simulation]</span> <span class="engine-label">[LLM]</span> <span class="engine-label">[MCP]</span></strong>
-
-        <span class="description"><span data-zh="以深圳大学粤海校区及周边片区为场景，整合 BIM 与在线振动传感器数据，支持 2,976 栋建筑的区域震害模拟。内嵌在虚幻引擎中的 AI 智能体可以检索资料、理解指令并控制场景。">SmartSZ connects BIM, live vibration sensors and earthquake damage simulations for 2,976 buildings in Shenzhen. An AI agent embedded in Unreal Engine retrieves records and turns natural language into scene commands.</span></span>
-        <span class="inline"><span data-zh="查看详情">Explore</span> <svg aria-hidden="true"><use href="#out"/></svg></span>
-      </div>
-    </li>
-<li data-id="city-massing" data-period="2026" data-preview="content/2026_project_citymassing/images/omaha-7.webp">
-      <a href="work/city-massing.html?view=map" draggable="false">
-        <span class="mini"><span class="split-cover" data-project="Procedural City" aria-hidden="true">
-    <span style="--focus:50%;--bleed:0%"><img src="content/2026_project_citymassing/images/tiles/fig-52.webp" alt="Synthetic satellite image" data-alt-zh="合成卫星影像" draggable="false" loading="lazy"></span><span style="--focus:51%;--bleed:3%"><img src="content/2026_project_citymassing/images/omaha-7.webp" alt="3D semantic map" data-alt-zh="三维语义图" draggable="false" loading="lazy"></span>
-  </span></span>
-        <span class="marker"></span>
-        <strong>Procedural City</strong>
-
-        <span class="sr-only">2026</span>
-      </a>
-
-      <div class="teaser" hidden>
-        <span class="peek-meta">
-          <span class="ink-note fresh"><span class="sr-only">New!</span></span>
-          <span class="peek-date"><span data-zh="个人项目">Projects</span> · 2026</span>
-        </span>
-        <strong><span data-zh="程序化城市">Procedural City</span> <span class="engine-label">[Blender]</span></strong>
-
-        <span class="description"><span data-zh="为 SynUrbanSAT 开发的 Blender 城市场景生成工具。基于 OpenStreetMap 数据，程序化生成并控制区域内的建筑、道路与植被，为遥感和计算机视觉任务提供对齐的二维与三维监督数据。">I built SynUrbanSAT’s scene generator in Blender. It uses OpenStreetMap data to control buildings, roads and vegetation and produces aligned 2D and 3D labels for remote sensing and computer vision.</span></span>
-        <span class="inline"><span data-zh="查看详情">Explore</span> <svg aria-hidden="true"><use href="#out"/></svg></span>
-      </div>
-    </li>
-          </ol>
-<ol class="stops research" data-lane="research" aria-label="Main research" data-label-zh="研究主线">
-            <li data-id="digital-twin" data-period="2025" data-preview="content/2025_paper_digitaltwin/images/digital-twin.webp">
-      <a href="work/digital-twin.html?view=map" draggable="false">
-        <span class="spot art-2" aria-hidden="true"></span>
-        <span class="marker"></span>
-        <strong>Seismic Digital Twin</strong>
-        <span class="subject">Engineering Structures (ES)</span>
-        <span class="sr-only">2025</span>
-      </a>
-
-      <div class="teaser" hidden>
-        <span class="peek-meta">
-
-          <span class="peek-date"><span data-zh="研究主线">Main research</span> · 2025</span>
-        </span>
-        <strong>Seismic Digital Twin</strong>
-        <span class="peek-venue">Engineering Structures (ES)<br>2025 IF 7.6 · JCR Q1</span>
-        <span class="description"><span data-zh="地震来临时，建筑和里面的物品会怎样运动？我们在虚幻引擎中同时模拟两者。">What happens to a building and the objects inside it when an earthquake strikes? We simulated both in Unreal Engine.</span></span>
-        <span class="inline"><span data-zh="查看详情">Explore</span> <svg aria-hidden="true"><use href="#out"/></svg></span>
-      </div>
-    </li>
-<li data-id="synurbansat" data-period="2026" data-preview="content/2026_paper_synurbansat/images/film-poster.jpg">
-      <a href="work/synurbansat.html?view=map" draggable="false">
-        <span class="spot art-3" aria-hidden="true"></span>
-        <span class="marker"></span>
-        <strong>SynUrbanSAT</strong>
-
-        <span class="sr-only">2026</span>
-      </a>
-      <div class="station-film"><span data-zh="arXiv 预印本">arXiv preprint</span><button type="button" class="film-link" aria-haspopup="dialog" aria-controls="film-synurbansat"
-    aria-label="Watch SynUrbanSAT · 1:03" data-label-zh="播放 SynUrbanSAT 短片 · 1:03">
-    <span class="inline"><svg aria-hidden="true"><use href="#play"/></svg>1:03</span>
-  </button></div>
-      <div class="teaser" hidden>
-        <span class="peek-meta">
-          <span class="ink-note featured"><span class="sr-only">Featured</span></span><span class="ink-note fresh"><span class="sr-only">New!</span></span>
-          <span class="peek-date"><span data-zh="研究主线">Main research</span> · 2026</span>
-        </span>
-        <strong>SynUrbanSAT</strong>
-        <span class="peek-venue"><span data-zh="arXiv 预印本">arXiv preprint</span></span>
-        <span class="description"><span data-zh="我们用合成卫星影像训练模型，从单张真实影像还原建筑。数据集覆盖 20 座城市的 20,097 个街区。">We use synthetic satellite images to train models to recover building heights from one real image. Our dataset covers 20,097 tiles across 20 cities.</span></span>
-        <span class="inline"><span data-zh="查看详情">Explore</span> <svg aria-hidden="true"><use href="#out"/></svg></span>
-      </div>
-    </li>
-<li data-id="seismic-fno" data-period="2026" data-preview="content/2026_paper_sefno/images/fno-model.jpg">
-      <a href="work/seismic-fno.html?view=map" draggable="false">
-        <span class="spot art-4" aria-hidden="true"></span>
-        <span class="marker"></span>
-        <strong>SeFNO</strong>
-        <span class="subject">CACAIE</span>
-        <span class="sr-only">2026</span>
-      </a>
-
-      <div class="teaser" hidden>
-        <span class="peek-meta">
-          <span class="ink-note featured"><span class="sr-only">Featured</span></span>
-          <span class="peek-date"><span data-zh="研究主线">Main research</span> · 2026</span>
-        </span>
-        <strong>SeFNO</strong>
-        <span class="peek-venue">Computer-Aided Civil and Infrastructure Engineering (CACAIE)<br>2025 IF 9.2 · JCR Q1</span>
-        <span class="description"><span data-zh="在 20 Hz 数据上训练后，SeFNO 在 50 Hz 测试网格上的加速度时程 R² 仍达 0.932。我们研究了这种稳定性对地震响应评估的意义。">On a 50 Hz test grid, SeFNO retained a time-history R² of 0.932 after training at 20 Hz. We tested when this stability matters for seismic assessment.</span></span>
-        <span class="inline"><span data-zh="查看详情">Explore</span> <svg aria-hidden="true"><use href="#out"/></svg></span>
-      </div>
-    </li>
-          </ol>
-<ol class="stops collab" data-lane="collab" aria-label="Collaborations" data-label-zh="合作研究">
-            <li data-id="event-mllm" data-period="2026" data-preview="content/2026_paper_eventmllm/images/fig-188.webp">
-      <a href="work/event-mllm.html?view=map" draggable="false">
-        <span class="spot art-7" aria-hidden="true"></span>
-        <span class="marker"></span>
-        <strong>Event-MLLM</strong>
-        <span class="subject">CVPR 2026</span>
-
-      </a>
-
-      <div class="teaser" hidden>
-        <span class="peek-meta">
-
-          <span class="peek-date"><span data-zh="合作研究">Collaborations</span> · 2026</span>
-        </span>
-        <strong>Event-MLLM</strong>
-        <span class="peek-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)<br>2025 CiteScore 49.1</span>
-        <span class="description"><span data-zh="强光或黑暗让相机丢失细节时，亮度变化仍能提供运动物体的线索。">When glare or darkness erases detail in a camera frame, changes in brightness can still reveal moving objects.</span></span>
-        <span class="inline"><span data-zh="查看详情">Explore</span> <svg aria-hidden="true"><use href="#out"/></svg></span>
-      </div>
-    </li>
-<li data-id="seis-mllm" data-period="2026" data-preview="content/2026_paper_seismllm/images/fig-187.webp">
-      <a href="work/seis-mllm.html?view=map" draggable="false">
-        <span class="spot art-8" aria-hidden="true"></span>
-        <span class="marker"></span>
-        <strong>SeisMLLM</strong>
-        <span class="subject">AEI 2026</span>
-
-      </a>
-
-      <div class="teaser" hidden>
-        <span class="peek-meta">
-
-          <span class="peek-date"><span data-zh="合作研究">Collaborations</span> · 2026</span>
-        </span>
-        <strong>SeisMLLM</strong>
-        <span class="peek-venue">Advanced Engineering Informatics (AEI)<br>2025 IF 11.5 · JCR Q1</span>
-        <span class="description"><span data-zh="SeisMLLM 从震后建筑照片中识别损伤，同时检索相似的历史震例和工程评估条文，解释建筑安全评估的依据。">SeisMLLM retrieves both past earthquake cases and engineering criteria to assess building safety from photos taken after an earthquake.</span></span>
-        <span class="inline"><span data-zh="查看详情">Explore</span> <svg aria-hidden="true"><use href="#out"/></svg></span>
-      </div>
-    </li>
-          </ol>
-        </div>
-      </div>
-      <a class="peek" tabindex="-1" hidden><img alt=""><span class="peek-text"></span></a>
-    </div>
     <div id="work-list">
-    <ol id="list-publications" aria-labelledby="map-title"><li class="work-entry research" id="entry-synurbansat" data-entry="synurbansat">
+    <section class="container" id="research" aria-labelledby="research-title">
+      <div class="section-head">
+        <h2 id="research-title"><span data-zh="学术研究">Research</span><span class="entry-count">5</span></h2>
+        <a class="inline more browse-all" href="publications.html"><span data-zh="全部论文">All publications</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <ol id="list-publications"><li class="work-entry research" id="entry-synurbansat" data-entry="synurbansat">
       <span class="ink-note featured"><span class="sr-only">Featured</span></span><span class="ink-note fresh"><span class="sr-only">New!</span></span>
       <button type="button" class="film-poster" aria-haspopup="dialog" aria-controls="film-synurbansat"
     aria-label="Watch SynUrbanSAT · 1:03" data-label-zh="播放 SynUrbanSAT 短片 · 1:03">
@@ -508,7 +247,7 @@ freq = np.fft.rfftfreq
   </button>
       <div class="entry-text">
         <div class="entry-meta"><span>SynUrbanSAT</span><span data-zh="arXiv 预印本">arXiv preprint</span><span class="year">2026</span></div>
-        <h3><a href="work/synurbansat.html?view=list">SynUrbanSAT: Controllable Satellite Data Synthesis for Urban Semantic 3D Reconstruction</a></h3>
+        <h3><a href="work/synurbansat.html">SynUrbanSAT: Controllable Satellite Data Synthesis for Urban Semantic 3D Reconstruction</a></h3>
 
         <p class="authors" lang="en"><span class="author"><strong>Jun Jiang</strong></span>, <span class="author">Yixuan Ma</span>, <span class="author">Weizhou Zhang</span>, <span class="author">Jiahui Liu</span>, <span class="author">Chirui Chang</span>, <span class="author">Fengyang Ye</span>, <span class="author">Donglin Yang</span>, <span class="author">Xiaojuan Qi</span>, <span class="author">Xuguang Wang</span></p>
       </div>
@@ -522,7 +261,7 @@ freq = np.fft.rfftfreq
   </button>
       <div class="entry-text">
         <div class="entry-meta"><span>SeFNO</span>Computer-Aided Civil and Infrastructure Engineering (CACAIE)<span class="year">2026</span> <a class="venue-metrics" href="https://akaturk.com/journals/18144?lang=en">2025 IF 9.2 · JCR Q1</a></div>
-        <h3><a href="work/seismic-fno.html?view=list">Beyond Fixed-Grid Accuracy: Fourier Neural Operator Surrogates for Deployment-Oriented Seismic Response Assessment</a></h3>
+        <h3><a href="work/seismic-fno.html">Beyond Fixed-Grid Accuracy: Fourier Neural Operator Surrogates for Deployment-Oriented Seismic Response Assessment</a></h3>
 
         <p class="authors" lang="en"><span class="author"><strong>Jun Jiang</strong></span>, <span class="author">Chao Dong</span>, <span class="author">Yixuan Ma</span>, <span class="author">Chen Xiong</span>, <span class="author">Xuguang Wang</span>, <span class="author">M. Shahria Alam</span></p>
       </div>
@@ -536,7 +275,7 @@ freq = np.fft.rfftfreq
   </button>
       <div class="entry-text">
         <div class="entry-meta"><span>SeisMLLM</span>Advanced Engineering Informatics (AEI)<span class="year">2026</span> <a class="venue-metrics" href="https://akaturk.com/journals/23640?lang=en">2025 IF 11.5 · JCR Q1</a></div>
-        <h3><a href="work/seis-mllm.html?view=list">A dual-retrieval augmented Multimodal Large Language Model framework for automatic post-earthquake building safety evaluation</a></h3>
+        <h3><a href="work/seis-mllm.html">A dual-retrieval augmented Multimodal Large Language Model framework for automatic post-earthquake building safety evaluation</a></h3>
 
         <p class="authors" lang="en"><span class="author">Yixuan Ma</span>, <span class="author"><strong>Jun Jiang</strong></span>, <span class="author">Shuo Wang</span>, <span class="author">Jiahui Liu</span>, <span class="author">Xiaojuan Qi</span>, <span class="author">Xuguang Wang</span></p>
       </div>
@@ -550,7 +289,7 @@ freq = np.fft.rfftfreq
   </button>
       <div class="entry-text">
         <div class="entry-meta"><span>Event-MLLM</span>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)<span class="year">2026</span> <a class="venue-metrics" href="https://www.its.ac.id/drpm/wp-content/uploads/sites/71/2026/11/DP_DRPM-ITS_008-Katalog_Jurnal_Top_Tier_per_Bidang_QS.pdf#page=21">2025 CiteScore 49.1</a></div>
-        <h3><a href="work/event-mllm.html?view=list">Learning to See through Illumination Extremes with Event Streaming in Multimodal Large Language Models</a></h3>
+        <h3><a href="work/event-mllm.html">Learning to See through Illumination Extremes with Event Streaming in Multimodal Large Language Models</a></h3>
 
         <p class="authors" lang="en"><span class="author">Baoheng Zhang</span>, <span class="author">Jiahui Liu</span>, <span class="author">Gui Zhao</span>, <span class="author">Weizhou Zhang</span>, <span class="author">Yixuan Ma</span>, <span class="author"><strong>Jun Jiang</strong></span>, <span class="author">Yingxian Chen</span>, <span class="author">Wilton W.T. Fok</span>, <span class="author">Xiaojuan Qi</span>, <span class="author">Hayden Kwok-Hay So</span></p>
       </div>
@@ -564,18 +303,19 @@ freq = np.fft.rfftfreq
   </button>
       <div class="entry-text">
         <div class="entry-meta"><span>Seismic Digital Twin</span>Engineering Structures (ES)<span class="year">2025</span> <a class="venue-metrics" href="https://akaturk.com/journals/15652?lang=en">2025 IF 7.6 · JCR Q1</a></div>
-        <h3><a href="work/digital-twin.html?view=list">Game engine-empowered digital twin for seismic damage simulation of buildings</a></h3>
+        <h3><a href="work/digital-twin.html">Game engine-empowered digital twin for seismic damage simulation of buildings</a></h3>
 
         <p class="authors" lang="en"><span class="author"><strong>Jun Jiang</strong></span>, <span class="author">Chen Xiong</span>, <span class="author">Zhen Xu</span>, <span class="author">Liu Mei</span>, <span class="author">Lixiao Li</span>, <span class="author">Wujian Long</span></p>
       </div>
       <a class="inline entry-paper" href="https://doi.org/10.1016/j.engstruct.2025.119839"><span data-zh="原文">Paper</span><svg aria-hidden="true"><use href="#out"/></svg><span class="sr-only">Seismic Digital Twin</span></a>
     </li></ol>
-    <section id="list-projects" aria-labelledby="list-projects-title">
+    </section>
+    <section class="container" id="projects" aria-labelledby="projects-title">
       <div class="section-head">
-        <h2 id="list-projects-title"><span data-zh="个人项目">Projects</span><span class="entry-count">4</span></h2>
+        <h2 id="projects-title"><span data-zh="个人项目">Projects</span><span class="entry-count">4</span></h2>
         <a class="inline more browse-all" href="projects.html"><span data-zh="全部项目">All projects</span><svg aria-hidden="true"><use href="#out"/></svg></a>
       </div>
-      <ol><li class="work-entry project" id="entry-city-massing" data-entry="city-massing">
+      <ol id="list-projects"><li class="work-entry project" id="entry-city-massing" data-entry="city-massing">
       <span class="ink-note fresh"><span class="sr-only">New!</span></span>
       <button type="button" class="thumbnail" aria-haspopup="dialog">
     <span class="split-cover" data-project="Procedural City">
@@ -585,7 +325,7 @@ freq = np.fft.rfftfreq
   </button>
       <div class="entry-text">
         <div class="entry-meta"><span><span data-zh="程序化城市">Procedural City</span></span> <span class="engine-label">[Blender]</span> <a class="resource-tag" href="https://github.com/HKUJasonJiang/SynUrbanSAT#2-build-a-scene">[<span data-zh="GitHub 源码">GitHub Source</span><svg aria-hidden="true"><use href="#out"/></svg>]</a><span class="year">2026</span></div>
-        <h3><a href="work/city-massing.html?view=list"><span data-zh="为 SynUrbanSAT 程序化生成三维语义城市场景">Procedural 3D semantic scenes for SynUrbanSAT</span></a></h3>
+        <h3><a href="work/city-massing.html"><span data-zh="为 SynUrbanSAT 程序化生成三维语义城市场景">Procedural 3D semantic scenes for SynUrbanSAT</span></a></h3>
         <p class="entry-description"><span data-zh="为 SynUrbanSAT 开发的 Blender 城市场景生成工具。基于 OpenStreetMap 数据，程序化生成并控制区域内的建筑、道路与植被，为遥感和计算机视觉任务提供对齐的二维与三维监督数据。">I built SynUrbanSAT’s scene generator in Blender. It uses OpenStreetMap data to control buildings, roads and vegetation and produces aligned 2D and 3D labels for remote sensing and computer vision.</span></p>
 
       </div>
@@ -601,7 +341,7 @@ freq = np.fft.rfftfreq
   </button>
       <div class="entry-text">
         <div class="entry-meta"><span>SmartSZ</span> <span class="engine-label">[Unreal Engine]</span> <span class="engine-label">[BIM]</span> <span class="engine-label">[Physics Simulation]</span> <span class="engine-label">[LLM]</span> <span class="engine-label">[MCP]</span> <a class="resource-tag" href="https://www.bilibili.com/video/BV1Dr421T78Z/">[<span data-zh="教程">Tutorials</span><svg aria-hidden="true"><use href="#out"/></svg>]</a><span class="year">2024</span></div>
-        <h3><a href="work/smartsz.html?view=list"><span data-zh="智慧与韧性城市中的内嵌 AI 智能体">Smart and resilient cities with embedded AI agents</span></a></h3>
+        <h3><a href="work/smartsz.html"><span data-zh="智慧与韧性城市中的内嵌 AI 智能体">Smart and resilient cities with embedded AI agents</span></a></h3>
         <p class="entry-description"><span data-zh="以深圳大学粤海校区及周边片区为场景，整合 BIM 与在线振动传感器数据，支持 2,976 栋建筑的区域震害模拟。内嵌在虚幻引擎中的 AI 智能体可以检索资料、理解指令并控制场景。">SmartSZ connects BIM, live vibration sensors and earthquake damage simulations for 2,976 buildings in Shenzhen. An AI agent embedded in Unreal Engine retrieves records and turns natural language into scene commands.</span></p>
 
       </div>
@@ -617,7 +357,7 @@ freq = np.fft.rfftfreq
   </button>
       <div class="entry-text">
         <div class="entry-meta"><span>SmartSZU</span> <span class="engine-label">[Unreal Engine]</span> <span class="engine-label">[BIM]</span> <span class="engine-label">[Physics Simulation]</span> <a class="resource-tag" href="https://www.bilibili.com/video/BV1Er4y137PS/">[<span data-zh="教程">Tutorials</span><svg aria-hidden="true"><use href="#out"/></svg>]</a><span class="year">2022</span></div>
-        <h3><a href="work/szubigproject.html?view=list"><span data-zh="数字孪生与智慧校园">A smart campus digital twin for Shenzhen University</span></a></h3>
+        <h3><a href="work/szubigproject.html"><span data-zh="数字孪生与智慧校园">A smart campus digital twin for Shenzhen University</span></a></h3>
         <p class="entry-description"><span data-zh="深圳大学沧海校区的数字孪生将 BIM 建筑模型与 GIS 地理数据结合，支持物理仿真。管理人员可以逐层管理楼宇，访客可以了解各学院及其设施。">The Canghai campus digital twin combines BIM models, GIS data and physics simulation. Campus staff can manage buildings floor by floor, while visitors can explore the colleges and their facilities.</span></p>
 
       </div>
@@ -633,7 +373,7 @@ freq = np.fft.rfftfreq
   </button>
       <div class="entry-text">
         <div class="entry-meta"><span>SmartCCTE</span> <span class="engine-label">[Unreal Engine]</span> <span class="engine-label">[BIM]</span> <span class="engine-label">[PointCloud]</span> <span class="engine-label">[VR]</span> <a class="resource-tag" href="https://space.bilibili.com/33311352/lists/3611080?type=series">[<span data-zh="教程">Tutorials</span><svg aria-hidden="true"><use href="#out"/></svg>]</a><span class="year">2022</span></div>
-        <h3><a href="work/superccte.html?view=list"><span data-zh="数字孪生与智慧楼宇">A digital twin for smart buildings and laboratories</span></a></h3>
+        <h3><a href="work/superccte.html"><span data-zh="数字孪生与智慧楼宇">A digital twin for smart buildings and laboratories</span></a></h3>
         <p class="entry-description"><span data-zh="为深圳大学土木与交通工程学院搭建楼宇与实验室数字孪生，融合 BIM、实测点云和温湿度传感器数据，支持设施管理和 VR 交互。">SmartCCTE combines BIM, measured point clouds and live temperature and humidity readings for Shenzhen University’s College of Civil and Transportation Engineering. Staff can manage facilities and explore laboratories in VR.</span></p>
 
       </div>
@@ -641,166 +381,6 @@ freq = np.fft.rfftfreq
     </li></ol>
     </section>
   </div>
-    <div id="publications" aria-labelledby="map-title" hidden>
-      <div class="section-head">
-        <h2><span data-zh="学术论文">Publications</span></h2>
-        <a class="inline more browse-all" href="publications.html"><span data-zh="全部论文">All publications</span><svg aria-hidden="true"><use href="#out"/></svg></a>
-      </div>
-      <article class="publication research">
-    <span class="ink-note featured"><span class="sr-only">Featured</span></span><span class="ink-note fresh"><span class="sr-only">New!</span></span>
-    <button type="button" class="film-poster" aria-haspopup="dialog" aria-controls="film-synurbansat"
-    aria-label="Watch SynUrbanSAT · 1:03" data-label-zh="播放 SynUrbanSAT 短片 · 1:03">
-    <img class="work-photo" src="content/2026_paper_synurbansat/images/film-poster.jpg" alt="" draggable="false"><span class="inline"><svg aria-hidden="true"><use href="#play"/></svg><span data-zh="观看短片">Watch film</span>1:03</span>
-  </button>
-    <div class="pub-info">
-      <h3 lang="en"><a href="work/synurbansat.html">SynUrbanSAT: Controllable Satellite Data Synthesis for Urban Semantic 3D Reconstruction</a></h3>
-      <p class="authors" lang="en"><span class="author"><strong>Jun Jiang</strong></span>, <span class="author">Yixuan Ma</span>, <span class="author">Weizhou Zhang</span>, <span class="author">Jiahui Liu</span>, <span class="author">Chirui Chang</span>, <span class="author">Fengyang Ye</span>, <span class="author">Donglin Yang</span>, <span class="author">Xiaojuan Qi</span>, <span class="author">Xuguang Wang</span></p>
-      <p class="venue"><span data-zh="arXiv 预印本">arXiv preprint</span><span class="year">2026</span><span class="pub-lane"><span data-zh="研究主线">Main research</span></span></p>
-      <div class="actions">
-    <a class="inline" href="https://hkujasonjiang.github.io/SynUrbanSAT/paper/synurbansat-manuscript.pdf"><svg aria-hidden="true"><use href="#paper"/></svg><span data-zh="预印本 PDF">Preprint PDF</span></a>
-
-    <a class="inline" href="https://github.com/HKUJasonJiang/SynUrbanSAT"><svg aria-hidden="true"><use href="#github"/></svg><span data-zh="代码">Code</span></a>
-
-
-    <a class="inline" href="https://hkujasonjiang.github.io/SynUrbanSAT/"><svg aria-hidden="true"><use href="#out"/></svg><span data-zh="项目主页">Project site</span></a>
-    <button type="button" class="inline cite" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#braces"/></svg>BibTeX</button>
-    <button type="button" class="inline summary" aria-expanded="false" aria-controls="summary-synurbansat"><span data-zh="简介">Summary</span><svg aria-hidden="true"><use href="#down"/></svg></button>
-  </div><template class="citation">@unpublished{jiang2026synurbansat,
-  title = {{SynUrbanSAT: Controllable Satellite Data Synthesis for Urban Semantic 3D Reconstruction}},
-  author = {Jiang, Jun and Ma, Yixuan and Zhang, Weizhou and Liu, Jiahui and Chang, Chirui and Ye, Fengyang and Yang, Donglin and Qi, Xiaojuan and Wang, Xuguang},
-  note = {arXiv preprint},
-  year = {2026},
-  url = {https://hkujasonjiang.github.io/SynUrbanSAT/paper/synurbansat-manuscript.pdf}
-}</template>
-      <p hidden id="summary-synurbansat" class="abstract"><span data-zh="我们用合成卫星影像训练模型，从单张真实影像还原建筑。数据集覆盖 20 座城市的 20,097 个街区。">We use synthetic satellite images to train models to recover building heights from one real image. Our dataset covers 20,097 tiles across 20 cities.</span> <a class="inline more" href="work/synurbansat.html"><span data-zh="查看详情">Explore</span> <svg aria-hidden="true"><use href="#out"/></svg></a></p>
-    </div>
-  </article>
-<article class="publication research">
-    <span class="ink-note featured"><span class="sr-only">Featured</span></span>
-    <button type="button" class="thumbnail" aria-haspopup="dialog">
-    <img src="content/2026_paper_sefno/images/fno-model.jpg" width="960" height="540" alt="SeFNO layers for predicting floor acceleration from ground motion." data-alt-zh="SeFNO 从地震动预测楼层加速度的网络结构。" loading="lazy">
-    <svg aria-hidden="true"><use href="#expand"/></svg>
-  </button>
-    <div class="pub-info">
-      <h3 lang="en"><a href="work/seismic-fno.html">Beyond Fixed-Grid Accuracy: Fourier Neural Operator Surrogates for Deployment-Oriented Seismic Response Assessment</a></h3>
-      <p class="authors" lang="en"><span class="author"><strong>Jun Jiang</strong></span>, <span class="author">Chao Dong</span>, <span class="author">Yixuan Ma</span>, <span class="author">Chen Xiong</span>, <span class="author">Xuguang Wang</span>, <span class="author">M. Shahria Alam</span></p>
-      <p class="venue">Computer-Aided Civil and Infrastructure Engineering (CACAIE)<span class="year">2026</span> <a class="venue-metrics" href="https://akaturk.com/journals/18144?lang=en">2025 IF 9.2 · JCR Q1</a><span class="pub-lane"><span data-zh="研究主线">Main research</span></span></p>
-      <div class="actions">
-    <a class="inline" href="https://doi.org/10.1016/j.cacaie.2026.100284"><svg aria-hidden="true"><use href="#paper"/></svg><span data-zh="原文">Paper</span></a>
-
-    <a class="inline" href="https://github.com/HKUJasonJiang/Seismic-FNO-Reproducibility"><svg aria-hidden="true"><use href="#github"/></svg><span data-zh="代码">Code</span></a>
-
-
-
-    <button type="button" class="inline cite" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#braces"/></svg>BibTeX</button>
-    <button type="button" class="inline summary" aria-expanded="false" aria-controls="summary-seismic-fno"><span data-zh="简介">Summary</span><svg aria-hidden="true"><use href="#down"/></svg></button>
-  </div><template class="citation">@article{jiang2026beyond,
-  title = {{Beyond Fixed-Grid Accuracy: Fourier Neural Operator Surrogates for Deployment-Oriented Seismic Response Assessment}},
-  author = {Jiang, Jun and Dong, Chao and Ma, Yixuan and Xiong, Chen and Wang, Xuguang and Alam, M. Shahria},
-  journal = {Computer-Aided Civil and Infrastructure Engineering},
-  volume = {52},
-  pages = {100284},
-  year = {2026},
-  doi = {10.1016/j.cacaie.2026.100284}
-}</template>
-      <p hidden id="summary-seismic-fno" class="abstract"><span data-zh="在 20 Hz 数据上训练后，SeFNO 在 50 Hz 测试网格上的加速度时程 R² 仍达 0.932。我们研究了这种稳定性对地震响应评估的意义。">On a 50 Hz test grid, SeFNO retained a time-history R² of 0.932 after training at 20 Hz. We tested when this stability matters for seismic assessment.</span> <a class="inline more" href="work/seismic-fno.html"><span data-zh="查看详情">Explore</span> <svg aria-hidden="true"><use href="#out"/></svg></a></p>
-    </div>
-  </article>
-<article class="publication collab">
-
-    <button type="button" class="thumbnail" aria-haspopup="dialog">
-    <img src="content/2026_paper_seismllm/images/fig-187.webp" width="960" height="540" alt="An example of visual evidence and the resulting explanation." data-alt-zh="视觉证据和评估说明示例。" loading="lazy">
-    <svg aria-hidden="true"><use href="#expand"/></svg>
-  </button>
-    <div class="pub-info">
-      <h3 lang="en"><a href="work/seis-mllm.html">A dual-retrieval augmented Multimodal Large Language Model framework for automatic post-earthquake building safety evaluation</a></h3>
-      <p class="authors" lang="en"><span class="author">Yixuan Ma</span>, <span class="author"><strong>Jun Jiang</strong></span>, <span class="author">Shuo Wang</span>, <span class="author">Jiahui Liu</span>, <span class="author">Xiaojuan Qi</span>, <span class="author">Xuguang Wang</span></p>
-      <p class="venue">Advanced Engineering Informatics (AEI)<span class="year">2026</span> <a class="venue-metrics" href="https://akaturk.com/journals/23640?lang=en">2025 IF 11.5 · JCR Q1</a><span class="pub-lane"><span data-zh="合作研究">Collaborations</span></span></p>
-      <div class="actions">
-    <a class="inline" href="https://doi.org/10.1016/j.aei.2026.105126"><svg aria-hidden="true"><use href="#paper"/></svg><span data-zh="原文">Paper</span></a>
-
-    <a class="inline" href="https://github.com/MAYIXUAN836/SeisMLLM"><svg aria-hidden="true"><use href="#github"/></svg><span data-zh="代码">Code</span></a>
-
-
-
-    <button type="button" class="inline cite" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#braces"/></svg>BibTeX</button>
-    <button type="button" class="inline summary" aria-expanded="false" aria-controls="summary-seis-mllm"><span data-zh="简介">Summary</span><svg aria-hidden="true"><use href="#down"/></svg></button>
-  </div><template class="citation">@article{ma2026seismllm,
-  title = {{A dual-retrieval augmented Multimodal Large Language Model framework for automatic post-earthquake building safety evaluation}},
-  author = {Ma, Yixuan and Jiang, Jun and Wang, Shuo and Liu, Jiahui and Qi, Xiaojuan and Wang, Xuguang},
-  journal = {Advanced Engineering Informatics},
-  volume = {76},
-  pages = {105126},
-  year = {2026},
-  doi = {10.1016/j.aei.2026.105126}
-}</template>
-      <p hidden id="summary-seis-mllm" class="abstract"><span data-zh="SeisMLLM 从震后建筑照片中识别损伤，同时检索相似的历史震例和工程评估条文，解释建筑安全评估的依据。">SeisMLLM retrieves both past earthquake cases and engineering criteria to assess building safety from photos taken after an earthquake.</span> <a class="inline more" href="work/seis-mllm.html"><span data-zh="查看详情">Explore</span> <svg aria-hidden="true"><use href="#out"/></svg></a></p>
-    </div>
-  </article>
-<article class="publication collab">
-
-    <button type="button" class="thumbnail" aria-haspopup="dialog">
-    <img src="content/2026_paper_eventmllm/images/fig-188.webp" width="960" height="540" alt="The same scene viewed at different exposures and through an event camera." data-alt-zh="不同曝光条件下的同一场景及事件相机记录。" loading="lazy">
-    <svg aria-hidden="true"><use href="#expand"/></svg>
-  </button>
-    <div class="pub-info">
-      <h3 lang="en"><a href="work/event-mllm.html">Learning to See through Illumination Extremes with Event Streaming in Multimodal Large Language Models</a></h3>
-      <p class="authors" lang="en"><span class="author">Baoheng Zhang</span>, <span class="author">Jiahui Liu</span>, <span class="author">Gui Zhao</span>, <span class="author">Weizhou Zhang</span>, <span class="author">Yixuan Ma</span>, <span class="author"><strong>Jun Jiang</strong></span>, <span class="author">Yingxian Chen</span>, <span class="author">Wilton W.T. Fok</span>, <span class="author">Xiaojuan Qi</span>, <span class="author">Hayden Kwok-Hay So</span></p>
-      <p class="venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)<span class="year">2026</span> <a class="venue-metrics" href="https://www.its.ac.id/drpm/wp-content/uploads/sites/71/2026/11/DP_DRPM-ITS_008-Katalog_Jurnal_Top_Tier_per_Bidang_QS.pdf#page=21">2025 CiteScore 49.1</a><span class="pub-lane"><span data-zh="合作研究">Collaborations</span></span></p>
-      <div class="actions">
-    <a class="inline" href="https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Learning_to_See_through_Illumination_Extremes_with_Event_Streaming_in_CVPR_2026_paper.pdf"><svg aria-hidden="true"><use href="#paper"/></svg><span data-zh="原文">Paper</span></a>
-
-
-
-
-
-    <button type="button" class="inline cite" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#braces"/></svg>BibTeX</button>
-    <button type="button" class="inline summary" aria-expanded="false" aria-controls="summary-event-mllm"><span data-zh="简介">Summary</span><svg aria-hidden="true"><use href="#down"/></svg></button>
-  </div><template class="citation">@inproceedings{zhang2026event,
-  title = {{Learning to See through Illumination Extremes with Event Streaming in Multimodal Large Language Models}},
-  author = {Zhang, Baoheng and Liu, Jiahui and Zhao, Gui and Zhang, Weizhou and Ma, Yixuan and Jiang, Jun and Chen, Yingxian and Fok, Wilton W.T. and Qi, Xiaojuan and So, Hayden Kwok-Hay},
-  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
-  year = {2026},
-  url = {https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Learning_to_See_through_Illumination_Extremes_with_Event_Streaming_in_CVPR_2026_paper.pdf}
-}</template>
-      <p hidden id="summary-event-mllm" class="abstract"><span data-zh="强光或黑暗让相机丢失细节时，亮度变化仍能提供运动物体的线索。">When glare or darkness erases detail in a camera frame, changes in brightness can still reveal moving objects.</span> <a class="inline more" href="work/event-mllm.html"><span data-zh="查看详情">Explore</span> <svg aria-hidden="true"><use href="#out"/></svg></a></p>
-    </div>
-  </article>
-<article class="publication research">
-
-    <button type="button" class="thumbnail" aria-haspopup="dialog">
-    <img src="content/2025_paper_digitaltwin/images/digital-twin.webp" width="960" height="540" alt="The monitoring interface links a sensor to its location in the building." data-alt-zh="平台将传感器读数关联到建筑中的具体位置。" loading="lazy">
-    <svg aria-hidden="true"><use href="#expand"/></svg>
-  </button>
-    <div class="pub-info">
-      <h3 lang="en"><a href="work/digital-twin.html">Game engine-empowered digital twin for seismic damage simulation of buildings</a></h3>
-      <p class="authors" lang="en"><span class="author"><strong>Jun Jiang</strong></span>, <span class="author">Chen Xiong</span>, <span class="author">Zhen Xu</span>, <span class="author">Liu Mei</span>, <span class="author">Lixiao Li</span>, <span class="author">Wujian Long</span></p>
-      <p class="venue">Engineering Structures (ES)<span class="year">2025</span> <a class="venue-metrics" href="https://akaturk.com/journals/15652?lang=en">2025 IF 7.6 · JCR Q1</a><span class="pub-lane"><span data-zh="研究主线">Main research</span></span></p>
-      <div class="actions">
-    <a class="inline" href="https://doi.org/10.1016/j.engstruct.2025.119839"><svg aria-hidden="true"><use href="#paper"/></svg><span data-zh="原文">Paper</span></a>
-
-
-
-
-
-    <button type="button" class="inline cite" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#braces"/></svg>BibTeX</button>
-    <button type="button" class="inline summary" aria-expanded="false" aria-controls="summary-digital-twin"><span data-zh="简介">Summary</span><svg aria-hidden="true"><use href="#down"/></svg></button>
-  </div><template class="citation">@article{jiang2025game,
-  title = {{Game engine-empowered digital twin for seismic damage simulation of buildings}},
-  author = {Jiang, Jun and Xiong, Chen and Xu, Zhen and Mei, Liu and Li, Lixiao and Long, Wujian},
-  journal = {Engineering Structures},
-  volume = {330},
-  pages = {119839},
-  year = {2025},
-  doi = {10.1016/j.engstruct.2025.119839}
-}</template>
-      <p hidden id="summary-digital-twin" class="abstract"><span data-zh="地震来临时，建筑和里面的物品会怎样运动？我们在虚幻引擎中同时模拟两者。">What happens to a building and the objects inside it when an earthquake strikes? We simulated both in Unreal Engine.</span> <a class="inline more" href="work/digital-twin.html"><span data-zh="查看详情">Explore</span> <svg aria-hidden="true"><use href="#out"/></svg></a></p>
-    </div>
-  </article>
-    </div>
-    <div class="map-empty" hidden><p><span data-zh="当前已隐藏所有内容。">All work is hidden.</span></p><button type="button" data-reset><span data-zh="显示全部">Show all</span></button></div>
-  </div>
-</section>
 <dialog id="film-synurbansat" class="film-dialog" aria-labelledby="film-title-synurbansat">
     <div class="dialog-head">
       <h2 id="film-title-synurbansat">SynUrbanSAT · <span data-zh="项目短片">Project film</span></h2>
@@ -827,62 +407,6 @@ freq = np.fft.rfftfreq
         </figcaption>
       </figure>
   </dialog>
-<section id="projects" class="block tinted" aria-labelledby="projects-heading" hidden>
-    <div class="container">
-      <div class="section-head">
-        <h2 id="projects-heading"><span data-zh="个人项目">Projects</span></h2>
-        <a class="inline more" href="projects.html"><span data-zh="全部项目">All projects</span><svg aria-hidden="true"><use href="#out"/></svg></a>
-      </div>
-      <div class="project-grid"><article class="project">
-    <span class="ink-note fresh"><span class="sr-only">New!</span></span>
-    <a class="project-image" href="work/city-massing.html" aria-label="Procedural City"><span class="split-cover" data-project="Procedural City" aria-hidden="true">
-    <span style="--focus:50%;--bleed:0%"><img src="content/2026_project_citymassing/images/tiles/fig-52.webp" alt="Synthetic satellite image" data-alt-zh="合成卫星影像" draggable="false" loading="lazy"></span><span style="--focus:51%;--bleed:3%"><img src="content/2026_project_citymassing/images/omaha-7.webp" alt="3D semantic map" data-alt-zh="三维语义图" draggable="false" loading="lazy"></span>
-  </span></a>
-    <div class="project-heading">
-      <h3><a href="work/city-massing.html"><span data-zh="程序化城市">Procedural City</span></a> <span class="engine-label">[Blender]</span><span class="year">2026</span></h3>
-      <a class="inline project-out" href="https://github.com/HKUJasonJiang/SynUrbanSAT#2-build-a-scene" title="Procedural City · GitHub" aria-label="Procedural City · GitHub"><span>GitHub</span><svg aria-hidden="true"><use href="#out"/></svg></a>
-    </div>
-    <div class="project-tags"> <a class="resource-tag" href="https://github.com/HKUJasonJiang/SynUrbanSAT#2-build-a-scene">[<span data-zh="GitHub 源码">GitHub Source</span><svg aria-hidden="true"><use href="#out"/></svg>]</a></div>
-    <p><span data-zh="为 SynUrbanSAT 开发的 Blender 城市场景生成工具。基于 OpenStreetMap 数据，程序化生成并控制区域内的建筑、道路与植被，为遥感和计算机视觉任务提供对齐的二维与三维监督数据。">I built SynUrbanSAT’s scene generator in Blender. It uses OpenStreetMap data to control buildings, roads and vegetation and produces aligned 2D and 3D labels for remote sensing and computer vision.</span></p>
-  </article>
-<article class="project">
-    <span class="ink-note featured"><span class="sr-only">Featured</span></span>
-    <a class="project-image" href="work/smartsz.html" aria-label="SmartSZ"><span class="split-cover" data-project="SmartSZ" aria-hidden="true">
-    <span style="--focus:57%;--bleed:5%"><img src="content/2024_project_smartsz/images/ue-smart-4.webp" alt="Campus walkthrough" data-alt-zh="校园漫游" draggable="false" loading="lazy"></span><span style="--focus:51%;--bleed:6%"><img src="content/2024_project_smartsz/images/region-10499.webp" alt="Regional seismic damage" data-alt-zh="区域震害模拟" draggable="false" loading="lazy"></span>
-  </span></a>
-    <div class="project-heading">
-      <h3><a href="work/smartsz.html">SmartSZ</a> <span class="engine-label">[Unreal Engine]</span><span class="year">2024</span></h3>
-      <a class="inline project-out" href="https://www.bilibili.com/video/BV1jf421z71N/" title="SmartSZ · Bilibili" aria-label="SmartSZ · Bilibili"><span>Bilibili</span><svg aria-hidden="true"><use href="#out"/></svg></a>
-    </div>
-    <div class="project-tags"> <span class="engine-label">[BIM]</span> <span class="engine-label">[Physics Simulation]</span> <span class="engine-label">[LLM]</span> <span class="engine-label">[MCP]</span> <a class="resource-tag" href="https://www.bilibili.com/video/BV1Dr421T78Z/">[<span data-zh="教程">Tutorials</span><svg aria-hidden="true"><use href="#out"/></svg>]</a></div>
-    <p><span data-zh="以深圳大学粤海校区及周边片区为场景，整合 BIM 与在线振动传感器数据，支持 2,976 栋建筑的区域震害模拟。内嵌在虚幻引擎中的 AI 智能体可以检索资料、理解指令并控制场景。">SmartSZ connects BIM, live vibration sensors and earthquake damage simulations for 2,976 buildings in Shenzhen. An AI agent embedded in Unreal Engine retrieves records and turns natural language into scene commands.</span></p>
-  </article>
-<article class="project">
-
-    <a class="project-image" href="work/szubigproject.html" aria-label="SmartSZU"><span class="split-cover" data-project="SmartSZU" aria-hidden="true">
-    <span style="--focus:32%;--bleed:3%"><img src="content/2022_project_smartszu/images/canghai-campus.webp" alt="Canghai Campus" data-alt-zh="沧海校区全景" draggable="false" loading="lazy"></span><span style="--focus:46%;--bleed:5%"><img src="content/2022_project_smartszu/images/ue-szu-2.webp" alt="Fourth-floor cutaway" data-alt-zh="四层剖面" draggable="false" loading="lazy"></span>
-  </span></a>
-    <div class="project-heading">
-      <h3><a href="work/szubigproject.html">SmartSZU</a> <span class="engine-label">[Unreal Engine]</span><span class="year">2022</span></h3>
-      <a class="inline project-out" href="https://www.bilibili.com/video/BV16541117rf/" title="SmartSZU · Bilibili" aria-label="SmartSZU · Bilibili"><span>Bilibili</span><svg aria-hidden="true"><use href="#out"/></svg></a>
-    </div>
-    <div class="project-tags"> <span class="engine-label">[BIM]</span> <span class="engine-label">[Physics Simulation]</span> <a class="resource-tag" href="https://www.bilibili.com/video/BV1Er4y137PS/">[<span data-zh="教程">Tutorials</span><svg aria-hidden="true"><use href="#out"/></svg>]</a></div>
-    <p><span data-zh="深圳大学沧海校区的数字孪生将 BIM 建筑模型与 GIS 地理数据结合，支持物理仿真。管理人员可以逐层管理楼宇，访客可以了解各学院及其设施。">The Canghai campus digital twin combines BIM models, GIS data and physics simulation. Campus staff can manage buildings floor by floor, while visitors can explore the colleges and their facilities.</span></p>
-  </article>
-<article class="project">
-
-    <a class="project-image" href="work/superccte.html" aria-label="SmartCCTE"><span class="split-cover" data-project="SmartCCTE" aria-hidden="true">
-    <span style="--focus:56%;--bleed:16%"><img src="content/2022_project_smartccte/images/ue-ccte-3.webp" alt="Room temperatures" data-alt-zh="房间温度监测" draggable="false" loading="lazy"></span><span style="--focus:45%;--bleed:26%"><img src="content/2022_project_smartccte/images/ue-ccte-1.webp" alt="Third-person walkthrough" data-alt-zh="第三人称漫游" draggable="false" loading="lazy"></span>
-  </span></a>
-    <div class="project-heading">
-      <h3><a href="work/superccte.html">SmartCCTE</a> <span class="engine-label">[Unreal Engine]</span><span class="year">2022</span></h3>
-      <a class="inline project-out" href="https://www.bilibili.com/video/BV1XG4y147Mx/" title="SmartCCTE · Bilibili" aria-label="SmartCCTE · Bilibili"><span>Bilibili</span><svg aria-hidden="true"><use href="#out"/></svg></a>
-    </div>
-    <div class="project-tags"> <span class="engine-label">[BIM]</span> <span class="engine-label">[PointCloud]</span> <span class="engine-label">[VR]</span> <a class="resource-tag" href="https://space.bilibili.com/33311352/lists/3611080?type=series">[<span data-zh="教程">Tutorials</span><svg aria-hidden="true"><use href="#out"/></svg>]</a></div>
-    <p><span data-zh="为深圳大学土木与交通工程学院搭建楼宇与实验室数字孪生，融合 BIM、实测点云和温湿度传感器数据，支持设施管理和 VR 交互。">SmartCCTE combines BIM, measured point clouds and live temperature and humidity readings for Shenzhen University’s College of Civil and Transportation Engineering. Staff can manage facilities and explore laboratories in VR.</span></p>
-  </article></div>
-    </div>
-</section>
 
     <section id="experience" class="block container history" aria-labelledby="edu-heading exp-heading">
       <div>

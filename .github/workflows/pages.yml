@@ -19,6 +19,16 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Install case-sensitive aliases for old work links
+        run: |
+          for file in .github/redirects/*.html; do
+            test -f "$file" || continue
+            test ! -e "work/${file##*/}"
+            cp "$file" work/
+          done
+          if test -f .github/redirects/synurbansat.html && ! test -e work/synUrbanSAT.html; then
+            cp .github/redirects/synurbansat.html work/synUrbanSAT.html
+          fi
       - name: Check the published site
         run: |
           for page in index publications projects awards 404; do

@@ -329,12 +329,14 @@ h1 { font-size: clamp(54px, 4.95vw, 70px); letter-spacing: -.045em; line-height:
 .intro-text .fields {
   margin-bottom: 10px;
   color: var(--blue);
+  font-family: inherit;
+  font-weight: 610;
   font-size: clamp(17px, 1.58vw, 23px);
   line-height: 1.3;
   letter-spacing: -.02em;
   text-wrap: balance;
 }
-.intro-text .fields:lang(zh) { letter-spacing: .04em; }
+.intro-text .fields:lang(zh) { letter-spacing: normal; }
 .bio .focus a { color: var(--ink); font-weight: 600; white-space: normal; }
 .hero:not([data-scene="harbour"]) .fields { display: none; }
 [data-scene="harbour"] .discipline p { display: none; }

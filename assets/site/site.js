@@ -82,7 +82,7 @@ function localize(zh) {
   chinese = zh;
   document.documentElement.lang = zh ? "zh-Hans" : "en";
   document.title = !zh ? englishTitle : document.body.classList.contains('subpage')
-    ? englishTitle.replace("Jun Jiang (Jason)", "江俊") : "江俊 Jun Jiang | 香港大学";
+    ? englishTitle.replace("Jun Jiang (Jason)", "江俊") : "江俊 Jiang Jun | 香港大学";
   navigation.setAttribute("aria-label", zh ? "主导航" : "Main");
   language.lang = zh ? "en" : "zh-Hans";
   for (const [node, en] of labels) node.textContent = zh ? node.dataset.zh : en;

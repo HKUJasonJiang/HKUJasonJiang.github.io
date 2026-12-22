@@ -174,6 +174,21 @@ nav { gap: clamp(18px,2vw,32px); }
 .award-archive .awards li { column-gap:16px; grid-template-columns:48px minmax(0,1fr) minmax(130px,29%); }
 .award-archive .awards strong { font-size:14px; }
 .award-archive .awards li > div { text-wrap:pretty; }
+.award-archive .awards li:has(> .ink-note) {
+  --note-top:-10px; --note-left:-11px; --note-height:26px;
+  position:relative; padding-top:25px; border-top-color:#b9d2e9;
+}
+.award-archive .award-stage li:first-child:has(> .ink-note) { margin-top:15px; }
+.award-archive .team-role {
+  display:inline-flex; align-items:center; vertical-align:middle; gap:4px;
+  margin:2px 8px 2px 0; padding:2px 7px 2px 5px; color:#8d4a0f;
+  background:#fff3df; border-radius:5px; white-space:nowrap;
+  font-size:12px; font-weight:600; line-height:1.45;
+}
+.team-role svg { width:14px; height:14px; stroke-width:1.45; }
+.team-role.leader svg { fill:#f8ce8b; }
+.award-archive .team-role.deputy { color:#32627c; background:#eaf3f9; }
+.team-role.deputy svg { fill:#c1deef; }
 .story figure { margin: 26px 0; text-align: center; }
 .story figure button { width: 100%; padding: 10px; background: white; }
 .story figure img { width: 100%; max-height: 580px; object-fit: contain; }
@@ -246,6 +261,7 @@ nav { gap: clamp(18px,2vw,32px); }
   }
   .award-archive .story-body :is(section,h2,.award-stage) { scroll-margin-top:80px; }
   .award-archive .awards li { grid-template-columns:40px minmax(0,1fr); column-gap:12px; }
+  .award-archive .awards li:has(> .ink-note) { --note-left:-7px; --note-height:23px; padding-top:20px; }
   nav a { font-size: 16px; }
 }
 @media (max-width: 680px) {

@@ -336,7 +336,7 @@ h1 { font-size: clamp(54px, 4.95vw, 70px); letter-spacing: -.045em; line-height:
   letter-spacing: -.02em;
   text-wrap: balance;
 }
-.intro-text .fields:lang(zh) { letter-spacing: normal; }
+.intro-text .fields:lang(zh) { letter-spacing: normal; word-break: keep-all; }
 .bio .focus a { color: var(--ink); font-weight: 600; white-space: normal; }
 .hero:not([data-scene="harbour"]) .fields { display: none; }
 [data-scene="harbour"] .discipline p { display: none; }

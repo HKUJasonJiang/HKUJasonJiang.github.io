@@ -190,3 +190,27 @@ dialog.addEventListener("close", () => {
   preview.removeAttribute("src");
   coverPreview.replaceChildren();
 });
+
+// GoatCounter's /count pixel API. Keep search parameters, fragments and
+// referring page paths out of the request. Count a document once when visible.
+function recordVisit() {
+  if (document.visibilityState !== "visible") return;
+  document.removeEventListener("visibilitychange", recordVisit);
+  const url = new URL("https://jasonjiang.goatcounter.com/count");
+  url.searchParams.set("p", location.pathname === "/index.html" ? "/" : location.pathname);
+  url.searchParams.set("t", englishTitle);
+  if (/^https?:\/\//i.test(document.referrer)) {
+    const source = new URL(document.referrer).origin;
+    if (source !== location.origin) url.searchParams.set("r", source);
+  }
+  if (navigator.webdriver) url.searchParams.set("b", "153");
+  fetch(url, {
+    mode: "no-cors", credentials: "omit", referrerPolicy: "no-referrer",
+    cache: "no-store", keepalive: true
+  }).catch(() => { /* Analytics is optional when offline or blocked. */ });
+}
+if (location.origin === "https://hkujasonjiang.github.io" && window.top === window &&
+    !get('meta[name="robots"][content*="noindex"]')) {
+  document.addEventListener("visibilitychange", recordVisit);
+  recordVisit();
+}

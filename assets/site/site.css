@@ -191,6 +191,7 @@ h1 { font-size: clamp(54px, 4.95vw, 70px); letter-spacing: -.045em; line-height:
 .scene-preview button[aria-pressed="true"] { background: #175f9f; color: white; }
 .interests {
   --icon: clamp(32px,2.66vw,40px);
+  --icon-ink: #1e609b;
   position: relative; margin: 5px auto 0;
   width: min(1280px,95%);
   display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -227,9 +228,14 @@ h1 { font-size: clamp(54px, 4.95vw, 70px); letter-spacing: -.045em; line-height:
 .interests .tool {
   display: flex;
   align-items: center;
-  gap: .45em;
-  font-weight: 580;
-  white-space: nowrap;
+  gap: calc(var(--icon) * .22);
+}
+.interests .tool svg {
+  width: calc(var(--icon) * .6);
+  height: calc(var(--icon) * .6);
+  color: var(--icon-ink);
+  fill: currentColor;
+  stroke: none;
 }
 .interests .tool::before, .interests .tool::after {
   content: "";
@@ -237,7 +243,7 @@ h1 { font-size: clamp(54px, 4.95vw, 70px); letter-spacing: -.045em; line-height:
   border: solid #96b8d8;
   border-width: 1px 0 0;
 }
-.interests li > svg { color: #1e609b; width: var(--icon); height: var(--icon); stroke-width: 2; }
+.interests li > svg { color: var(--icon-ink); width: var(--icon); height: var(--icon); stroke-width: 2; }
 :lang(zh) .bio { line-height: 1.8; }
 :lang(zh) .advisors { letter-spacing: .02em; }
 @media (min-width: 1680px) {
@@ -302,7 +308,7 @@ h1 { font-size: clamp(54px, 4.95vw, 70px); letter-spacing: -.045em; line-height:
   .social { gap: 0 min(3.2vw,16px); }
   .social .inline { font-size: 12px; gap: 4px; min-height: 36px; }
   .social .email { flex-basis: 100%; font-size: 14px; }
-  .interests .signal { font-size: clamp(10px,2.65vw,12px); gap: .3em; }
+  .interests .signal { font-size: clamp(10px,2.65vw,12px); }
   .social svg { height: 17px; width: 17px; }
   .scene-preview { gap: 0; }
   .scene-preview button { font-size: 12px; padding-inline: 2.2vw; }

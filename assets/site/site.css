@@ -198,42 +198,46 @@ h1 { font-size: clamp(54px, 4.95vw, 70px); letter-spacing: -.045em; line-height:
   text-align: center; line-height: 1.35; letter-spacing: -.012em;
 }
 .interests li { display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; }
-/* One signal between the icons. The trace is the original harbour painting
-   cropped to x 800–1330 and y 797–861. Each byte on the right spells part of HKU. */
+/* Each signal spans the gap between two neighbouring icons. */
 .interests .signal {
   position: absolute;
   top: calc(var(--icon) / 2);
   left: calc(50% + var(--icon) * .72);
   width: calc(100% - var(--icon) * 1.44);
   transform: translateY(-50%);
-  pointer-events: none;
-  user-select: none;
+  color: #426f9c;
+  font-size: clamp(11px,.89vw,13px);
+  line-height: 1;
 }
-.interests .trace {
+.interests .trace svg {
+  display: block;
+  width: 100%;
   height: calc(var(--icon) * .74);
-  background: url("harbour-fem.webp") 66.667% 94.32% / 326.415% 1420.3125% no-repeat;
-  mix-blend-mode: multiply;
-  opacity: .52;
+  stroke: #5487b8;
+  stroke-width: 1.2;
+  pointer-events: all;
 }
-.interests li:first-child .trace {
-  height: calc(var(--icon) * .52);
-  transform: translateY(-50%) scaleX(-1);
+.interests .trace i {
+  position: absolute;
+  left: 2%;
+  bottom: calc(50% + 3px);
+  font: italic 1.1em/1 Georgia, serif;
+  pointer-events: none;
 }
-.interests .bits {
+.interests .tool {
   display: flex;
   align-items: center;
   gap: .45em;
-  color: #6a92b9;
-  font: 500 clamp(9px,.82vw,12px)/1 monospace;
-  letter-spacing: .055em;
+  font-weight: 580;
+  white-space: nowrap;
 }
-.bits::before, .bits::after {
+.interests .tool::before, .interests .tool::after {
   content: "";
   flex: 1;
-  height: 1px;
-  background: #a6c1db;
+  border: solid #96b8d8;
+  border-width: 1px 0 0;
 }
-.interests svg { color: #1e609b; width: var(--icon); height: var(--icon); stroke-width: 2; }
+.interests li > svg { color: #1e609b; width: var(--icon); height: var(--icon); stroke-width: 2; }
 :lang(zh) .bio { line-height: 1.8; }
 :lang(zh) .advisors { letter-spacing: .02em; }
 @media (min-width: 1680px) {
@@ -264,8 +268,26 @@ h1 { font-size: clamp(54px, 4.95vw, 70px); letter-spacing: -.045em; line-height:
   .profile-stage { display:block; padding-block:24px 16px; }
   .profile-stage::before, .profile-stage::after, .discipline { display:none; }
   .intro { width: min(100% - 2 * var(--gutter),560px); margin-inline: auto; }
-  .interests { margin-top: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 18px; }
-  .interests li:nth-child(3) .signal { display: none; }
+  .interests { --turn: 36px; margin-top: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--turn); }
+  /* Route the Digital Twin → Unreal Engine connection through the row gap. */
+  .interests li:nth-child(3) .tool {
+    top: calc(100% + var(--turn) / 2);
+    left: -150%;
+    width: 200%;
+    height: var(--turn);
+  }
+  .interests li:nth-child(3) .tool::before {
+    height: calc(50% - 5px);
+    transform: translateY(50%);
+    border-left-width: 1px;
+    border-top-left-radius: 8px;
+  }
+  .interests li:nth-child(3) .tool::after {
+    height: calc(50% - 5px);
+    transform: translateY(-50%);
+    border-width: 0 1px 1px 0;
+    border-bottom-right-radius: 8px;
+  }
 }
 @media (max-width: 600px) {
   .identity { gap: 14px; }
@@ -280,13 +302,13 @@ h1 { font-size: clamp(54px, 4.95vw, 70px); letter-spacing: -.045em; line-height:
   .social { gap: 0 min(3.2vw,16px); }
   .social .inline { font-size: 12px; gap: 4px; min-height: 36px; }
   .social .email { flex-basis: 100%; font-size: 14px; }
-  .interests .bits { font-size: clamp(8px,2.35vw,10px); gap: .25em; }
+  .interests .signal { font-size: clamp(10px,2.65vw,12px); gap: .3em; }
   .social svg { height: 17px; width: 17px; }
   .scene-preview { gap: 0; }
   .scene-preview button { font-size: 12px; padding-inline: 2.2vw; }
-  .interests { --icon: 27px; width: 98%; font-size: clamp(10px,2.7vw,12px); row-gap: 12px; }
+  .interests { --icon: 27px; --turn: 31px; width: 98%; font-size: clamp(10px,2.7vw,12px); }
   .interests li { gap: 5px; }
-  .interests li span { max-width: 96%; text-wrap: balance; }
+  .interests li span:not(.signal) { max-width: 96%; text-wrap: balance; }
 }
 @media (max-width: 370px) {
   .identity { gap: 10px; }

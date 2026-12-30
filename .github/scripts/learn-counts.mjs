@@ -9,9 +9,28 @@ function integer(value) {
 }
 
 async function json(request, url, headers) {
-  const response = await request(url, {headers, redirect:'error', signal:AbortSignal.timeout(20000)});
-  if (!response.ok) throw Error('Statistics unavailable');
-  return response.json();
+  for (let attempt=0; ; attempt++) {
+    try {
+      const response = await request(url, {
+        headers:{Accept:'application/json','User-Agent':'LearnStats/1.0 (+https://hkujasonjiang.github.io/learn.html)',...headers},
+        redirect:'error', signal:AbortSignal.timeout(20000)
+      });
+      if (!response.ok) throw Object.assign(Error('Statistics unavailable'),{status:response.status});
+      return await response.json();
+    } catch (error) {
+      if (attempt >= 2 || (error.status && error.status < 500 && error.status !== 429)) throw error;
+      await delay(1000 * (attempt+1));
+    }
+  }
+}
+
+// Logs are public. Do not print errors, headers, site statistics or response bodies.
+function failure(error) {
+  if (Number.isInteger(error.status)) return 'HTTP '+error.status;
+  if (error.name === 'TimeoutError') return 'timeout';
+  if (error instanceof SyntaxError) return 'invalid JSON';
+  if (error instanceof TypeError) return 'network or data type error';
+  return 'incomplete response';
 }
 
 async function readViews(paths, token, request) {
@@ -43,8 +62,8 @@ async function readViews(paths, token, request) {
         }
       }
       for (const [path,count] of counts) visits.set(path,count);
-    } catch {
-      console.warn('Learn views unavailable for one batch.');
+    } catch (error) {
+      console.warn('Learn views unavailable for one batch ('+failure(error)+').');
     }
   }
   return visits;
@@ -66,8 +85,8 @@ async function readDownloads(assets, releases, request) {
       total = integer(total + integer(asset?.download_count));
     }
     return total;
-  } catch {
-    console.warn('Learn download counts unavailable for a topic.');
+  } catch (error) {
+    console.warn('Learn download counts unavailable for a topic ('+failure(error)+').');
     return null;
   }
 }

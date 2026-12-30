@@ -1,0 +1,39 @@
+[
+  {
+    "slug": "GenerativeModels",
+    "paths": [
+      "/learn/GenerativeModels.html"
+    ],
+    "assets": [
+      "https://github.com/HKUJasonJiang/Learning-Notes/releases/download/v1.0.0/Generative-Models.pptx",
+      "https://github.com/HKUJasonJiang/Learning-Notes/releases/download/v1.0.0/Generative-Models-Code.zip"
+    ]
+  },
+  {
+    "slug": "AIAgents",
+    "paths": [
+      "/learn/AIAgents.html"
+    ],
+    "assets": [
+      "https://github.com/HKUJasonJiang/Learning-Notes/releases/download/v1.0.0/AI-Agents.pptx",
+      "https://github.com/HKUJasonJiang/Learning-Notes/releases/download/v1.0.0/AI-Agents-Code.zip"
+    ]
+  },
+  {
+    "slug": "Reconstruction3D",
+    "paths": [
+      "/learn/Reconstruction3D.html"
+    ],
+    "assets": [
+      "https://github.com/HKUJasonJiang/Learning-Notes/releases/download/v1.0.0/3D-Reconstruction.pptx",
+      "https://github.com/HKUJasonJiang/Learning-Notes/releases/download/v1.0.0/3D-Reconstruction-Code.zip"
+    ]
+  },
+  {
+    "slug": "UnrealEngine",
+    "paths": [
+      "/learn/UnrealEngine.html"
+    ],
+    "assets": []
+  }
+]

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 80" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Jun Jiang</title>
+  <defs>
+    <linearGradient id="ink" x2=".8" y2="1">
+      <stop stop-color="#102c4b"/><stop offset=".7" stop-color="#134579"/><stop offset="1" stop-color="#176cb1"/>
+    </linearGradient>
+    <g id="j">
+      <path d="M11 33C-7 32 58-3 55 12C53 24 31 71 13 66C-3 62 23 42 57 38" stroke="url(#ink)" stroke-width="2.6"/>
+      <path d="M54 9C62 10 51 32 44 43C34 59 20 72 10 66C26 68 40 39 48 22Z" fill="url(#ink)"/>
+    </g>
+  </defs>
+  <g transform="rotate(-4 123 40)">
+    <use href="#j" x="-2" y="-3"/>
+    <use href="#j" x="88" y="-2"/>
+    <path d="M47 39Q54 34 58 29C49 45 49 54 68 30Q56 55 78 30L70 47Q95 18 86 38C79 54 97 40 108 33
+      M138 39Q145 35 149 30C141 43 142 53 160 34
+      M175 32C175 24 161 31 157 41C154 50 165 43 175 31Q163 56 185 31L178 46Q201 17 193 38C189 49 195 47 206 34
+      M218 33C212 22 196 43 202 45C206 47 216 36 221 30C215 44 203 72 186 73C174 72 190 53 241 38" stroke="url(#ink)" stroke-width="3.15"/>
+    <path d="M57 30Q48 45 55 45M66 34Q59 48 66 44M149 30Q138 47 148 44M175 31Q165 46 173 44M221 31Q206 66 191 71" stroke="#123d69" stroke-width="3.7"/>
+    <path d="M153 22l3-4" stroke="#1366a9" stroke-width="4.1"/>
+    <path d="M43 62C97 55 181 51 234 56C191 54 92 58 47 65Q35 66 43 62Z" fill="#1764a5"/>
+  </g>
+</svg>

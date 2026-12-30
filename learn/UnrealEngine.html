@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unreal Engine | Jun Jiang (Jason)</title>
+  <meta name="description" content="How do you turn a BIM model into a building digital twin that shows live sensor data and simulates earthquakes?">
+  <link rel="icon" href="../assets/site/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/site/fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/site/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site/site.css">
+  <link rel="stylesheet" href="../assets/site/research.css">
+  <script src="../assets/site/site.js" defer></script>
+  <script src="../assets/site/research.js" defer></script>
+  <link rel="stylesheet" href="../assets/site/learn.css">
+  <script defer src="../assets/site/learn.js"></script>
+</head>
+<body class="subpage">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="scholar" viewBox="0 0 24 24"><path d="M1 9 12 3 23 9 12 15Z" fill="currentColor"/><path d="M5.5 12v5c3.8 3.1 9.2 3.1 13 0v-5M22 10v7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.1c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.96.11-.75.4-1.25.73-1.54-2.55-.29-5.24-1.27-5.24-5.68 0-1.25.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.42-2.69 5.38-5.26 5.67.42.36.78 1.06.78 2.14v3.1c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+    <symbol id="orcid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="currentColor" stroke="none"/><path stroke="white" d="M7 10v7M11 7.5h2.5a4.75 4.75 0 0 1 0 9.5H11Z"/><circle cx="7" cy="7" r="1.2" fill="white" stroke="none"/></symbol>
+    <symbol id="wechat" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M8.8 2C4.1 2 .5 5.1.5 9c0 2.2 1.2 4.1 3.1 5.4l-.9 2.8 3.2-1.7 2.4.5C7.8 11.1 12 7.7 17 8.1 16.5 4.6 13 2 8.8 2Z M16.4 9.2c4 0 7.1 2.6 7.1 5.9 0 1.8-1 3.4-2.7 4.6l.8 2.5-2.8-1.5c-5.3 1.4-9.5-1.8-9.5-5.6 0-3.3 3.2-5.9 7.1-5.9Z"/>
+      <g stroke="none" fill="white"><circle cx="6" cy="7" r="1.2"/><circle cx="11.5" cy="7" r="1.2"/><circle cx="14" cy="14" r="1"/><circle cx="19" cy="14" r="1"/></g>
+    </symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.5 20 12 6 20.5Z" fill="currentColor"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 4h5"/></symbol>
+    <symbol id="braces" viewBox="0 0 24 24"><path d="M9 3H7Q5 3 5 5v4q0 3-3 3 3 0 3 3v4q0 2 2 2h2M15 3h2q2 0 2 2v4q0 3 3 3-3 0-3 3v4q0 2-2 2h-2"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+  </svg>
+
+  <a class="skip" href="#content" data-zh="跳至主要内容">Skip to content</a>
+  <header>
+    <div class="container bar">
+      <a class="brand signature" href="../index.html#about" aria-label="Jun Jiang · Home" data-label-zh="江俊 · 首页">
+        <img src="../assets/site/jun-jiang.svg" width="246" height="80" alt="Jun Jiang">
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="../index.html#about" data-zh="关于我">About</a>
+        <a href="../index.html#research" data-zh="学术研究">Research</a>
+        <a href="../projects.html" data-zh="个人项目">Projects</a>
+        <a href="../index.html#experience" data-zh="个人经历">Experience</a>
+        <a href="../awards.html" data-zh="荣誉奖项">Awards</a>
+        <a aria-current="page" href="../learn.html" data-zh="学习笔记">Learn</a>
+      </nav>
+      <button type="button" id="language" class="inline" lang="zh-Hans">
+        <svg aria-hidden="true"><use href="#globe"/></svg><span data-zh="English">中文</span>
+      </button>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="navigation">
+        <span class="sr-only" data-zh="导航菜单">Menu</span><span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="content"><article class="container notebook">
+      <div class="learn-crumbs"><a href="../learn.html#2024_learn_unreal_engine">← <span data-zh="学习笔记">Learn</span></a></div>
+      <div class="note-reading">
+        <aside class="note-toc" aria-label="Table of contents" data-label-zh="本文目录">
+          <strong><span data-zh="课程目录">Lessons</span></strong>
+          <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg><span data-zh="目录">Contents</span><span class="toc-current"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul id="contents"><li class="toc-group single-lesson"><a href="#Blueprints"><span class="lesson-number" aria-hidden="true">01</span> <span data-zh="蓝图入门">Blueprint basics</span></a></li>
+<li class="toc-group single-lesson"><a href="#BIM"><span class="lesson-number" aria-hidden="true">02</span> <span data-zh="BIM 模型处理">Preparing BIM models</span></a></li>
+<li class="toc-group single-lesson"><a href="#UI"><span class="lesson-number" aria-hidden="true">03</span> <span data-zh="UI 系统">Building the UI</span></a></li>
+<li class="toc-group single-lesson"><a href="#Sensors"><span class="lesson-number" aria-hidden="true">04</span> <span data-zh="传感器与结构健康监测">Live sensors and SHM</span></a></li>
+<li class="toc-group single-lesson"><a href="#Niagara"><span class="lesson-number" aria-hidden="true">05</span> <span data-zh="Niagara 粒子系统">Niagara particles</span></a></li>
+<li class="toc-group single-lesson"><a href="#CppPlugin"><span class="lesson-number" aria-hidden="true">06</span> <span data-zh="C++ 插件开发">C++ plugins</span></a></li>
+<li class="toc-group single-lesson"><a href="#Simulation"><span class="lesson-number" aria-hidden="true">07</span> <span data-zh="地震与物理模拟">Earthquake simulation</span></a></li></ul>
+        </aside>
+        <div class="note-prose">
+          <div class="note-head">
+            <h1><span data-zh="虚幻引擎">Unreal Engine</span></h1>
+            <p><span data-zh="我用虚幻引擎搭建过楼宇和校园的数字孪生平台。在智慧楼宇项目里，点开一间实验室就能查看实时温度。在虚拟校园里，还可以模拟一场地震，观察桌上的物品怎样随楼板晃动。">I use Unreal Engine to build digital twins of buildings and campuses. In one project, you can select a lab and see its latest temperature reading. In another, you can shake the floor of a virtual office and watch the objects on a desk slide.</span></p><p><span data-zh="搭建完整的数字孪生平台涉及很多模块。这里从我录制的系列视频教程中选了几个例子，按搭建原型的顺序重新编排，从蓝图连线讲到地震模拟。">Building a complete platform takes more than a single tutorial can cover. I’ve selected a few examples from my video series and arranged them in the order I’d build a prototype, from connecting the first Blueprint nodes to running a simulation.</span></p>
+            <div class="further-study">
+      <strong><span data-zh="B 站系列教程">More on Bilibili</span></strong>
+      <a href="https://www.bilibili.com/video/BV1Er4y137PS/" target="_blank" rel="noopener"><span data-zh="建筑可视化">Architectural visualization</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://www.bilibili.com/list/33311352?sid=3611080" target="_blank" rel="noopener"><span data-zh="智慧楼宇合集">Smart buildings</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://www.bilibili.com/video/BV1Dr421T78Z/" target="_blank" rel="noopener"><span data-zh="电子沙盘与大语言模型">Interactive maps and LLMs</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+          </div>
+          <section class="note-part" id="Blueprints">
+        <div class="part-heading"><h2><span class="lesson-number" aria-hidden="true">01</span> <span data-zh="蓝图入门">Blueprint basics</span></h2></div>
+        <div class="lesson-videos"><a class="lesson-video" href="https://www.bilibili.com/video/BV1Ua411L7dw/" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#play"/></svg><span><span data-zh="UE5 蓝图入门">First Blueprint in UE5</span></span><small>Bilibili · 33:57</small><svg aria-hidden="true"><use href="#out"/></svg>
+      </a><a class="lesson-video" href="https://www.bilibili.com/video/BV19T421r7h1/" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#play"/></svg><span><span data-zh="蓝图通信">Blueprint communication</span></span><small>Bilibili · 34:55</small><svg aria-hidden="true"><use href="#out"/></svg>
+      </a></div>
+        <section class="note-section" id="Blueprints-1">
+          <h3><span data-zh="谁会收到这条消息？">Who receives the event?</span></h3>
+          <p><span data-zh="新建一个名为 BP_Actor 的 Actor 蓝图。打开事件图表，把 Event BeginPlay 连到 Print String，填入「Begin」，再把一个实例拖进关卡。按下播放，每个实例开始运行时只打印一次。把线改接到 Event Tick，启用 Tick 时就会每帧打印一次。">Create an Actor Blueprint called BP_Actor. In its Event Graph, connect Event BeginPlay to Print String, enter “Begin” and place one instance in the level. Press Play. Each instance prints once when it starts. Connect the same node to Event Tick instead and it prints every frame while ticking is enabled.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2024_learn_unreal_engine/images/begin-play.png" width="785" height="262" style="aspect-ratio:auto 785/262" alt="The white wire tells Print String when to run." data-alt-zh="白色执行线决定 Print String 什么时候运行。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="白色执行线决定 Print String 什么时候运行。">The white wire tells Print String when to run.</span></figcaption></figure>
+<p><span data-zh="接着在 BP_Actor 里加一个自定义事件 CE_Print，让它打印传入的文字。在关卡里放三个实例，用关卡蓝图的 Get All Actors of Class 找到它们。只对数组的第 0 项调用 CE_Print，会收到一条消息。改用 For Each Loop，就能收到三条。">Now give BP_Actor a custom event called CE_Print that prints its input. Place three instances in the level. In the Level Blueprint, use Get All Actors of Class to find them. Send CE_Print to element 0 and you get one message. Use For Each Loop and you get three.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2024_learn_unreal_engine/images/actor-loop.png" width="1420" height="317" style="aspect-ratio:auto 1420/317" alt="The blue wire selects the target Actor for each call to CE_Print." data-alt-zh="蓝色连线把当前遍历到的 Actor 传给 CE_Print 的 Target。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="蓝色连线把当前遍历到的 Actor 传给 CE_Print 的 Target。">The blue wire selects the target Actor for each call to CE_Print.</span></figcaption></figure>
+<p class="finding"><span data-zh="一条温度读数只属于一个房间。如果数组顺序变了，怎么找到正确的 Actor？">A sensor reading belongs to one room. How could you pick the right Actor without relying on the order of the array?</span></p>
+        </section>
+      </section>
+<section class="note-part" id="BIM">
+        <div class="part-heading"><h2><span class="lesson-number" aria-hidden="true">02</span> <span data-zh="BIM 模型处理">Preparing BIM models</span></h2></div>
+        <div class="lesson-videos"><a class="lesson-video" href="https://www.bilibili.com/video/BV14w411D7de/" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#play"/></svg><span><span data-zh="智慧楼宇 P2 · BIM 模型">Smart building · BIM models</span></span><small>Bilibili · 06:33</small><svg aria-hidden="true"><use href="#out"/></svg>
+      </a></div>
+        <section class="note-section" id="BIM-1">
+          <h3><span data-zh="模型导进来，还能找到 404 吗？">Can I still find room 404 after import?</span></h3>
+          <p><span data-zh="先在 Revit 里打开三维视图，通过 Datasmith Direct Link 同步到虚幻引擎。第一次可以挑一个构件，在标识数据里填入 F1，同步时勾选这个字段。回到引擎里选中构件，看看能不能在 Datasmith 元数据里找到 F1。">In Revit, open a 3D view and use Datasmith Direct Link to sync it with Unreal Engine. For a first test, add a distinctive value such as F1 to an element’s identity data. Include that field when you sync, select the imported element and look for F1 in its Datasmith metadata.</span></p>
+<figure><video muted controls playsinline loop loading="lazy" preload="none" src="../content/2022_project_smartszu/videos/campus-floors.mp4" poster="../content/2022_project_smartszu/images/ue-szu-2.webp" aria-label="In SmartSZU, selecting floor 4 reveals the rooms in building L1. Room 404 is highlighted in pink." data-label-zh="SmartSZU 中选中 L1 楼四层，粉色高亮的是 404 房间。"></video><figcaption><span data-zh="SmartSZU 中选中 L1 楼四层，粉色高亮的是 404 房间。">In SmartSZU, selecting floor 4 reveals the rooms in building L1. Room 404 is highlighted in pink.</span></figcaption></figure>
+<p><span data-zh="校园里可能有很多个 404。把楼栋、楼层和房间号组合成唯一标识，再关联到房间 Actor。这样，无论从楼层平面图、搜索结果还是传感器记录进入，都能定位到同一个房间。">For a campus model, a room number alone is ambiguous. Use the building, floor and room together to identify a space. Once the room Actor has a stable ID, a floor plan, a search result and a sensor can all point to the same room.</span></p>
+        </section>
+      </section>
+<section class="note-part" id="UI">
+        <div class="part-heading"><h2><span class="lesson-number" aria-hidden="true">03</span> <span data-zh="UI 系统">Building the UI</span></h2></div>
+        <div class="lesson-videos"><a class="lesson-video" href="https://www.bilibili.com/video/BV1kG41197m3/" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#play"/></svg><span><span data-zh="智慧楼宇 P1 · 用户界面系统">Smart building · User interface</span></span><small>Bilibili · 10:49</small><svg aria-hidden="true"><use href="#out"/></svg>
+      </a></div>
+        <section class="note-section" id="UI-1">
+          <h3><span data-zh="从列表和三维场景选中同一个房间">One room, two ways to select it</span></h3>
+          <p><span data-zh="在 SmartCCTE 里，左边是房间列表，中间是楼层模型，右边是选中房间的排期。试着在楼层模型里找到 Meeting-A，再从右侧面板里读出这间会议室的空闲时段。">In SmartCCTE, the left panel lists rooms, the model shows their locations and the right panel displays the selected room’s schedule. Find Meeting-A on the floor plan, then check the panel on the right to see when the room is available.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2022_project_smartccte/images/ue-ccte-2.webp" width="1600" height="900" style="aspect-ratio:auto 1600/900" alt="The floor selector, room list and detail panel in SmartCCTE." data-alt-zh="SmartCCTE 的楼层切换、房间列表和详情面板。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="SmartCCTE 的楼层切换、房间列表和详情面板。">The floor selector, room list and detail panel in SmartCCTE.</span></figcaption></figure>
+<p><span data-zh="用 UMG 做这个界面时，可以让列表按钮和三维标签都传出房间编号。通过蓝图的事件分发器，把这次选择同时通知场景和界面蓝图。再用 Widget Switcher 切换房间详情和监测面板，切换时保留当前选中的房间。">To build this in UMG, send the same room ID from the list button and the 3D label. A Blueprint event dispatcher can notify both the scene and a Widget Blueprint. Use a Widget Switcher to move between room details and monitoring without losing the selection.</span></p>
+        </section>
+      </section>
+<section class="note-part" id="Sensors">
+        <div class="part-heading"><h2><span class="lesson-number" aria-hidden="true">04</span> <span data-zh="传感器与结构健康监测">Live sensors and SHM</span></h2></div>
+        <div class="lesson-videos"><a class="lesson-video" href="https://www.bilibili.com/video/BV1Jj41117tm/" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#play"/></svg><span><span data-zh="智慧楼宇 P3 · 实时传感器数据">Smart building · Live sensors</span></span><small>Bilibili · 10:11</small><svg aria-hidden="true"><use href="#out"/></svg>
+      </a></div>
+        <section class="note-section" id="Sensors-1">
+          <h3><span data-zh="从房间温度到楼层加速度">From room temperature to floor acceleration</span></h3>
+          <p><span data-zh="可以先用 ESP32 每两秒读取一次 DHT11 的温湿度，把测点编号、采样时间、读数和单位一起发给数据服务。在虚幻引擎里，用 Map 保存测点编号和房间 Actor 的对应关系。收到新数据就更新对应标签，保留采样时间，方便判断数据有没有停止更新。">A small experiment starts with an ESP32 reading temperature and humidity from a DHT11 every two seconds. Send the sensor ID, time, reading and unit together. In Unreal, use a Map to look up the room Actor by sensor ID. Update its label when a sample arrives and display the sampling time so a stale reading is easy to spot.</span></p>
+<p><span data-zh="做结构健康监测（SHM）时，同样要先确定测点位置。只看某一瞬间的加速度，很难知道楼层是怎么振动的。在我们的抗震数字孪生平台上，选中加速度计，就能对照它在楼里的位置，查看这一层的加速度时程。">For structural health monitoring (SHM), the location matters just as much, but a single reading tells us very little about vibration. In our Seismic Digital Twin, selecting an accelerometer brings up its location and the acceleration history for that floor.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_paper_digitaltwin/images/digital-twin.webp" width="1280" height="684" style="aspect-ratio:auto 1280/684" alt="Monitoring building L1. The inset shows the physical sensor at A117. Its acceleration history appears on the right." data-alt-zh="L1 楼的结构健康监测界面。中间放大了 A117 测点的实物照片，右侧是该测点的加速度时程。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="L1 楼的结构健康监测界面。中间放大了 A117 测点的实物照片，右侧是该测点的加速度时程。">Monitoring building L1. The inset shows the physical sensor at A117. Its acceleration history appears on the right.</span></figcaption></figure>
+<a href="../work/SeismicDigitalTwin.html" class="lesson-paper">
+            <img src="../content/2025_paper_digitaltwin/images/digital-twin-cover.jpg" loading="lazy" alt="">
+            <span><small><span data-zh="相关论文">Related paper</span> · Engineering Structures · 2025</small>
+              <strong>Seismic Digital Twin <span aria-hidden="true">→</span></strong>
+              <span>Game engine-empowered digital twin for seismic damage simulation of buildings</span>
+            </span>
+          </a>
+        </section>
+      </section>
+<section class="note-part" id="Niagara">
+        <div class="part-heading"><h2><span class="lesson-number" aria-hidden="true">05</span> <span data-zh="Niagara 粒子系统">Niagara particles</span></h2></div>
+        <div class="lesson-videos"><a class="lesson-video" href="https://www.bilibili.com/video/BV1xw411D7GJ/" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#play"/></svg><span><span data-zh="智慧楼宇 P4 · 粒子云图">Smart building · Particle heatmap</span></span><small>Bilibili · 12:47</small><svg aria-hidden="true"><use href="#out"/></svg>
+      </a></div>
+        <section class="note-section" id="Niagara-1">
+          <h3><span data-zh="几个测点，怎么画出整层楼的温度云图？">How do a few sensors colour an entire floor?</span></h3>
+          <p><span data-zh="先从一个测点开始。在传感器所在的位置放一个 Niagara 系统，由蓝图传入温度。用发射器控制粒子的生成频率，把温度映射成粒子颜色，再调整粒子贴图的尺寸，观察颜色覆盖范围怎么变化。">Start with one sensor. Place a Niagara system at its location and pass the temperature in from a Blueprint. Let the emitter control how often particles appear. Map the temperature to particle colour and adjust sprite size to control how much of the room each particle covers.</span></p>
+<figure><video muted controls playsinline loop loading="lazy" preload="none" src="../content/2022_project_smartccte/videos/ue-ccte.mp4" poster="../content/2022_project_smartccte/images/ue-ccte-3.webp" aria-label="SmartCCTE switches from individual temperature labels to a particle heatmap on the same floor." data-label-zh="SmartCCTE 从测点温度标签切换到同一层楼的粒子云图。"></video><figcaption><span data-zh="SmartCCTE 从测点温度标签切换到同一层楼的粒子云图。">SmartCCTE switches from individual temperature labels to a particle heatmap on the same floor.</span></figcaption></figure>
+<p><span data-zh="接入多个测点后，对照标签和云图看一遍。标签显示的是实测温度，测点之间的颜色表示插值估计。调高粒子密度会让画面更细腻，实测点的数量依然没变。">With several sensors, compare the labels with the heatmap. The labels show measurements. Colours between sensors represent interpolated temperatures. Increasing particle density makes the display smoother without adding any new measurements.</span></p>
+        </section>
+      </section>
+<section class="note-part" id="CppPlugin">
+        <div class="part-heading"><h2><span class="lesson-number" aria-hidden="true">06</span> <span data-zh="C++ 插件开发">C++ plugins</span></h2></div>
+        <div class="lesson-videos"><a class="lesson-video" href="https://www.bilibili.com/video/BV1rF41167d9/" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#play"/></svg><span><span data-zh="智慧楼宇 P6 · C++ 插件开发（详细版）">Smart building · C++ plugin walkthrough</span></span><small>Bilibili · 45:22</small><svg aria-hidden="true"><use href="#out"/></svg>
+      </a></div>
+        <section class="note-section" id="CppPlugin-1">
+          <h3><span data-zh="怎样把 C++ 函数变成蓝图节点？">Can a Blueprint call a C++ function?</span></h3>
+          <p><span data-zh="接入模拟程序之前，可以先用加法测试插件。在插件的蓝图函数库里，用 UFUNCTION(BlueprintCallable) 标记一个公开的静态函数。编译并启用插件后，就可以在事件图表里搜索这个节点。">Before connecting a simulation library, I tested the plugin with an addition function. In a Blueprint Function Library, mark a public static function with UFUNCTION(BlueprintCallable). Once the plugin compiles and is enabled, you can place the node in the Event Graph.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2024_learn_unreal_engine/images/plugin-add.png" width="1556" height="871" style="aspect-ratio:auto 1556/871" alt="The plugin loads MyDLL.dll, finds the addition function, calls it with 20 and 30, then releases the library." data-alt-zh="插件加载 MyDLL.dll，找到加法函数，传入 20 和 30，调用结束后释放动态库。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="插件加载 MyDLL.dll，找到加法函数，传入 20 和 30，调用结束后释放动态库。">The plugin loads MyDLL.dll, finds the addition function, calls it with 20 and 30, then releases the library.</span></figcaption></figure>
+<p><span data-zh="运行后应该看到 50。没有输出时，顺着图里的两个 Branch 排查。第一个检查动态库是否加载成功，第二个检查能否找到目标函数。两个条件都满足后，再调用函数。">Look for 50 in the output. If it never appears, follow the two Branch nodes in order. The first checks whether the library loaded. The second checks whether the plugin found the function. Only after both succeed should the Blueprint call it.</span></p>
+        </section>
+      </section>
+<section class="note-part" id="Simulation">
+        <div class="part-heading"><h2><span class="lesson-number" aria-hidden="true">07</span> <span data-zh="地震与物理模拟">Earthquake simulation</span></h2></div>
+        <div class="lesson-videos"><a class="lesson-video" href="https://www.bilibili.com/video/BV16541117rf/" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#play"/></svg><span><span data-zh="智慧荔园 · 项目演示">SmartSZU · Project demo</span></span><small>Bilibili · 04:26</small><svg aria-hidden="true"><use href="#out"/></svg>
+      </a></div>
+        <section class="note-section" id="Simulation-1">
+          <h3><span data-zh="楼板动了，物体怎么动？">What moves with the floor?</span></h3>
+          <p><span data-zh="前面 SHM 界面展示的是楼层实际测到的振动。如果换一条地震动记录，房间里又会怎样？在抗震数字孪生研究中，我们先用外部结构求解器计算各层的运动，再用楼层响应驱动虚幻引擎中的楼板，让 Chaos 物理引擎模拟家具的移动。">The SHM screen showed how a floor moved during a measurement. In our seismic digital twin study, we asked what would happen under a different earthquake. An external structural solver calculated each floor’s motion from a ground motion record. We then used that motion to drive the floor in Unreal Engine and let Chaos simulate how the furniture moved.</span></p>
+<p><span data-zh="看下面这段 SmartSZU 办公室演示时，可以选一件桌上的物品，盯住它和桌沿之间的距离。它从什么时候开始滑动？">Watch the SmartSZU office demo below. Pick one item on the desk and follow its distance from the edge. When does it start to slide?</span></p>
+<figure><video muted controls playsinline loop loading="lazy" preload="none" src="../content/2022_project_smartszu/videos/ue-szu.mp4" poster="../content/2022_project_smartszu/images/ue-szu-4.webp" aria-label="An earthquake simulation in a virtual office on the SmartSZU campus." data-label-zh="SmartSZU 虚拟校园里的一段办公室地震模拟。"></video><figcaption><span data-zh="SmartSZU 虚拟校园里的一段办公室地震模拟。">An earthquake simulation in a virtual office on the SmartSZU campus.</span></figcaption></figure>
+<p><span data-zh="自己复现时，可以用一条位移曲线驱动可移动的平台，在上面放一个开启碰撞和 Simulate Physics 的立方体。保持平台运动不变，只改变接触面的摩擦系数，比较两次结束时立方体相对平台的位置。">To try this in a small scene, drive a movable platform with a displacement curve. Put a cube with collision and Simulate Physics enabled on top. Run the same motion twice with different contact friction and compare the cube’s final position relative to the platform.</span></p>
+        </section>
+      </section>
+          <div class="note-end"><a href="../learn.html#2024_learn_unreal_engine">← <span data-zh="学习笔记">Learn</span></a></div>
+        </div>
+      </div>
+    </article></main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year">2026</span> <span data-zh="江俊">Jun Jiang</span></span>
+      <a class="inline" href="mailto:jasonjiang@connect.hku.hk"><svg aria-hidden="true"><use href="#mail"/></svg>jasonjiang@connect.hku.hk</a>
+      <a class="inline top" href="#content"><span data-zh="回到顶部">Back to top</span><svg aria-hidden="true"><use href="#up"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="popup" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button type="button" class="close" autofocus><svg aria-hidden="true"><use href="#close"/></svg><span class="sr-only" data-zh="关闭">Close</span></button>
+    </div>
+    <img id="preview" alt="" hidden>
+    <div id="cover-preview" hidden></div>
+    <a id="original" class="more" target="_blank" rel="noopener" data-zh="查看原图 ↗" hidden>Open full-size image ↗</a>
+    <div id="reference" hidden>
+      <pre><code></code></pre>
+      <button class="inline" id="copy-citation" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite"></span></button>
+    </div>
+  </dialog>
+</body>
+</html>

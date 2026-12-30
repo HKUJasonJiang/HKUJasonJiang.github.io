@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Reconstruction | Jun Jiang (Jason)</title>
+  <meta name="description" content="From matching photographs to rendering new views, what do we actually recover about a scene?">
+  <link rel="icon" href="../assets/site/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/site/fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/site/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site/site.css">
+  <link rel="stylesheet" href="../assets/site/research.css">
+  <script src="../assets/site/site.js" defer></script>
+  <script src="../assets/site/research.js" defer></script>
+  <link rel="stylesheet" href="../assets/site/learn.css">
+  <script defer src="../assets/site/learn.js"></script>
+</head>
+<body class="subpage">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="scholar" viewBox="0 0 24 24"><path d="M1 9 12 3 23 9 12 15Z" fill="currentColor"/><path d="M5.5 12v5c3.8 3.1 9.2 3.1 13 0v-5M22 10v7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.1c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.96.11-.75.4-1.25.73-1.54-2.55-.29-5.24-1.27-5.24-5.68 0-1.25.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.42-2.69 5.38-5.26 5.67.42.36.78 1.06.78 2.14v3.1c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+    <symbol id="orcid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="currentColor" stroke="none"/><path stroke="white" d="M7 10v7M11 7.5h2.5a4.75 4.75 0 0 1 0 9.5H11Z"/><circle cx="7" cy="7" r="1.2" fill="white" stroke="none"/></symbol>
+    <symbol id="wechat" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M8.8 2C4.1 2 .5 5.1.5 9c0 2.2 1.2 4.1 3.1 5.4l-.9 2.8 3.2-1.7 2.4.5C7.8 11.1 12 7.7 17 8.1 16.5 4.6 13 2 8.8 2Z M16.4 9.2c4 0 7.1 2.6 7.1 5.9 0 1.8-1 3.4-2.7 4.6l.8 2.5-2.8-1.5c-5.3 1.4-9.5-1.8-9.5-5.6 0-3.3 3.2-5.9 7.1-5.9Z"/>
+      <g stroke="none" fill="white"><circle cx="6" cy="7" r="1.2"/><circle cx="11.5" cy="7" r="1.2"/><circle cx="14" cy="14" r="1"/><circle cx="19" cy="14" r="1"/></g>
+    </symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.5 20 12 6 20.5Z" fill="currentColor"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 4h5"/></symbol>
+    <symbol id="braces" viewBox="0 0 24 24"><path d="M9 3H7Q5 3 5 5v4q0 3-3 3 3 0 3 3v4q0 2 2 2h2M15 3h2q2 0 2 2v4q0 3 3 3-3 0-3 3v4q0 2-2 2h-2"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+  </svg>
+
+  <a class="skip" href="#content" data-zh="跳至主要内容">Skip to content</a>
+  <header>
+    <div class="container bar">
+      <a class="brand signature" href="../index.html#about" aria-label="Jun Jiang · Home" data-label-zh="江俊 · 首页">
+        <img src="../assets/site/jun-jiang.svg" width="246" height="80" alt="Jun Jiang">
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="../index.html#about" data-zh="关于我">About</a>
+        <a href="../index.html#research" data-zh="学术研究">Research</a>
+        <a href="../projects.html" data-zh="个人项目">Projects</a>
+        <a href="../index.html#experience" data-zh="个人经历">Experience</a>
+        <a href="../awards.html" data-zh="荣誉奖项">Awards</a>
+        <a aria-current="page" href="../learn.html" data-zh="学习笔记">Learn</a>
+      </nav>
+      <button type="button" id="language" class="inline" lang="zh-Hans">
+        <svg aria-hidden="true"><use href="#globe"/></svg><span data-zh="English">中文</span>
+      </button>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="navigation">
+        <span class="sr-only" data-zh="导航菜单">Menu</span><span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="content"><article class="container notebook">
+      <div class="learn-crumbs"><a href="../learn.html#2025_learn_3d_reconstruction">← <span data-zh="学习笔记">Learn</span></a></div>
+      <div class="note-reading">
+        <aside class="note-toc" aria-label="Table of contents" data-label-zh="本文目录">
+          <strong><span data-zh="本文目录">On this page</span></strong>
+          <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg><span data-zh="目录">Contents</span><span class="toc-current"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul id="contents"><li class="toc-group">
+        <a href="#MultiViewGeometry"><span data-zh="从照片到三维点">From photographs to points</span></a>
+        <button type="button" aria-expanded="false" aria-controls="links-MultiViewGeometry"
+            aria-label="Subheadings · From photographs to points" data-label-zh="小节 · 从照片到三维点"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul id="links-MultiViewGeometry" hidden>
+          <li><a href="#MultiViewGeometry-1"><span data-zh="要重建的到底是什么">What are we reconstructing?</span></a></li>
+<li><a href="#MultiViewGeometry-2"><span data-zh="先找稀疏点，再补稠密点">Sparse first, dense second</span></a></li>
+<li><a href="#MultiViewGeometry-3"><span data-zh="要坐标，还是要颜色">Coordinates or colors?</span></a></li>
+        </ul>
+      </li>
+<li class="toc-group">
+        <a href="#NeRF"><span data-zh="神经辐射场 NeRF">Neural radiance fields</span></a>
+        <button type="button" aria-expanded="false" aria-controls="links-NeRF"
+            aria-label="Subheadings · Neural radiance fields" data-label-zh="小节 · 神经辐射场 NeRF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul id="links-NeRF" hidden>
+          <li><a href="#NeRF-1"><span data-zh="用一个网络记住一个场景">Storing one scene in a network</span></a></li>
+<li><a href="#NeRF-2"><span data-zh="从一条射线到一个像素">From a ray to a pixel</span></a></li>
+<li><a href="#NeRF-3"><span data-zh="为什么输入只有五维">Why five dimensions?</span></a></li>
+<li><a href="#NeRF-4"><span data-zh="雾里开车与体渲染">Driving through fog</span></a></li>
+<li><a href="#NeRF-5"><span data-zh="纹理为什么容易糊">What happens to fine detail?</span></a></li>
+        </ul>
+      </li>
+<li class="toc-group">
+        <a href="#GaussianSplatting"><span data-zh="三维高斯泼溅 3DGS">3D Gaussian Splatting</span></a>
+        <button type="button" aria-expanded="false" aria-controls="links-GaussianSplatting"
+            aria-label="Subheadings · 3D Gaussian Splatting" data-label-zh="小节 · 三维高斯泼溅 3DGS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul id="links-GaussianSplatting" hidden>
+          <li><a href="#GaussianSplatting-1"><span data-zh="让点占据一片空间">Give a point some extent</span></a></li>
+<li><a href="#GaussianSplatting-2"><span data-zh="一个高斯体存了哪些参数">What does one Gaussian store?</span></a></li>
+<li><a href="#GaussianSplatting-3"><span data-zh="和 NeRF 相通的地方">The connection to NeRF</span></a></li>
+<li><a href="#GaussianSplatting-4"><span data-zh="看两个运动镜头">Two moving views</span></a></li>
+<li><a href="#GaussianSplatting-5"><span data-zh="我的装载机实验">A scene I tried</span></a></li>
+        </ul>
+      </li>
+<li class="toc-group">
+        <a href="#VGGT"><span data-zh="从 SfM 到 VGGT">From SfM to VGGT</span></a>
+        <button type="button" aria-expanded="false" aria-controls="links-VGGT"
+            aria-label="Subheadings · From SfM to VGGT" data-label-zh="小节 · 从 SfM 到 VGGT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul id="links-VGGT" hidden>
+          <li><a href="#VGGT-1"><span data-zh="几何流程里哪些环节可以学习">Which steps can be learned?</span></a></li>
+<li><a href="#VGGT-2"><span data-zh="多张图像怎么交换信息">How images exchange information</span></a></li>
+<li><a href="#VGGT-3"><span data-zh="如何读懂四类输出">Reading the outputs</span></a></li>
+        </ul>
+      </li>
+<li class="toc-group">
+        <a href="#ReconstructionExperiments"><span data-zh="一张照片还是二十四张？">One image or twenty-four?</span></a>
+        <button type="button" aria-expanded="false" aria-controls="links-ReconstructionExperiments"
+            aria-label="Subheadings · One image or twenty-four?" data-label-zh="小节 · 一张照片还是二十四张？"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul id="links-ReconstructionExperiments" hidden>
+          <li><a href="#ReconstructionExperiments-1"><span data-zh="同一台装载机，减少输入视角">The same loader, fewer views</span></a></li>
+<li><a href="#ReconstructionExperiments-2"><span data-zh="模型里面还有哪些细节">What happens inside the network?</span></a></li>
+<li><a href="#ReconstructionExperiments-3"><span data-zh="我到底需要场景给我什么">What do I need from the scene?</span></a></li>
+        </ul>
+      </li></ul>
+        </aside>
+        <div class="note-prose">
+          <div class="note-head">
+            <h1><span data-zh="三维重建">3D Reconstruction</span></h1>
+            <p><span data-zh="看到一张装载机的照片，我们能认出它。那能测出铲斗的宽度吗？绕到背面，又能看到什么？在 2025 年 9 月这次组会里，我想弄清楚三维重建的两种目标，一种是恢复几何，另一种是合成新视角。">A photograph of a wheel loader is enough to recognize it. Is it enough to measure the width of the bucket, or to see what’s behind it? At our September 2025 group meeting, I used the loader to explore two goals of 3D reconstruction — recovering geometry and synthesizing new views.</span></p><p><span data-zh="先从运动恢复结构和多视图立体视觉讲起，再看 NeRF 与 3D Gaussian Splatting 如何表示同一个场景。最后借助 VGGT 回到几何问题，对照 24 张照片和单张输入的实验。">I start with SfM and multi-view stereo, then follow how NeRF and 3D Gaussian Splatting represent a scene. Finally, I return to geometry with VGGT and compare my experiments using 24 photographs and a single image.</span></p><p><span data-zh="这份笔记沿用组会的思路，重点讲各个方法背后的直觉。学习笔记首页的代码包里另附四个小练习，可以用简单的数值例子试一试文中的几何和渲染公式。">I kept the focus on the ideas behind each method. The four short notebooks in the Code package on the Learn page use simple numerical examples to explore the geometry and rendering equations.</span></p>
+            <div class="further-study">
+      <strong><span data-zh="延伸学习">Further study</span></strong>
+      <a href="https://github.com/colmap/colmap" target="_blank" rel="noopener"><span data-zh="COLMAP">COLMAP</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://www.matthewtancik.com/nerf" target="_blank" rel="noopener"><span data-zh="NeRF">NeRF</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/" target="_blank" rel="noopener"><span data-zh="3DGS · Inria">3DGS · Inria</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/facebookresearch/vggt" target="_blank" rel="noopener"><span data-zh="VGGT">VGGT</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/HKUJasonJiang/Learning-Notes/tree/main/Reconstruction3D" target="_blank" rel="noopener"><span data-zh="GitHub 代码仓库">GitHub repository</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+          </div>
+          <section class="note-part" id="MultiViewGeometry">
+        <div class="part-heading"><h2><span data-zh="从照片到三维点">From photographs to points</span></h2><small><span data-zh="课件第 3–6 页">Slides 3–6</span></small></div>
+
+        <section class="note-section" id="MultiViewGeometry-1">
+          <h3><span data-zh="要重建的到底是什么">What are we reconstructing?</span></h3>
+          <p><span data-zh="说到三维重建，我习惯先问重建出来要做什么。要检查梁下净空，需要有尺度的坐标。要在屏幕上漫游一栋楼，移动相机时画面得跟着变化。两件事都从真实场景出发，最后检验结果的办法却很不同。">When I say “reconstruct a scene”, the first question is what I need to do with it. To check clearance under a beam, I need coordinates in a known unit. To walk through a building on screen, I need the right image as I move the camera. Both tasks begin with a real scene, yet their tests for success are quite different.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/taxonomy.webp" width="1728" height="800" style="aspect-ratio:auto 1728/800" alt="Slide 3 · The two branches of the reconstruction map." data-alt-zh="课件第 3 页 · 三维重建的两条路线。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 3 页 · 三维重建的两条路线。">Slide 3 · The two branches of the reconstruction map.</span></figcaption></figure>
+<p><span data-zh="激光雷达、结构光等主动方法会向场景发射信号。被动方法可以从普通照片出发。课件里还提到了 SLAM。传感器一边移动，一边估计自己的位置、姿态并建立地图。它可以使用相机、激光雷达，也可以结合两者。">Active systems such as LiDAR and structured light project a signal into the scene. Passive methods can start from ordinary photographs. SLAM addresses a related problem. As the sensor moves, it estimates its own pose while building a map. A system can do this with cameras, laser scans or both.</span></p>
+        </section>
+<section class="note-section" id="MultiViewGeometry-2">
+          <h3><span data-zh="先找稀疏点，再补稠密点">Sparse first, dense second</span></h3>
+          <p><span data-zh="从几张雕像照片开始，在不同照片里找出同一个角点。已知相机位置和姿态时，穿过这些像素的射线可以约束角点的三维位置。相机位姿也未知时，就要靠足够多的可靠对应点，把相机和场景结构一起求出来。">Start with a few photographs of a sculpture. Mark the same corner in several views. If camera poses are known, the rays through those pixels constrain the corner’s position. If the cameras are unknown too, enough reliable correspondences let us solve for both the poses and the scene structure.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/motion-stereo.webp" width="1560" height="878" style="aspect-ratio:auto 1560/878" alt="Slide 4 · Structure from motion supplies the camera geometry for multi-view stereo." data-alt-zh="课件第 4 页 · SfM 恢复相机和稀疏点，MVS 在此基础上加密。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 4 页 · SfM 恢复相机和稀疏点，MVS 在此基础上加密。">Slide 4 · Structure from motion supplies the camera geometry for multi-view stereo.</span></figcaption></figure>
+<p><span data-zh="运动恢复结构（SfM）估计相机参数和稀疏三维点。光束法平差（BA）把三维点投回每张照片，比较投影位置和实际观察到的像素，再一起调整相机和三维点。多视图立体视觉（MVS）接着利用已知的相机参数，在更多像素上估计深度。">Structure from motion (SfM) estimates camera parameters and sparse 3D landmarks. Bundle adjustment refines both by projecting each landmark back into the images and reducing the distance to its observed pixels. Multi-view stereo (MVS) uses the calibrated views to estimate depth at many more pixels.</span></p>
+<div class="note-math" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mo stretchy="false">{</mo><msub><mi>P</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="false">}</mo></mrow></munder><munder><mo>∑</mo><mrow><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">)</mo><mo>∈</mo><mi mathvariant="script">O</mi></mrow></munder><msubsup><mrow><mo fence="true">∥</mo><mi>π</mi><mo stretchy="false">(</mo><msub><mi>P</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="false">)</mo><mo>−</mo><msub><mi>u</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo fence="true">∥</mo></mrow><mn>2</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\min_{\{P_i,X_j\}}\sum_{(i,j)\in\mathcal O}\left\|\pi(P_i,X_j)-u_{ij}\right\|_2^2</annotation></semantics></math></span></div>
+<p><span data-zh="每一对观测都把第 i 台相机与第 j 个三维点联系起来。看下面那一圈红色相机，就能理解为什么同一个点可以从多个位置反复观测。">Here each observed pair links camera i to landmark j. The red camera positions below show how many views can contribute to a sparse reconstruction.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/colmap.webp" width="1560" height="878" style="aspect-ratio:auto 1560/878" alt="Slide 5 · My COLMAP example used 128 photographs and took about five minutes for the sparse reconstruction." data-alt-zh="课件第 5 页 · 这次 COLMAP 实验输入 128 张照片，约 5 分钟得到稀疏点云。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 5 页 · 这次 COLMAP 实验输入 128 张照片，约 5 分钟得到稀疏点云。">Slide 5 · My COLMAP example used 128 photographs and took about five minutes for the sparse reconstruction.</span></figcaption></figure>
+<p class="finding"><span data-zh="练习 01 · 两台校正后的相机相距 20 厘米，焦距为 800 像素。视差为 8 像素时，深度为 20 米。把视差改成 9 像素，深度会差多少？物体靠近时，为什么同样的像素误差影响更小？">Notebook 01 · For two rectified cameras 20 cm apart with a focal length of 800 pixels, a disparity of 8 pixels gives a depth of 20 m. Change the disparity to 9 pixels. How large is the error, and why does it shrink for nearer objects?</span></p>
+        </section>
+<section class="note-section" id="MultiViewGeometry-3">
+          <h3><span data-zh="要坐标，还是要颜色">Coordinates or colors?</span></h3>
+          <p><span data-zh="同一个有光泽的表面点，从不同方向看，颜色可能不同。网格可以描述这个点在哪里。要合成新视角，还需要知道朝相机方向传来的光是什么样的。">The same point on a shiny object may look different from two directions. A mesh can specify where the point is. To synthesize a new view, we also need to describe the light leaving that point toward the camera.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/geometry-view.webp" width="1302" height="578" style="aspect-ratio:auto 1302/578" alt="Slide 6 · A point can have a fixed location and a view-dependent appearance." data-alt-zh="课件第 6 页 · 同一个三维位置，在不同视角下可以呈现不同颜色。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 6 页 · 同一个三维位置，在不同视角下可以呈现不同颜色。">Slide 6 · A point can have a fixed location and a view-dependent appearance.</span></figcaption></figure>
+<p><span data-zh="组会里我在 VGGT 旁边留了一个问号。看完两种合成新视角的方法，我们再回头看直接预测几何这件事。">The question mark next to VGGT in the talk is deliberate. After looking at two ways to render a scene, we will return to the task of predicting geometry itself.</span></p>
+        </section>
+      </section>
+<section class="note-part" id="NeRF">
+        <div class="part-heading"><h2><span data-zh="神经辐射场 NeRF">Neural radiance fields</span></h2><small><span data-zh="课件第 7–17 页">Slides 7–17</span></small></div>
+
+        <section class="note-section" id="NeRF-1">
+          <h3><span data-zh="用一个网络记住一个场景">Storing one scene in a network</span></h3>
+          <p><span data-zh="做分类时，如果网络只记住一个样本，我们通常会担心过拟合。原始 NeRF 恰好要把一个场景拟合得足够好。训练完成后，场景存进了网络权重，我们换一个视角也能查询。这延续了用网络表示形状的思路，把空间坐标送进去，就能得到这个位置的属性。">For a classifier, memorizing one training example is usually a warning sign. The original NeRF deliberately fits a network to one scene. Its weights store a function that we can query from a new viewpoint. This follows a line of work in which a network represents a shape by answering questions at coordinates in space.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/implicit.webp" width="1728" height="428" style="aspect-ratio:auto 1728/428" alt="Slides 7–8 · A coordinate-based representation in the background discussion of NeRF." data-alt-zh="课件第 7–8 页 · 从坐标查询和隐式表示引出 NeRF。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 7–8 页 · 从坐标查询和隐式表示引出 NeRF。">Slides 7–8 · A coordinate-based representation in the background discussion of NeRF.</span></figcaption></figure>
+        </section>
+<section class="note-section" id="NeRF-2">
+          <h3><span data-zh="从一条射线到一个像素">From a ray to a pixel</span></h3>
+          <p><span data-zh="在图像上选一个像素，从相机中心穿过它发出一条射线。沿射线取一系列点，多层感知机在每个点给出密度和颜色。体渲染把这些预测合成一个像素，再和照片里的真实颜色比较。">Choose one pixel and send a ray from the camera center through it. Sample points along the ray. At each point, a multilayer perceptron predicts a density and a color. Volume rendering combines those predictions into one pixel. We train against the color observed in the photograph.</span></p>
+<div class="note-math" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="bold">r</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="bold">o</mi><mo>+</mo><mi>t</mi><mi mathvariant="bold">d</mi><mo separator="true">,</mo><mspace width="2em"/><msub><mi>F</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi mathvariant="bold">x</mi><mo separator="true">,</mo><mi mathvariant="bold">d</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>σ</mi><mo separator="true">,</mo><mi mathvariant="bold">c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf r(t)=\mathbf o+t\mathbf d,\qquad F_\theta(\mathbf x,\mathbf d)=(\sigma,\mathbf c)</annotation></semantics></math></span></div>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/ray.webp" width="1728" height="526" style="aspect-ratio:auto 1728/526" alt="Slide 9 · Ray sampling, field queries and volume rendering." data-alt-zh="课件第 9 页 · 沿射线采样、查询网络、合成颜色。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 9 页 · 沿射线采样、查询网络、合成颜色。">Slide 9 · Ray sampling, field queries and volume rendering.</span></figcaption></figure>
+<p><span data-zh="留意观察方向是从哪一步进入网络的。密度由采样点的三维位置决定。颜色分支还接收观察方向，因此能够表示只有在某些角度才看得到的高光。">Look at where direction enters the network. The density depends on the sampled 3D position. The color branch also receives the viewing direction. That lets the network express a highlight that appears only from certain angles.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/nerf-network.webp" width="1400" height="392" style="aspect-ratio:auto 1400/392" alt="Slide 10 · The position branch is shared. Direction enters the color branch later." data-alt-zh="课件第 10 页 · 前半段处理位置，方向在后半段进入颜色分支。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 10 页 · 前半段处理位置，方向在后半段进入颜色分支。">Slide 10 · The position branch is shared. Direction enters the color branch later.</span></figcaption></figure>
+        </section>
+<section class="note-section" id="NeRF-3">
+          <h3><span data-zh="为什么输入只有五维">Why five dimensions?</span></h3>
+          <p><span data-zh="描述相机位姿需要三个平移量、三个旋转量。那为什么 NeRF 只要五维输入？试着把相机绕光轴旋转 180 度。画面上下颠倒了，光轴中心那条射线的方向却没变。">A rigid camera pose has three translation and three rotation parameters. Why does NeRF need only five inputs? Rotate the camera by 180 degrees around its optical axis. The image turns upside down. The ray through the optical center still points the same way.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/roll.webp" width="1560" height="878" style="aspect-ratio:auto 1560/878" alt="Slide 11 · The roll experiment from the talk." data-alt-zh="课件第 11 页 · 对比相机横滚角为 0° 和 180° 的结果。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 11 页 · 对比相机横滚角为 0° 和 180° 的结果。">Slide 11 · The roll experiment from the talk.</span></figcaption></figure>
+<p><span data-zh="相机位姿决定每个像素对应哪一条射线。射线确定后，查询辐射场只需要三维采样位置和具有两个自由度的单位方向。横滚角的影响已经体现在整幅图像的射线排布里。">Camera pose determines which ray belongs to each pixel. Once we have that ray, the field query needs a 3D sample position and a unit direction with two degrees of freedom. Roll has already affected the arrangement of rays on the image plane.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/synthesis.webp" width="1728" height="1100" style="aspect-ratio:auto 1728/1100" alt="Slide 12 · Synthetic objects seen from different camera positions." data-alt-zh="课件第 12 页 · 从不同视角观察合成场景。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 12 页 · 从不同视角观察合成场景。">Slide 12 · Synthetic objects seen from different camera positions.</span></figcaption></figure>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/real-views.webp" width="1466" height="1092" style="aspect-ratio:auto 1466/1092" alt="Slides 12–13 · Real scenes. The original experiments traded long per-scene fitting for a compact network." data-alt-zh="课件第 12–13 页 · 真实场景。原始实验用较长的逐场景训练时间换取了紧凑的网络表示。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 12–13 页 · 真实场景。原始实验用较长的逐场景训练时间换取了紧凑的网络表示。">Slides 12–13 · Real scenes. The original experiments traded long per-scene fitting for a compact network.</span></figcaption></figure>
+        </section>
+<section class="note-section" id="NeRF-4">
+          <h3><span data-zh="雾里开车与体渲染">Driving through fog</span></h3>
+          <p><span data-zh="想象在雾里开车。远处车灯的光要穿过前面整段雾才能到达眼睛。累积透射率 T 描述的是，这一路走来还有多少光能传到我们这里。">Think of driving along a foggy road. Light from a distant lamp must pass through all the fog in front of it. The accumulated transmittance T tells us how much of that light survives.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/fog.webp" width="640" height="424" style="aspect-ratio:auto 640/424" alt="Slide 14 · The fog analogy for accumulated transmittance." data-alt-zh="课件第 14 页 · 用雾天行车理解累积透射率。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 14 页 · 用雾天行车理解累积透射率。">Slide 14 · The fog analogy for accumulated transmittance.</span></figcaption></figure>
+<div class="note-math" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>exp</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mo>−</mo><msubsup><mo>∫</mo><msub><mi>t</mi><mi>n</mi></msub><mi>t</mi></msubsup><mi>σ</mi><mo stretchy="false">(</mo><mi mathvariant="bold">r</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>s</mi><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(t)=\exp\!\left(-\int_{t_n}^{t}\sigma(\mathbf r(s))\,ds\right)</annotation></semantics></math></span></div>
+<div class="note-math" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi mathvariant="bold">r</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><msub><mi>t</mi><mi>n</mi></msub><msub><mi>t</mi><mi>f</mi></msub></msubsup><mi>T</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>σ</mi><mo stretchy="false">(</mo><mi mathvariant="bold">r</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="bold">c</mi><mo stretchy="false">(</mo><mi mathvariant="bold">r</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi mathvariant="bold">d</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">C(\mathbf r)=\int_{t_n}^{t_f} T(t)\,\sigma(\mathbf r(t))\,\mathbf c(\mathbf r(t),\mathbf d)\,dt</annotation></semantics></math></span></div>
+<p><span data-zh="射线撞上表面，看起来是个非真即假的问题。为什么要引入密度？硬阈值几乎处处导数为零。用连续密度表示后，渲染颜色的误差就能通过反向传播，调整每段采样区域的贡献。">Why use density instead of a binary surface hit? A hard threshold has zero derivative almost everywhere. Continuous density lets an error in the rendered color change the contribution of each sampled region through backpropagation.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/density.webp" width="548" height="452" style="aspect-ratio:auto 548/452" alt="Slide 15 · Training through volume rendering." data-alt-zh="课件第 15 页 · 渲染误差沿可微计算过程传回网络。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 15 页 · 渲染误差沿可微计算过程传回网络。">Slide 15 · Training through volume rendering.</span></figcaption></figure>
+<p class="finding"><span data-zh="练习 02 · 让一条射线穿过三层不同颜色的介质。增大第一层的密度，观察后两层的权重如何变化。把剩余透射率对应的背景权重也算进去，检查总和是否为 1。">Notebook 02 · Trace a ray through three colored layers. Increase the density of the first layer and watch how the weights of the other two change. Include the light that reaches the background when you check that the weights sum to one.</span></p>
+        </section>
+<section class="note-section" id="NeRF-5">
+          <h3><span data-zh="纹理为什么容易糊">What happens to fine detail?</span></h3>
+          <p><span data-zh="一个网络即使有能力表达细节，训练时也可能先学到大轮廓。NeRF 把坐标展开成多种频率的正弦和余弦特征，让网络更容易拟合相邻位置之间快速变化的纹理。">A network can have the capacity to represent fine texture yet learn the broad outline first. NeRF expands coordinates into sine and cosine features at multiple frequencies. This makes it easier to fit rapid changes across nearby positions.</span></p>
+<div class="note-math" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>γ</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><msup><mn>2</mn><mi>k</mi></msup><mi>π</mi><mi>p</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><msup><mn>2</mn><mi>k</mi></msup><mi>π</mi><mi>p</mi><mo stretchy="false">)</mo><msubsup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>L</mi><mo>−</mo><mn>1</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">\gamma(p)=\big(\sin(2^k\pi p),\cos(2^k\pi p)\big)_{k=0}^{L-1}</annotation></semantics></math></span></div>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/encoding.webp" width="1728" height="884" style="aspect-ratio:auto 1728/884" alt="Slide 16 · Compare edges and fine patterns in the reconstruction." data-alt-zh="课件第 16 页 · 对照轮廓和细密的纹理。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 16 页 · 对照轮廓和细密的纹理。">Slide 16 · Compare edges and fine patterns in the reconstruction.</span></figcaption></figure>
+<p><span data-zh="这部分最后延伸到另一个函数逼近问题。常见 MLP 的激活函数是预先选定的，学习的是连接权重。Kolmogorov–Arnold 网络可以在边上用样条学习一元函数。两者把可以学习的部分放在了不同的位置。">The last slide of this section asks a different question about approximation. A standard MLP learns weights around fixed activations. A Kolmogorov–Arnold network can learn univariate functions on its edges using splines. It is an alternative way to organize a function approximator.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/kan.webp" width="1642" height="808" style="aspect-ratio:auto 1642/808" alt="Slide 17 · The KAN comparison from the extended reading." data-alt-zh="课件第 17 页 · 延伸阅读中的 KAN 与 MLP 对比。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 17 页 · 延伸阅读中的 KAN 与 MLP 对比。">Slide 17 · The KAN comparison from the extended reading.</span></figcaption></figure>
+        </section>
+      </section>
+<section class="note-part" id="GaussianSplatting">
+        <div class="part-heading"><h2><span data-zh="三维高斯泼溅 3DGS">3D Gaussian Splatting</span></h2><small><span data-zh="课件第 18–26 页">Slides 18–26</span></small></div>
+
+        <section class="note-section" id="GaussianSplatting-1">
+          <h3><span data-zh="让点占据一片空间">Give a point some extent</span></h3>
+          <p><span data-zh="NeRF 把场景存在网络权重里。能不能把场景直接写成一组空间图元，同时保留逼真的视角变化？在三维高斯泼溅里，每个图元都占据一小片空间，而且沿不同方向的延展程度可以不同。这样，墙面上的扁薄区域和树叶间的小块区域就能用不同形状去拟合。">NeRF stores a scene in the weights of a network. Can we keep an explicit list of spatial primitives and still render realistic views? In 3D Gaussian Splatting, each primitive occupies a small region. It can spread farther in one direction than another. This makes a thin patch on a wall very different from a round patch in foliage.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/gaussians.webp" width="1560" height="878" style="aspect-ratio:auto 1560/878" alt="Slides 18–19 · From a triangle mesh to a collection of Gaussian primitives." data-alt-zh="课件第 18–19 页 · 对照三角网格和高斯图元。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 18–19 页 · 对照三角网格和高斯图元。">Slides 18–19 · From a triangle mesh to a collection of Gaussian primitives.</span></figcaption></figure>
+        </section>
+<section class="note-section" id="GaussianSplatting-2">
+          <h3><span data-zh="一个高斯体存了哪些参数">What does one Gaussian store?</span></h3>
+          <p><span data-zh="从 SfM 给出的稀疏点和相机位姿开始。每个高斯体有中心、协方差、不透明度和一组描述视角相关颜色的球谐系数。把它们投影到图像平面，渲染出图像，与照片比较，再更新参数。">Start from the sparse points and camera poses given by SfM. Give each Gaussian a center, a covariance, an opacity and spherical harmonic coefficients for view-dependent color. Project the Gaussians onto the image plane, render a view, compare it with the photograph and update the parameters.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/pipeline.webp" width="1728" height="324" style="aspect-ratio:auto 1728/324" alt="Slide 20 · Projection and tile-based rasterization." data-alt-zh="课件第 20 页 · 投影与分块光栅化。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 20 页 · 投影与分块光栅化。">Slide 20 · Projection and tile-based rasterization.</span></figcaption></figure>
+<p><span data-zh="均值决定中心在哪里，协方差决定主轴有多长、朝向哪里。用旋转矩阵 R 和对角尺度矩阵 S 构造协方差，可以保证它是半正定的。">The mean sets the center. The covariance determines the lengths and orientations of the principal axes. Written in terms of a rotation R and diagonal scale S, the covariance stays positive semidefinite.</span></p>
+<div class="note-math" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Σ</mi><mo>=</mo><mi>R</mi><mi>S</mi><msup><mi>S</mi><mi mathvariant="normal">⊤</mi></msup><msup><mi>R</mi><mi mathvariant="normal">⊤</mi></msup></mrow><annotation encoding="application/x-tex">\Sigma=R S S^\top R^\top</annotation></semantics></math></span></div>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/covariance.webp" width="1500" height="900" style="aspect-ratio:auto 1500/900" alt="Slide 21 · Stretching and rotating a Gaussian changes its footprint in an image." data-alt-zh="课件第 21 页 · 拉伸或旋转高斯体，它在画面上的投影也会变化。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 21 页 · 拉伸或旋转高斯体，它在画面上的投影也会变化。">Slide 21 · Stretching and rotating a Gaussian changes its footprint in an image.</span></figcaption></figure>
+<p class="finding"><span data-zh="练习 03 · 保持高斯体的实际大小不变，把深度增加到原来的两倍。比较投影椭圆沿两条主轴的标准差，看看它在图像里占据的范围怎么变。">Notebook 03 · Keep the Gaussian fixed in size, then double its depth. Use the two principal standard deviations in pixels to see how the projected ellipse changes.</span></p>
+        </section>
+<section class="note-section" id="GaussianSplatting-3">
+          <h3><span data-zh="和 NeRF 相通的地方">The connection to NeRF</span></h3>
+          <p><span data-zh="雾里开车的例子在这里又出现了。后面的颜色能传过来多少，取决于前面各层还剩下多少透射率。沿视线把投影贡献从前到后排序，就可以逐层累加颜色。">The same idea from the fog example appears again. A contribution at the back is visible only through what the front layers transmit. Sort the projected contributions along a viewing ray and accumulate their colors from front to back.</span></p>
+<div class="note-math" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi mathvariant="bold">c</mi><mi>i</mi></msub><mtext> </mtext><msub><mi>α</mi><mi>i</mi></msub><munder><mo>∏</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>i</mi></mrow></munder><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>α</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C=\sum_i \mathbf c_i\,\alpha_i\prod_{j&lt;i}(1-\alpha_j)</annotation></semantics></math></span></div>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/blend.webp" width="1560" height="878" style="aspect-ratio:auto 1560/878" alt="Slide 22 · Volume rendering and alpha compositing share the same front-to-back weighting." data-alt-zh="课件第 22 页 · 体渲染与透明度混合的权重结构。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 22 页 · 体渲染与透明度混合的权重结构。">Slide 22 · Volume rendering and alpha compositing share the same front-to-back weighting.</span></figcaption></figure>
+<p><span data-zh="在 NeRF 里，一段射线的不透明度来自密度和步长。在 3DGS 里，投影形状和不透明度共同决定某个像素的贡献。两者都可以用图像误差优化。显式投影让 GPU 能按小块处理图像，省去了沿每条射线反复查询 MLP 的开销。">In NeRF the opacity of a ray segment comes from density and step length. In 3DGS a projected footprint and its opacity determine the weight at a pixel. Both optimize against images. Projecting explicit primitives lets the GPU work on small image tiles without evaluating an MLP at every ray sample.</span></p>
+        </section>
+<section class="note-section" id="GaussianSplatting-4">
+          <h3><span data-zh="看两个运动镜头">Two moving views</span></h3>
+          <p><span data-zh="先看自行车的辐条，再看树桩与背景交界的地方。静态截图里看不出来的一些瑕疵，可能要等镜头移动才会显现。">Look at the spokes of the bicycle and then the edge of the stump against the background. A still image can hide artifacts that become visible as the camera moves.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/quality.webp" width="1728" height="1126" style="aspect-ratio:auto 1728/1126" alt="Slide 23 · The visual comparison in the original presentation." data-alt-zh="课件第 23 页 · 原报告中的渲染效果对照。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 23 页 · 原报告中的渲染效果对照。">Slide 23 · The visual comparison in the original presentation.</span></figcaption></figure>
+<figure><video muted controls playsinline loop loading="lazy" preload="none" src="../content/2025_learn_3d_reconstruction/videos/3dgs-bicycle.mp4" poster="../content/2025_learn_3d_reconstruction/images/bicycle.webp" aria-label="Slide 24 · Bicycle, from the 3DGS research team’s project demonstration." data-label-zh="课件第 24 页 · 自行车场景，来自 3DGS 原作者项目演示。"></video><figcaption><span data-zh="课件第 24 页 · 自行车场景，来自 3DGS 原作者项目演示。">Slide 24 · Bicycle, from the 3DGS research team’s project demonstration.</span></figcaption></figure>
+<figure><video muted controls playsinline loop loading="lazy" preload="none" src="../content/2025_learn_3d_reconstruction/videos/3dgs-stump.mp4" poster="../content/2025_learn_3d_reconstruction/images/stump.webp" aria-label="Slide 24 · Stump, from the same demonstration." data-label-zh="课件第 24 页 · 同一项目演示中的树桩场景。"></video><figcaption><span data-zh="课件第 24 页 · 同一项目演示中的树桩场景。">Slide 24 · Stump, from the same demonstration.</span></figcaption></figure>
+        </section>
+<section class="note-section" id="GaussianSplatting-5">
+          <h3><span data-zh="我的装载机实验">A scene I tried</span></h3>
+          <p><span data-zh="组会前我用 24 张装载机照片做了一次实验。在 RTX 5090 上，7,000 次迭代大约用了 3 分钟。这里计时的是对这个场景的拟合过程。平常说 3DGS 能实时渲染，指的是拟合完成后移动相机的阶段。">For the group meeting I tried a sequence of 24 photographs of a wheel loader. The run took about three minutes for 7,000 iterations on an RTX 5090. That time was spent fitting this particular scene. The frame rate people quote for 3DGS describes what happens afterward, when we move the camera.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/loader.webp" width="1728" height="932" style="aspect-ratio:auto 1728/932" alt="Slide 25 · The 24-image experiment." data-alt-zh="课件第 25 页 · 24 张装载机照片的训练结果。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 25 页 · 24 张装载机照片的训练结果。">Slide 25 · The 24-image experiment.</span></figcaption></figure>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/edit.webp" width="1728" height="972" style="aspect-ratio:auto 1728/972" alt="Slide 26 · Explicit primitives also make local scene editing possible." data-alt-zh="课件第 26 页 · 显式图元也给局部场景编辑提供了便利。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 26 页 · 显式图元也给局部场景编辑提供了便利。">Slide 26 · Explicit primitives also make local scene editing possible.</span></figcaption></figure>
+<p><span data-zh="高斯中心可以为了减小渲染误差而移动。如果把每个中心都当成实测表面点，量出来的尺寸就可能有问题。要测量铲斗，还得单独检验几何和尺度。">A Gaussian center can move to improve the rendered image. Treating every center as a surveyed surface point can therefore be misleading. To measure the bucket, we need to examine the geometry and scale separately.</span></p>
+        </section>
+      </section>
+<section class="note-part" id="VGGT">
+        <div class="part-heading"><h2><span data-zh="从 SfM 到 VGGT">From SfM to VGGT</span></h2><small><span data-zh="课件第 27–34 页">Slides 27–34</span></small></div>
+
+        <section class="note-section" id="VGGT-1">
+          <h3><span data-zh="几何流程里哪些环节可以学习">Which steps can be learned?</span></h3>
+          <p><span data-zh="讲到 VGGT，问题又回到了几何本身。给一张或多张照片，能不能直接用一个预训练模型预测相机参数和场景几何，省去对这个场景重新训练的步骤？">The starting point for VGGT is a different question. Given one or more images, can a pretrained model recover camera parameters and scene geometry directly, without first training a new representation of that scene?</span></p>
+<p><span data-zh="VGGSfM 保留了熟悉的几何计算。它学习如何跨图像追踪对应点，恢复相机与三维结构，再利用光束法平差使各张照片里的投影尽量一致。">VGGSfM keeps familiar geometric operations. It learns to track corresponding points, recovers cameras and 3D structure, and uses bundle adjustment to make the projections agree across images.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/vggsfm.webp" width="1728" height="662" style="aspect-ratio:auto 1728/662" alt="Slides 27–28 · Learned components inside a structure-from-motion pipeline." data-alt-zh="课件第 27–28 页 · 将学习模块放进 SfM 流程。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 27–28 页 · 将学习模块放进 SfM 流程。">Slides 27–28 · Learned components inside a structure-from-motion pipeline.</span></figcaption></figure>
+<p><span data-zh="DUSt3R 接收一对图像，预测两个共享坐标系的稠密点图。这样可以直接问每个像素在三维空间里的位置。处理更多视图时，还要把不同图像对的预测对齐起来。">DUSt3R takes a pair of images and predicts two dense point maps in a shared coordinate frame. Instead of finding a few matching corners first, we can now ask where each pixel lies in 3D. Reconstructing a larger collection still requires reconciling the pairwise predictions.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/dust3r.webp" width="1164" height="510" style="aspect-ratio:auto 1164/510" alt="Slide 29 · From an image pair to dense point maps." data-alt-zh="课件第 29 页 · 从一对图像到稠密点图。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 29 页 · 从一对图像到稠密点图。">Slide 29 · From an image pair to dense point maps.</span></figcaption></figure>
+        </section>
+<section class="note-section" id="VGGT-2">
+          <h3><span data-zh="多张图像怎么交换信息">How images exchange information</span></h3>
+          <p><span data-zh="视觉 Transformer 先把图像切成小块，再将每个图像块表示为一个 token。加上位置信息，网络就能区分相同纹理出现在画面中央还是边缘。预训练图像编码器为后续的几何预测提供特征。">A vision transformer divides each image into patches and represents each patch with a token. Positional information lets the network distinguish the same texture near the edge of an image from one at its center. A pretrained image encoder supplies features for the geometry model.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/vit.webp" width="1560" height="878" style="aspect-ratio:auto 1560/878" alt="Slide 30 · Vision transformers, image patches and self-supervised features." data-alt-zh="课件第 30 页 · ViT、图像块与自监督特征。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 30 页 · ViT、图像块与自监督特征。">Slide 30 · Vision transformers, image patches and self-supervised features.</span></figcaption></figure>
+<p><span data-zh="VGGT 交替执行单张图像内部的注意力和跨全部视图的注意力。装载机上的一个图像块既能利用当前画面的上下文，也能参考其他角度看到的装载机。融合后的特征再交给不同的预测头。">VGGT alternates attention within one image and attention across the full set. A patch on the loader can gather context from the rest of its own image and from the loader seen in other views. The resulting features feed several prediction heads.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/vggt.webp" width="1560" height="878" style="aspect-ratio:auto 1560/878" alt="Slide 31 · From several images to cameras, depths, point maps and tracks." data-alt-zh="课件第 31 页 · 从多张图像预测相机、深度、点图和轨迹。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 31 页 · 从多张图像预测相机、深度、点图和轨迹。">Slide 31 · From several images to cameras, depths, point maps and tracks.</span></figcaption></figure>
+        </section>
+<section class="note-section" id="VGGT-3">
+          <h3><span data-zh="如何读懂四类输出">Reading the outputs</span></h3>
+          <div class="note-math" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mo stretchy="false">{</mo><msub><mi>I</mi><mi>i</mi></msub><msubsup><mo stretchy="false">}</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></msubsup><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">{</mo><mo stretchy="false">(</mo><msub><mi>g</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>D</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>P</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>T</mi><mi>i</mi></msub><mo stretchy="false">)</mo><msubsup><mo stretchy="false">}</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></msubsup></mrow><annotation encoding="application/x-tex">f_\theta(\{I_i\}_{i=1}^{N})=\{(g_i,D_i,P_i,T_i)\}_{i=1}^{N}</annotation></semantics></math></span></div>
+<div class="note-table" tabindex="0"><table><thead><tr><th scope="col"><span data-zh="输出">Output</span></th><th scope="col"><span data-zh="它回答的问题">What it tells us</span></th></tr></thead><tbody><tr><th scope="row"><span data-zh="相机">Camera</span></th><td><span data-zh="每张照片从哪里拍摄，朝向哪里，视场有多大？">How is each view positioned and oriented, and what field of view does it cover?</span></td></tr><tr><th scope="row"><span data-zh="深度图">Depth</span></th><td><span data-zh="这个像素对应的可见点在相机深度方向上有多远？">How far along the camera’s depth axis is the visible point at this pixel?</span></td></tr><tr><th scope="row"><span data-zh="点图">Point map</span></th><td><span data-zh="这个像素对应的点在统一三维坐标系里的位置是什么？">Where does the pixel lie in a shared 3D frame?</span></td></tr><tr><th scope="row"><span data-zh="点跟踪">Tracking</span></th><td><span data-zh="指定一个点，其他照片里的对应位置在哪里？">Where does a selected point appear in the other images?</span></td></tr></tbody></table></div>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/attention.webp" width="1560" height="878" style="aspect-ratio:auto 1560/878" alt="Slide 32 · The camera and dense prediction heads read different quantities from shared features." data-alt-zh="课件第 32 页 · 从共享特征得到不同几何量。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 32 页 · 从共享特征得到不同几何量。">Slide 32 · The camera and dense prediction heads read different quantities from shared features.</span></figcaption></figure>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/vggt-scene.webp" width="1728" height="636" style="aspect-ratio:auto 1728/636" alt="Slide 33 · Following points and estimating depth across views of a courtyard." data-alt-zh="课件第 33 页 · 庭院场景的多视图点跟踪和深度估计。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 33 页 · 庭院场景的多视图点跟踪和深度估计。">Slide 33 · Following points and estimating depth across views of a courtyard.</span></figcaption></figure>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/evaluation.webp" width="1728" height="878" style="aspect-ratio:auto 1728/878" alt="Slide 34 · More examples of reconstructed shapes and scenes." data-alt-zh="课件第 34 页 · 更多物体和场景的重建结果。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 34 页 · 更多物体和场景的重建结果。">Slide 34 · More examples of reconstructed shapes and scenes.</span></figcaption></figure>
+<p class="finding"><span data-zh="练习 04 · 把三个像素反投影到三维空间，将深度加倍，再用同一台相机投影回图像。点与点之间的距离翻了一倍，为什么像素坐标没动？">Notebook 04 · Back-project three pixels, double their depths, and project the new 3D points back into the same camera. The distance between the points doubles. Why do the pixel coordinates stay put?</span></p>
+        </section>
+      </section>
+<section class="note-part" id="ReconstructionExperiments">
+        <div class="part-heading"><h2><span data-zh="一张照片还是二十四张？">One image or twenty-four?</span></h2><small><span data-zh="课件第 35–40 页">Slides 35–40</span></small></div>
+
+        <section class="note-section" id="ReconstructionExperiments-1">
+          <h3><span data-zh="同一台装载机，减少输入视角">The same loader, fewer views</span></h3>
+          <p><span data-zh="我沿用了前面高斯泼溅实验里的装载机。输入 24 张照片时，同一个表面可以受到多个视角的约束。组会演示中，预训练模型用不到一秒返回了重建结果。这里记录的是这一次推理的时间，预训练的成本没有算进去。">I used the same subject as the Gaussian splatting experiment. With 24 photographs, several views can constrain the same surface. In the group meeting demo, the pretrained model returned a reconstruction in under a second. This timing describes that run and excludes pretraining.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/playground.webp" width="1728" height="928" style="aspect-ratio:auto 1728/928" alt="Slide 35 · The 24-view VGGT demonstration." data-alt-zh="课件第 35 页 · VGGT 的 24 张照片输入实验。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 35 页 · VGGT 的 24 张照片输入实验。">Slide 35 · The 24-view VGGT demonstration.</span></figcaption></figure>
+<p><span data-zh="只给一张照片时，就没有第二条视线可以用来三角测量。网络会利用从其他场景学来的形状与透视规律推测深度。铲斗的尺寸少了多视角约束，背面也没有直接观测。">With just one photograph there is no second view to triangulate a point. The network has learned regularities about shapes and perspective from other scenes. They let it predict plausible depths, but there is less evidence for the dimensions of the bucket and no direct observation of hidden surfaces.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/single.webp" width="1728" height="928" style="aspect-ratio:auto 1728/928" alt="Slide 36 · A single-view result. Compare the extent of the recovered geometry with the previous image." data-alt-zh="课件第 36 页 · 单张输入，对照上一张图里可以恢复的几何范围。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 36 页 · 单张输入，对照上一张图里可以恢复的几何范围。">Slide 36 · A single-view result. Compare the extent of the recovered geometry with the previous image.</span></figcaption></figure>
+<p class="finding"><span data-zh="课件第 37 页把重建精度留作了一个问号。返回快、画面流畅，回答的是速度问题。要检验尺寸，我会先用一段已知距离定尺度，再找其他独立实测的距离做验证。">Slide 37 leaves reconstruction accuracy as an open question. A fast prediction and a smooth viewer tell us about latency. For dimension checks I would first establish scale with a known length, then test other distances against independent measurements.</span></p>
+        </section>
+<section class="note-section" id="ReconstructionExperiments-2">
+          <h3><span data-zh="模型里面还有哪些细节">What happens inside the network?</span></h3>
+          <p><span data-zh="最后两页技术补充又回到了 token。分类 token 用来汇总全图信息，寄存器 token 则给 Transformer 留出存放中间信息的位置，让图像块 token 更好地保留局部结构。这些寄存器供网络内部计算使用，并不对应具体的图像位置。">The last two technical slides return to the tokens. A class token summarizes an image. Register tokens give a transformer additional places to store intermediate information so that patch tokens can retain more local structure. The registers are internal working space and do not correspond to image locations.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/registers.webp" width="1728" height="740" style="aspect-ratio:auto 1728/740" alt="Slide 38 · The role of register tokens." data-alt-zh="课件第 38 页 · 寄存器 token 在网络中的作用。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 38 页 · 寄存器 token 在网络中的作用。">Slide 38 · The role of register tokens.</span></figcaption></figure>
+<p><span data-zh="DPT 融合多个层级的特征，在图像网格上输出稠密预测。点跟踪还有另一层关系。刚体上的点会一起运动，同时跟踪多个点，在部分点被暂时遮挡时就能利用其他点提供的线索。">DPT combines features from several levels to make a dense prediction on an image grid. The tracking problem has another ingredient. Points on a rigid object move together, so tracking several at once can help when some are temporarily hidden.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/tracking.webp" width="1560" height="878" style="aspect-ratio:auto 1560/878" alt="Slide 39 · Dense prediction and joint point tracking." data-alt-zh="课件第 39 页 · DPT 的稠密预测与 CoTracker 的联合点跟踪。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 39 页 · DPT 的稠密预测与 CoTracker 的联合点跟踪。">Slide 39 · Dense prediction and joint point tracking.</span></figcaption></figure>
+        </section>
+<section class="note-section" id="ReconstructionExperiments-3">
+          <h3><span data-zh="我到底需要场景给我什么">What do I need from the scene?</span></h3>
+          <p><span data-zh="这是 2025 年 9 月组会最后的对比。讨论范围是当时介绍的原始方法和演示。渲染帧率、逐场景训练耗时和前向推理耗时，衡量的是三个不同的问题。">Here is the comparison that closed the talk in September 2025. It refers to the original methods and the demonstrations shown here. A frame rate during rendering, a per-scene training time and a forward-pass time measure different things.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2025_learn_3d_reconstruction/images/comparison.webp" width="1560" height="878" style="aspect-ratio:auto 1560/878" alt="Slide 40 · The original closing comparison and personal observations." data-alt-zh="课件第 40 页 · 当时的总结表与个人判断。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 40 页 · 当时的总结表与个人判断。">Slide 40 · The original closing comparison and personal observations.</span></figcaption></figure>
+<div class="note-table" tabindex="0"><table><thead><tr><th scope="col"><span data-zh="方法">Method</span></th><th scope="col"><span data-zh="优化或预测什么">What is optimized or predicted</span></th><th scope="col"><span data-zh="用之前要看什么">What to check</span></th></tr></thead><tbody><tr><th scope="row">NeRF</th><td><span data-zh="为单个场景拟合连续的密度与颜色场。">Fit a continuous density and color field for one scene.</span></td><td><span data-zh="单场景拟合时间和新视角质量。">Per-scene fitting time and quality at unseen views.</span></td></tr><tr><th scope="row">3DGS</th><td><span data-zh="优化显式高斯图元的参数。">Optimize the parameters of explicit Gaussian primitives.</span></td><td><span data-zh="渲染质量和速度。图元中心未必在真实表面。">Rendering quality and speed. The centers need not lie on a physical surface.</span></td></tr><tr><th scope="row">VGGT</th><td><span data-zh="用预训练模型预测相机、深度、点图与轨迹。">Predict cameras, depth, point maps and tracks with a pretrained transformer.</span></td><td><span data-zh="多视角一致性、尺度与几何误差。">Consistency across views, scale and geometric error.</span></td></tr></tbody></table></div>
+<p><span data-zh="如果要做交互漫游，我会仔细检查移动时的渲染效果。如果是量尺寸，我会先看几何，确定参考尺度，再报告误差。同一批照片可以用于两种任务，但每一种结论都需要各自的验证。">For an interactive walkthrough I would look closely at the real-time render. For a dimension check I would start with geometry, establish a reference scale and report the error. The same photographs can support both tasks, but each requires its own evidence.</span></p>
+        </section>
+      </section>
+          <div class="note-end"><a href="../learn.html#2025_learn_3d_reconstruction">← <span data-zh="学习笔记">Learn</span></a></div>
+        </div>
+      </div>
+    </article></main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year">2026</span> <span data-zh="江俊">Jun Jiang</span></span>
+      <a class="inline" href="mailto:jasonjiang@connect.hku.hk"><svg aria-hidden="true"><use href="#mail"/></svg>jasonjiang@connect.hku.hk</a>
+      <a class="inline top" href="#content"><span data-zh="回到顶部">Back to top</span><svg aria-hidden="true"><use href="#up"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="popup" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button type="button" class="close" autofocus><svg aria-hidden="true"><use href="#close"/></svg><span class="sr-only" data-zh="关闭">Close</span></button>
+    </div>
+    <img id="preview" alt="" hidden>
+    <div id="cover-preview" hidden></div>
+    <a id="original" class="more" target="_blank" rel="noopener" data-zh="查看原图 ↗" hidden>Open full-size image ↗</a>
+    <div id="reference" hidden>
+      <pre><code></code></pre>
+      <button class="inline" id="copy-citation" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite"></span></button>
+    </div>
+  </dialog>
+</body>
+</html>

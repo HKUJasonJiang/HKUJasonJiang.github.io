@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Agents | Jun Jiang (Jason)</title>
+  <meta name="description" content="What can an agent do with a robot kit, a camera and a week to build a demo?">
+  <link rel="icon" href="../assets/site/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/site/fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/site/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site/site.css">
+  <link rel="stylesheet" href="../assets/site/research.css">
+  <script src="../assets/site/site.js" defer></script>
+  <script src="../assets/site/research.js" defer></script>
+  <link rel="stylesheet" href="../assets/site/learn.css">
+  <script defer src="../assets/site/learn.js"></script>
+</head>
+<body class="subpage">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="scholar" viewBox="0 0 24 24"><path d="M1 9 12 3 23 9 12 15Z" fill="currentColor"/><path d="M5.5 12v5c3.8 3.1 9.2 3.1 13 0v-5M22 10v7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.1c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.96.11-.75.4-1.25.73-1.54-2.55-.29-5.24-1.27-5.24-5.68 0-1.25.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.42-2.69 5.38-5.26 5.67.42.36.78 1.06.78 2.14v3.1c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+    <symbol id="orcid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="currentColor" stroke="none"/><path stroke="white" d="M7 10v7M11 7.5h2.5a4.75 4.75 0 0 1 0 9.5H11Z"/><circle cx="7" cy="7" r="1.2" fill="white" stroke="none"/></symbol>
+    <symbol id="wechat" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M8.8 2C4.1 2 .5 5.1.5 9c0 2.2 1.2 4.1 3.1 5.4l-.9 2.8 3.2-1.7 2.4.5C7.8 11.1 12 7.7 17 8.1 16.5 4.6 13 2 8.8 2Z M16.4 9.2c4 0 7.1 2.6 7.1 5.9 0 1.8-1 3.4-2.7 4.6l.8 2.5-2.8-1.5c-5.3 1.4-9.5-1.8-9.5-5.6 0-3.3 3.2-5.9 7.1-5.9Z"/>
+      <g stroke="none" fill="white"><circle cx="6" cy="7" r="1.2"/><circle cx="11.5" cy="7" r="1.2"/><circle cx="14" cy="14" r="1"/><circle cx="19" cy="14" r="1"/></g>
+    </symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.5 20 12 6 20.5Z" fill="currentColor"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 4h5"/></symbol>
+    <symbol id="braces" viewBox="0 0 24 24"><path d="M9 3H7Q5 3 5 5v4q0 3-3 3 3 0 3 3v4q0 2 2 2h2M15 3h2q2 0 2 2v4q0 3 3 3-3 0-3 3v4q0 2-2 2h-2"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+  </svg>
+
+  <a class="skip" href="#content" data-zh="跳至主要内容">Skip to content</a>
+  <header>
+    <div class="container bar">
+      <a class="brand signature" href="../index.html#about" aria-label="Jun Jiang · Home" data-label-zh="江俊 · 首页">
+        <img src="../assets/site/jun-jiang.svg" width="246" height="80" alt="Jun Jiang">
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="../index.html#about" data-zh="关于我">About</a>
+        <a href="../index.html#research" data-zh="学术研究">Research</a>
+        <a href="../projects.html" data-zh="个人项目">Projects</a>
+        <a href="../index.html#experience" data-zh="个人经历">Experience</a>
+        <a href="../awards.html" data-zh="荣誉奖项">Awards</a>
+        <a aria-current="page" href="../learn.html" data-zh="学习笔记">Learn</a>
+      </nav>
+      <button type="button" id="language" class="inline" lang="zh-Hans">
+        <svg aria-hidden="true"><use href="#globe"/></svg><span data-zh="English">中文</span>
+      </button>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="navigation">
+        <span class="sr-only" data-zh="导航菜单">Menu</span><span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="content"><article class="container notebook">
+      <div class="learn-crumbs"><a href="../learn.html#2026_learn_ai_agents">← <span data-zh="学习笔记">Learn</span></a></div>
+      <div class="note-reading">
+        <aside class="note-toc" aria-label="Table of contents" data-label-zh="本文目录">
+          <strong><span data-zh="本文目录">On this page</span></strong>
+          <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg><span data-zh="目录">Contents</span><span class="toc-current"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul id="contents"><li class="toc-group">
+        <a href="#FromChatToAction"><span data-zh="从对话到行动">From chat to action</span></a>
+        <button type="button" aria-expanded="false" aria-controls="links-FromChatToAction"
+            aria-label="Subheadings · From chat to action" data-label-zh="小节 · 从对话到行动"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul id="links-FromChatToAction" hidden>
+          <li><a href="#FromChatToAction-1"><span data-zh="回答之前，还缺一次观测">A question with a missing observation</span></a></li>
+<li><a href="#FromChatToAction-2"><span data-zh="谁决定下一步">Who takes the next step?</span></a></li>
+<li><a href="#FromChatToAction-3"><span data-zh="链、图和执行记录">A chain, a graph and a trace</span></a></li>
+        </ul>
+      </li>
+<li class="toc-group">
+        <a href="#AgentHarness"><span data-zh="拆开一个智能体">Inside an agent</span></a>
+        <button type="button" aria-expanded="false" aria-controls="links-AgentHarness"
+            aria-label="Subheadings · Inside an agent" data-label-zh="小节 · 拆开一个智能体"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul id="links-AgentHarness" hidden>
+          <li><a href="#AgentHarness-1"><span data-zh="同一个任务，五个问题">Five questions about one task</span></a></li>
+<li><a href="#AgentHarness-2"><span data-zh="模型周围有什么">What surrounds the model</span></a></li>
+<li><a href="#AgentHarness-3"><span data-zh="看一次测试怎么跑完">Watch one test run</span></a></li>
+        </ul>
+      </li>
+<li class="toc-group">
+        <a href="#AgentReasoning"><span data-zh="怎样判断回答靠不靠谱">How to check an answer</span></a>
+        <button type="button" aria-expanded="false" aria-controls="links-AgentReasoning"
+            aria-label="Subheadings · How to check an answer" data-label-zh="小节 · 怎样判断回答靠不靠谱"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul id="links-AgentReasoning" hidden>
+          <li><a href="#AgentReasoning-1"><span data-zh="智能体的能力从哪里来">What makes an agent capable?</span></a></li>
+<li><a href="#AgentReasoning-2"><span data-zh="把抽屉拉开">Open the drawer</span></a></li>
+<li><a href="#AgentReasoning-3"><span data-zh="换一种方法验算">A second way to count</span></a></li>
+<li><a href="#AgentReasoning-4"><span data-zh="这次想让它扮演什么角色">Which role do I need?</span></a></li>
+        </ul>
+      </li>
+<li class="toc-group">
+        <a href="#PiCrawler"><span data-zh="PiCrawler 的七天">Seven days with PiCrawler</span></a>
+        <button type="button" aria-expanded="false" aria-controls="links-PiCrawler"
+            aria-label="Subheadings · Seven days with PiCrawler" data-label-zh="小节 · PiCrawler 的七天"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul id="links-PiCrawler" hidden>
+          <li><a href="#PiCrawler-1"><span data-zh="第一天 · 一盒零件">Day 1 · A box of parts</span></a></li>
+<li><a href="#PiCrawler-2"><span data-zh="第二天 · 先问清楚路线">Day 2 · Ask for the map</span></a></li>
+<li><a href="#PiCrawler-3"><span data-zh="第三、四天 · 从一桌零件到一台电脑">Days 3 and 4 · From parts to a computer</span></a></li>
+<li><a href="#PiCrawler-4"><span data-zh="第五天 · 让一个智能体搭好另一个">Day 5 · A second agent</span></a></li>
+<li><a href="#PiCrawler-5"><span data-zh="第六天 · 把机器人接进数字孪生面板">Day 6 · Give the robot a dashboard</span></a></li>
+<li><a href="#PiCrawler-6"><span data-zh="第七天 · 交付演示">Day 7 · The demo</span></a></li>
+<li><a href="#PiCrawler-7"><span data-zh="这周的代码是谁写的">Who did what?</span></a></li>
+        </ul>
+      </li>
+<li class="toc-group">
+        <a href="#ResearchAgents"><span data-zh="两个模型，一个研究目录">Two models, one folder</span></a>
+        <button type="button" aria-expanded="false" aria-controls="links-ResearchAgents"
+            aria-label="Subheadings · Two models, one folder" data-label-zh="小节 · 两个模型，一个研究目录"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul id="links-ResearchAgents" hidden>
+          <li><a href="#ResearchAgents-1"><span data-zh="让另一个模型接得上手">A folder that another model can read</span></a></li>
+<li><a href="#ResearchAgents-2"><span data-zh="有九行记录，就跑齐了吗">Nine rows can hide a missing run</span></a></li>
+<li><a href="#ResearchAgents-3"><span data-zh="最后想带走的三件事">Three things to take away</span></a></li>
+        </ul>
+      </li></ul>
+        </aside>
+        <div class="note-prose">
+          <div class="note-head">
+            <h1><span data-zh="AI 智能体">AI Agents</span></h1>
+            <p><span data-zh="“把它装起来，再让它看得见。”拿到 PiCrawler 套件时，我连舵机是什么都要先问一遍。一周后，我已经能在浏览器里看到机器人的视角，还能开口让它动起来。">“Build it and make it see.” That was my brief for a PiCrawler robot. My first question was much simpler. What’s a servo? By the end of the week I could open a browser, see what the robot saw and ask it to move.</span></p><p><span data-zh="这份笔记来自我在香港大学 CIVL7024 课程上的分享《How to work well with AI Agents》（2026 年 10 月 26 日）。先跟着一次工具调用，看模型能读到什么、能做什么，再回到那一周的实操。最后用一个科研例子，看两个模型如何在同一个项目目录里分工、复核。">In my CIVL7024 talk at HKU on 26 October 2026, I used that week to explain how I work with AI agents. We’ll follow a tool call, look at what the model needs to see, and ask how to check the result. I’ll close with a research example where two models share a project folder.</span></p>
+            <div class="further-study">
+      <strong><span data-zh="延伸学习">Further study</span></strong>
+      <a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener"><span data-zh="ReAct 论文">ReAct paper</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents" target="_blank" rel="noopener"><span data-zh="工作流与智能体">Workflows and agents</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener"><span data-zh="MCP 入门">Introduction to MCP</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://arxiv.org/abs/2308.07921" target="_blank" rel="noopener"><span data-zh="用代码自我验证">Code-based self-verification</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/HKUJasonJiang/Learning-Notes/tree/main/AIAgents" target="_blank" rel="noopener"><span data-zh="GitHub 代码仓库">GitHub repository</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+          </div>
+          <section class="note-part" id="FromChatToAction">
+        <div class="part-heading"><h2><span data-zh="从对话到行动">From chat to action</span></h2><small><span data-zh="课件第 3–5 页">Slides 3–5</span></small></div>
+
+        <section class="note-section" id="FromChatToAction-1">
+          <h3><span data-zh="回答之前，还缺一次观测">A question with a missing observation</span></h3>
+          <p><span data-zh="“北京现在天气怎么样？”模型可以把北京十月的气候说得头头是道。可此刻到底下没下雨，我的问题里没说。这个观测值从哪里来？">“What’s the weather in Beijing right now?” A language model could write a perfectly plausible sentence about Beijing in October. Nothing in my question tells it whether it’s raining at this moment. Where does that observation enter the conversation?</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/timeline.webp" width="2100" height="946" style="aspect-ratio:auto 2100/946" alt="Slide 3 · The timeline I used in the talk to trace how language models gained access to tools." data-alt-zh="课件第 3 页 · 分享时用的时间线，沿着工具调用这条线梳理智能体的发展。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 3 页 · 分享时用的时间线，沿着工具调用这条线梳理智能体的发展。">Slide 3 · The timeline I used in the talk to trace how language models gained access to tools.</span></figcaption></figure>
+<p><span data-zh="不妨带着这个问题读时间线。早期的一种做法是让程序在回复里找动作名。模型换个说法，程序就可能读不出来。换成结构化工具调用，程序能直接收到函数名和城市等参数。接下来，还得由程序去查询，再把结果送回来。">Read the timeline by following one request across it. In an early setup a program looked for an action name in the model’s text. If the wording changed, the parser could miss the action. With a structured tool call, the host receives a function name and arguments such as a city. The host still has to run that function and return the result.</span></p>
+        </section>
+<section class="note-section" id="FromChatToAction-2">
+          <h3><span data-zh="谁决定下一步">Who takes the next step?</span></h3>
+          <p><span data-zh="假设工具返回了“12°C”，却没有时间。我还得问一句，这是几点测的？这正是循环派上用场的地方。每拿到一条结果，智能体都可以继续查时间、换个数据源，或者明确告诉我它没查到能确认的实时读数。">Imagine the tool returns “12 °C” without a time. Before I use that number, I want to know when it was measured. This is where the loop matters. After each observation the agent can ask for the missing time, try a different source, or report that it could not confirm a current reading.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/from-chat.webp" width="2100" height="946" style="aspect-ratio:auto 2100/946" alt="Slide 4 · Five stages of the weather example, from a text reply to connecting an external tool server." data-alt-zh="课件第 4 页 · 同一个天气问题，从文字回答、解析指令、函数调用、智能体循环，一直讲到 MCP。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 4 页 · 同一个天气问题，从文字回答、解析指令、函数调用、智能体循环，一直讲到 MCP。">Slide 4 · Five stages of the weather example, from a text reply to connecting an external tool server.</span></figcaption></figure>
+<p><span data-zh="函数调用解决的是怎样提出一次操作请求，循环解决的是拿到结果后还要做什么。模型上下文协议（MCP）让客户端可以用统一的方式发现并调用服务端提供的工具。天气读数依然来自具体的数据源。">Function calling describes how to request an operation. The loop decides what to do with its result. The Model Context Protocol (MCP) gives a client a common way to discover tools exposed by a server and ask to use them. The weather service still supplies the actual measurement.</span></p>
+        </section>
+<section class="note-section" id="FromChatToAction-3">
+          <h3><span data-zh="链、图和执行记录">A chain, a graph and a trace</span></h3>
+          <p><span data-zh="左边的申请材料审核可以按顺序走。先提取信息，再核对条件，最后读文书。右边的检索系统有点不同，它读完资料才发现找偏了，得有一条路能退回去。">The application review on the left has a predictable order. Extract the fields, check the requirements, then read the essay. On the right, a retrieval system can discover that the documents it found have nothing to do with the question. It needs a way back.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/workflows.webp" width="2100" height="946" style="aspect-ratio:auto 2100/946" alt="Slide 5 · A LangChain sequence, a LangSmith trace and a LangGraph example that retries retrieval." data-alt-zh="课件第 5 页 · 左边是用 LangChain 串起的步骤，中间是 LangSmith 执行记录，右边是用 LangGraph 表达的检索循环。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 5 页 · 左边是用 LangChain 串起的步骤，中间是 LangSmith 执行记录，右边是用 LangGraph 表达的检索循环。">Slide 5 · A LangChain sequence, a LangSmith trace and a LangGraph example that retries retrieval.</span></figcaption></figure>
+<p><span data-zh="在这张图里，下一步取决于相关性判断。资料合适就生成答案，偏题就改写查询，再检索一次。卡住的时候，我会顺着执行记录找第一个出错的地方。是检索没找对，还是评估环节把不合适的材料放过去了？">In the graph, a relevance check directs the next step. Good evidence goes to the answer. Weak evidence sends the question back for rewriting. When a run gets stuck, I read the trace to find the first bad decision. Did retrieval return the wrong material, or did the grader accept it?</span></p>
+<p class="finding"><span data-zh="练习 01 · 第一次检索找错了文档。先读一遍执行记录，再把搜索次数限制为一次。此时程序能给出什么有依据的回答？">Notebook 01 · The first query finds the wrong document. Follow the trace, then limit the run to one search. What can the program responsibly return?</span></p>
+        </section>
+      </section>
+<section class="note-part" id="AgentHarness">
+        <div class="part-heading"><h2><span data-zh="拆开一个智能体">Inside an agent</span></h2><small><span data-zh="课件第 6–8 页">Slides 6–8</span></small></div>
+
+        <section class="note-section" id="AgentHarness-1">
+          <h3><span data-zh="同一个任务，五个问题">Five questions about one task</span></h3>
+          <p><span data-zh="假设我请智能体修一个没通过的测试。我可以把要求写得很明确，可它还得看到报错、找到文件、改完再跑一遍。沿着这条路径走，能看出每一步需要准备什么。">Suppose I ask an agent to fix a failing test. I can make my request precise, but the agent also needs to see the failure, open the right file and run the test again. Each step changes what I have to provide.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/engineering.webp" width="2100" height="946" style="aspect-ratio:auto 2100/946" alt="Slide 6 · Five engineering questions in the talk, from writing one prompt to coordinating several agents." data-alt-zh="课件第 6 页 · 从写一句提示词，到安排多个智能体协作。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 6 页 · 从写一句提示词，到安排多个智能体协作。">Slide 6 · Five engineering questions in the talk, from writing one prompt to coordinating several agents.</span></figcaption></figure>
+<div class="note-table" tabindex="0"><table><thead><tr><th scope="col"><span data-zh="层次">Layer</span></th><th scope="col"><span data-zh="要问的问题">Question</span></th><th scope="col"><span data-zh="用修测试来举例">In the test example</span></th></tr></thead><tbody><tr><th scope="row"><span data-zh="提示词">Prompt</span></th><td><span data-zh="要改什么？">What exactly should change?</span></td><td><span data-zh="修复程序行为，保留原来的断言。">Fix the behavior and keep the assertion.</span></td></tr><tr><th scope="row"><span data-zh="上下文">Context</span></th><td><span data-zh="模型看得到什么？">What can the model see?</span></td><td><span data-zh="出错的输入、输出和相关源码。">The failing input, output and relevant source.</span></td></tr><tr><th scope="row"><span data-zh="运行环境">Harness</span></th><td><span data-zh="它能做什么？">What actions are available?</span></td><td><span data-zh="读文件、修改、运行测试。">Read a file, edit it and run the test.</span></td></tr><tr><th scope="row"><span data-zh="循环">Loop</span></th><td><span data-zh="第一次没修好怎么办？">What happens after a failed attempt?</span></td><td><span data-zh="读新的报错，判断还要不要重试。">Inspect the new failure and decide whether to retry.</span></td></tr><tr><th scope="row"><span data-zh="协作流程">Graph</span></th><td><span data-zh="如何分工与交接？">How do we divide and pass on the work?</span></td><td><span data-zh="复核者对照原测试检查改动。">A reviewer checks the patch against the original test.</span></td></tr></tbody></table></div>
+        </section>
+<section class="note-section" id="AgentHarness-2">
+          <h3><span data-zh="模型周围有什么">What surrounds the model</span></h3>
+          <p><span data-zh="我用 Harness 指模型周围负责组织任务、调用工具的那套软件。以图里的“帮我做一份幻灯片”为例，系统把需求、相关操作说明、最近几次工具调用的结果放在一起。这些就是模型这一轮能看到的上下文。">I use “harness” for the software around the model. In the slide-deck example, the harness can give the model the request, relevant instructions and the results of recent tool calls. That is the context the model sees on this turn.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/architecture.webp" width="2100" height="946" style="aspect-ratio:auto 2100/946" alt="Slide 7 · The model reads the current context, requests a tool and gets the result on a later turn." data-alt-zh="课件第 7 页 · 模型读取上下文、请求工具，再把工具返回的结果用于下一轮判断。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 7 页 · 模型读取上下文、请求工具，再把工具返回的结果用于下一轮判断。">Slide 7 · The model reads the current context, requests a tool and gets the result on a later turn.</span></figcaption></figure>
+<p><span data-zh="Skill 是一份可以反复用的操作说明。比如做课件的 Skill 会提醒智能体把幻灯片渲染出来、逐页检查。真正打开某张图片的是工具。MCP 服务还可以提供更多工具，具体能用哪些，取决于运行环境授予了什么权限。">A skill is a reusable procedure. For example, a presentation skill might tell the agent to render the slides and inspect each page. A tool carries out one operation, such as opening an image. An MCP server can supply additional tools. The environment determines which of them the agent has permission to use.</span></p>
+        </section>
+<section class="note-section" id="AgentHarness-3">
+          <h3><span data-zh="看一次测试怎么跑完">Watch one test run</span></h3>
+          <p><span data-zh="课件里的 Codex 先记下计划，运行测试，看报错截图，改文件，再跑测试。几种简单操作反复组合，就能完成一个比较长的任务。留意图中红色的回箭头，一旦测试没过，就要回去重新看证据。">In the Codex example, the agent records a plan, runs the test, inspects the error screenshot, edits a file and runs the test again. A small set of operations can support quite a long task. Look at the red arrow in the diagram. A failed test sends the agent back to the evidence.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/toolbelt.webp" width="2100" height="946" style="aspect-ratio:auto 2100/946" alt="Slide 8 · The tool set in my demonstration and the sequence of calls used to investigate a failed test." data-alt-zh="课件第 8 页 · 当时演示所用的工具，以及它们在一次测试修复中出现的顺序。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 8 页 · 当时演示所用的工具，以及它们在一次测试修复中出现的顺序。">Slide 8 · The tool set in my demonstration and the sequence of calls used to investigate a failed test.</span></figcaption></figure>
+<p><span data-zh="任务拉长以后，上下文窗口会逐渐装满。如果只能给这次对话留三行摘要，我会留下最初的报错、刚才改了什么、最近一次测试的输出。接手的人读完就知道还有什么没验证。">Long sessions eventually put pressure on the context window. If I had to compress this session into three lines, I’d keep the original failure, the change just made and the latest test output. With those three lines the next person can tell what remains to be checked.</span></p>
+        </section>
+      </section>
+<section class="note-part" id="AgentReasoning">
+        <div class="part-heading"><h2><span data-zh="怎样判断回答靠不靠谱">How to check an answer</span></h2><small><span data-zh="课件第 9–13 页">Slides 9–13</span></small></div>
+
+        <section class="note-section" id="AgentReasoning-1">
+          <h3><span data-zh="智能体的能力从哪里来">What makes an agent capable?</span></h3>
+          <p><span data-zh="智能体没把事情做成时，我会问两个问题。给足信息，模型能想出合适的下一步吗？运行环境有没有把这些信息和可用的工具交给它？课上我用两个例子把这两件事分开来看。">When an agent fails I ask two questions. Given the right evidence, could the model choose a sensible next step? And did its environment actually give it the evidence and the means to act? I used two examples in class to separate these questions.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/capability.webp" width="2100" height="946" style="aspect-ratio:auto 2100/946" alt="Slide 9 · My shorthand for the two parts of an agent. The model rankings in this slide belong to the original talk." data-alt-zh="课件第 9 页 · 用“模型 + 运行环境”理解智能体。图中榜单保留了当时课件的版本。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 9 页 · 用“模型 + 运行环境”理解智能体。图中榜单保留了当时课件的版本。">Slide 9 · My shorthand for the two parts of an agent. The model rankings in this slide belong to the original talk.</span></figcaption></figure>
+        </section>
+<section class="note-section" id="AgentReasoning-2">
+          <h3><span data-zh="把抽屉拉开">Open the drawer</span></h3>
+          <p><span data-zh="镜头里，抽屉前面有一杯水，机械臂够得着杯子，也够得着抽屉。我只说了一句“把抽屉拉开”。你会先动哪个？">The camera shows a cup of water in front of a drawer. The arm can reach both. I ask for one thing, “Open the drawer.” What should move first?</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/drawer.webp" width="2100" height="946" style="aspect-ratio:auto 2100/946" alt="Slide 10 · A thought experiment about an obstacle. The four panels illustrate possible behaviors." data-alt-zh="课件第 10 页 · 杯子挡住了抽屉。四格漫画是课堂思想实验，用来比较几种可能的行为。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 10 页 · 杯子挡住了抽屉。四格漫画是课堂思想实验，用来比较几种可能的行为。">Slide 10 · A thought experiment about an obstacle. The four panels illustrate possible behaviors.</span></figcaption></figure>
+<p><span data-zh="抽屉向外移动时会经过杯子所在的位置。直接拉，水可能洒出来。注意到了障碍物却一直重新规划，也交不了差。图中最后一个方案补上了指令里没说的那一步，先把杯子移到抽屉经过的范围以外。">The drawer sweeps through the space occupied by the cup. One plan follows the instruction literally and knocks it over. Another notices the obstacle but never acts. The successful plan includes a step I never mentioned, moving the cup clear of the drawer’s path.</span></p>
+<p><span data-zh="四幅图把相机和机械臂设为相同条件，方便我们只讨论那一步推理。图里的情境是为课堂设计的，没有用它给模型做真机排名。">The four drawings hold the camera and arm fixed so we can discuss that missing step. They illustrate reasoning about a scene. They don’t report a robot benchmark.</span></p>
+        </section>
+<section class="note-section" id="AgentReasoning-3">
+          <h3><span data-zh="换一种方法验算">A second way to count</span></h3>
+          <p><span data-zh="接下来把模型固定，改变它能用的工具。第 11 页的问题是，从 1 到 1,000，有多少个整数 n 能让下面的式子成立？">Now keep the model fixed and change the tools around it. The question on slide 11 asks how many integers from 1 to 1,000 make the following expression divisible by five.</span></p>
+<div class="note-math" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>≡</mo><mn>0</mn><mspace></mspace><mspace width="1em"/><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"/><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">n^2+1\equiv 0\pmod{5}</annotation></semantics></math></span></div>
+<p><span data-zh="除以 5 的余数有五种，逐个代入，只有 2 和 3 符合。每五个连续整数里有两个解，1,000 个数正好分成 200 组，所以答案是 400。再写一个循环，把每个整数代回原式，就能用另一条路径验算。">Only 2 and 3 work among the five possible remainders. Every complete block of five consecutive integers contributes two solutions. There are 200 complete blocks, so the answer is 400. We can check it by enumerating every integer and evaluating the expression directly.</span></p>
+<div class="remainder-check" hidden>
+            <label><span data-zh="从 1 数到">Count from 1 to</span> <output>1000</output>
+              <input type="range" min="1" max="1010" value="1000" aria-label="Upper bound" data-label-zh="计数上限">
+            </label>
+            <div class="test-bounds"><button type="button">5</button><button type="button">998</button><button type="button">1000</button><button type="button">1003</button></div>
+            <div class="check-results" aria-live="polite">
+              <span><span data-zh="完整组中的解">Full blocks</span> <b></b></span>
+              <span><span data-zh="尾部补上的解">Extra matches</span> <b></b></span>
+              <span><span data-zh="逐个验算">Direct count</span> <b></b></span>
+            </div>
+          </div>
+<p class="finding"><span data-zh="练习 02 · 把上限调到 1,003。只数完整的组就会漏掉两个解。试着找出能暴露这个错误的最小上限。">Notebook 02 · Set the upper bound to 1,003. A shortcut that counts only complete blocks misses two answers. Find the smallest upper bound that exposes the same bug.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/verification.webp" width="2100" height="946" style="aspect-ratio:auto 2100/946" alt="Slide 11 · A counting example alongside the MATH results from Zhou and colleagues’ code-based self-verification study." data-alt-zh="课件第 11 页 · 用一道计数题解释工具和自检，图下方是 Zhou 等人在 MATH 数据集上的实验结果。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 11 页 · 用一道计数题解释工具和自检，图下方是 Zhou 等人在 MATH 数据集上的实验结果。">Slide 11 · A counting example alongside the MATH results from Zhou and colleagues’ code-based self-verification study.</span></figcaption></figure>
+<p><span data-zh="图中的百分比是整个 MATH 基准上的结果。开头列出的自我验证论文里，84.3% 的成绩还用到了多个候选答案，并根据验证结果给投票加权。这里的互动只演示其中一步，也就是怎样用另一种方法检查一个答案。">The percentages in the figure refer to the whole MATH benchmark. The 84.3% result in the self-verification paper linked above also uses verification results to weight votes across multiple answers. Running one extra check on one answer is a much smaller experiment.</span></p>
+        </section>
+<section class="note-section" id="AgentReasoning-4">
+          <h3><span data-zh="这次想让它扮演什么角色">Which role do I need?</span></h3>
+          <p><span data-zh="我会先想清楚，这次是想查点东西、和人一起把问题想明白，还是要交一件能用的作品？学东西时，我有时希望它反问我一句。真要交程序时，我希望拿到能运行、能检查的东西。">I use three roles to decide how to start a conversation. When I’m learning, I sometimes want a question back. When I need a working program, I want something I can run and check.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/roles.webp" width="2100" height="946" style="aspect-ratio:auto 2100/946" alt="Slide 12 · The library, the Socratic partner and the doer." data-alt-zh="课件第 12 页 · 把智能体当作图书馆、苏格拉底式的讨论伙伴，或者任务执行者。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 12 页 · 把智能体当作图书馆、苏格拉底式的讨论伙伴，或者任务执行者。">Slide 12 · The library, the Socratic partner and the doer.</span></figcaption></figure>
+<div class="note-table" tabindex="0"><table><thead><tr><th scope="col"><span data-zh="角色">Role</span></th><th scope="col"><span data-zh="以机器人为例，我会怎么问">What I might ask about the robot</span></th></tr></thead><tbody><tr><th scope="row"><span data-zh="图书馆">Library</span></th><td><span data-zh="舵机是什么？它的角度指什么？">What is a servo, and what does its angle mean?</span></td></tr><tr><th scope="row"><span data-zh="讨论伙伴">Socratic partner</span></th><td><span data-zh="反过来问我，怎么区分摄像头没传画面和检测模型没认出物体？">Ask me how I’d tell a bad camera feed from a bad detector.</span></td></tr><tr><th scope="row"><span data-zh="执行者">Doer</span></th><td><span data-zh="把摄像头画面放进浏览器，显示实测帧率。">Show the camera feed in a browser and report the measured frame rate.</span></td></tr></tbody></table></div>
+<p><span data-zh="第 13 页讲的经验，起点是知道自己能判断什么。常规任务把问题问准，可以少花很多 token。碰到难题，我反而愿意多花些预算，让它换条路复核。最难判断的环节，我会优先用手头能力强的模型和工具。">My practical advice on slide 13 starts with knowing what I can judge myself. A precise question saves tokens on routine tasks. On a hard problem I’m happy to spend more of the budget trying an independent check. I choose the strongest model and tools available to me for the part that is hard to verify.</span></p>
+        </section>
+      </section>
+<section class="note-part" id="PiCrawler">
+        <div class="part-heading"><h2><span data-zh="PiCrawler 的七天">Seven days with PiCrawler</span></h2><small><span data-zh="课件第 14–21 页">Slides 14–21</span></small></div>
+
+        <section class="note-section" id="PiCrawler-1">
+          <h3><span data-zh="第一天 · 一盒零件">Day 1 · A box of parts</span></h3>
+          <p><span data-zh="导师给了我一套 PiCrawler，要我把它装起来，再做一个计算机视觉功能。我能想象最后演示的样子，可树莓派、舵机和摄像头各管哪段，当时还分不清。">My supervisor handed me a PiCrawler kit. The goal was to assemble it and give it a computer vision feature. I could picture a demo, but I couldn’t yet tell which parts of the job belonged to the Raspberry Pi, the servos or the camera.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/day-1.webp" width="2100" height="946" style="aspect-ratio:auto 2100/946" alt="Slide 14 · The assignment and the plan I drew for the talk." data-alt-zh="课件第 14 页 · 接到任务后，先把它分成学习、搭建和演示三件事。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 14 页 · 接到任务后，先把它分成学习、搭建和演示三件事。">Slide 14 · The assignment and the plan I drew for the talk.</span></figcaption></figure>
+        </section>
+<section class="note-section" id="PiCrawler-2">
+          <h3><span data-zh="第二天 · 先问清楚路线">Day 2 · Ask for the map</span></h3>
+          <p><span data-zh="我给助手看了一张照片，说清楚自己从哪儿起步。最有用的回答是一份有先后顺序的清单。组装、校准关节、准备树莓派、安装软件、跑通小例子，最后再加视觉功能。">I showed the assistant a photo and explained where I was starting from. The useful answer was an order of operations. Assemble the parts, calibrate the joints, set up the Pi, install the software, then try small demos before adding a vision feature.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/day-2.webp" width="2100" height="946" style="aspect-ratio:auto 2100/946" alt="Slide 15 · What I called “vibe learning” in class. Ask for the route first and follow up on each unfamiliar part." data-alt-zh="课件第 15 页 · 课上说的“Vibe learning”，先弄清楚路线，再追问每个陌生的环节。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 15 页 · 课上说的“Vibe learning”，先弄清楚路线，再追问每个陌生的环节。">Slide 15 · What I called “vibe learning” in class. Ask for the route first and follow up on each unfamiliar part.</span></figcaption></figure>
+        </section>
+<section class="note-section" id="PiCrawler-3">
+          <h3><span data-zh="第三、四天 · 从一桌零件到一台电脑">Days 3 and 4 · From parts to a computer</span></h3>
+          <p><span data-zh="两张照片之间的那根箭头，省略了相当长的一段组装时间。手里拿着零件，想问“这里该用哪颗螺丝”，拍一张照片比描述半天管用得多。">The two photos compress a lot of assembly into one arrow. With the kit in front of me, “Which screw goes here?” was much easier to ask with a photo than with a paragraph of text.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/day-3.webp" width="1776" height="1000" style="aspect-ratio:auto 1776/1000" alt="Slide 16 · The parts laid out on my desk and the assembled PiCrawler." data-alt-zh="课件第 16 页 · 左边是摊在桌上的套件，右边是装好后的 PiCrawler。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 16 页 · 左边是摊在桌上的套件，右边是装好后的 PiCrawler。">Slide 16 · The parts laid out on my desk and the assembled PiCrawler.</span></figcaption></figure>
+<p><span data-zh="板子具体怎么装，我更喜欢看视频。想辨认自己手里这块板上的某个元件，就拿着照片问。等到准备系统镜像、安装和调试软件，Codex 就能直接帮上忙了。">For the board, I preferred a video when I needed to see how the parts fit. A photo was useful for identifying a component on my own board. Once I had the operating system image, I used Codex to help with setup and debugging.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/day-4.webp" width="1776" height="1000" style="aspect-ratio:auto 1776/1000" alt="Slide 17 · My Raspberry Pi 5 setup, from identifying parts to writing the system image and starting the board." data-alt-zh="课件第 17 页 · 辨认树莓派 5 的部件、写入系统镜像和启动调试。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 17 页 · 辨认树莓派 5 的部件、写入系统镜像和启动调试。">Slide 17 · My Raspberry Pi 5 setup, from identifying parts to writing the system image and starting the board.</span></figcaption></figure>
+        </section>
+<section class="note-section" id="PiCrawler-4">
+          <h3><span data-zh="第五天 · 让一个智能体搭好另一个">Day 5 · A second agent</span></h3>
+          <p><span data-zh="前几天我主要在笔记本电脑上操作。这一天我用 Codex 帮忙在树莓派上配置 DeepSeek Harness，并准备好 API 访问。这样，运行在树莓派上的程序就能直接查看机器人上的软件环境，处理本机文件。">Up to this point I’d been working on my laptop. I used Codex to help set up the DeepSeek harness on the Pi and arranged API access. The program on the Pi could then inspect the robot’s software environment and work directly with its files.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/day-5.webp" width="1776" height="1000" style="aspect-ratio:auto 1776/1000" alt="Slide 18 · My setup notes and the DeepSeek interface at the time of the talk." data-alt-zh="课件第 18 页 · 分享时使用的 DeepSeek 界面和环境配置记录。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 18 页 · 分享时使用的 DeepSeek 界面和环境配置记录。">Slide 18 · My setup notes and the DeepSeek interface at the time of the talk.</span></figcaption></figure>
+        </section>
+<section class="note-section" id="PiCrawler-5">
+          <h3><span data-zh="第六天 · 把机器人接进数字孪生面板">Day 6 · Give the robot a dashboard</span></h3>
+          <p><span data-zh="我让 DeepSeek 写一个数字孪生面板，配合测试机器人。应用跑在树莓派上，我在 MacBook 浏览器里打开。遇到设备找不到的问题，先要分清代码究竟跑在哪儿。毕竟要用的是机器人那头的摄像头和麦克风。">I asked DeepSeek to build a digital twin dashboard and help test the robot. The application ran on the Pi. I opened it on my MacBook. That split mattered whenever a device was missing. The camera and microphone I needed were on the robot.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/day-6.webp" width="1776" height="1000" style="aspect-ratio:auto 1776/1000" alt="Slide 19 · The development session and the usage readout I captured at the time." data-alt-zh="课件第 19 页 · 开发过程与当时截下的用量记录。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 19 页 · 开发过程与当时截下的用量记录。">Slide 19 · The development session and the usage readout I captured at the time.</span></figcaption></figure>
+<p><span data-zh="从左上角顺时针看，先是摄像头画面和估计深度，接着是对话区，然后是系统日志，最后是姿态和动作控制。把这四块放在同一屏，我就能顺着一条指令，追到系统记录的动作和画面里的变化。">Read the screen clockwise from the upper left. The camera and estimated depth show what the robot sees. The chat panel takes requests. The log records what the system did. The digital twin shows the pose and offers movement controls. Seeing those four views together helps me trace one instruction through the system.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/dashboard.webp" width="1852" height="902" style="aspect-ratio:auto 1852/902" alt="A closer look at the dashboard from slide 19. Open the image to inspect the four panes." data-alt-zh="放大查看第 19 页里的面板原图，可以对照四个区域读一次操作。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="放大查看第 19 页里的面板原图，可以对照四个区域读一次操作。">A closer look at the dashboard from slide 19. Open the image to inspect the four panes.</span></figcaption></figure>
+<p class="finding"><span data-zh="练习 03 · 模拟面板日志里发出了两条指令，只有一条找得到相应的观测。哪条指令还没法确认执行结果？">Notebook 03 · In a simulated dashboard log, two commands were sent and only one received a matching observation. Which command is still unconfirmed?</span></p>
+        </section>
+<section class="note-section" id="PiCrawler-6">
+          <h3><span data-zh="第七天 · 交付演示">Day 7 · The demo</span></h3>
+          <p><span data-zh="演示那天，机器人能走动，能接收文字或语音指令，浏览器里看得到实况、检测结果和深度估计。电量、CPU 温度和摄像头帧率也放在了同一屏。">By demo day the robot could walk, respond to text or voice, and show the live view, detections and depth estimate in the browser. The same screen reported its battery level, CPU temperature and camera frame rate.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/day-7.webp" width="2100" height="946" style="aspect-ratio:auto 2100/946" alt="Slide 20 · Five things I could show in the demo, alongside a photo of the assembled robot." data-alt-zh="课件第 20 页 · 演示时能看到的五项功能，以及组装完成的实物。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 20 页 · 演示时能看到的五项功能，以及组装完成的实物。">Slide 20 · Five things I could show in the demo, alongside a photo of the assembled robot.</span></figcaption></figure>
+        </section>
+<section class="note-section" id="PiCrawler-7">
+          <h3><span data-zh="这周的代码是谁写的">Who did what?</span></h3>
+          <p><span data-zh="这个演示里，我自己一行代码也没写。我动手装硬件，说清楚想要的效果，再看机器人实际怎么动。Codex 帮我认识零件、配置树莓派，接着由树莓派上的智能体编写和测试面板。这次交接是我觉得整件事里最有意思的地方。">I didn’t write a line of code for this demo myself. I assembled the hardware, described what I wanted and checked what happened on the robot. Codex helped me learn the parts and prepare the Pi. Then the agent running on the Pi wrote and tested the dashboard. The handoff is the part I find most interesting.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/handoff.webp" width="2100" height="946" style="aspect-ratio:auto 2100/946" alt="Slide 21 · Four jobs on the laptop and the handoff to DeepSeek on the Pi." data-alt-zh="课件第 21 页 · 笔记本上的四项工作，接力到树莓派上的界面开发与测试。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 21 页 · 笔记本上的四项工作，接力到树莓派上的界面开发与测试。">Slide 21 · Four jobs on the laptop and the handoff to DeepSeek on the Pi.</span></figcaption></figure>
+        </section>
+      </section>
+<section class="note-part" id="ResearchAgents">
+        <div class="part-heading"><h2><span data-zh="两个模型，一个研究目录">Two models, one folder</span></h2><small><span data-zh="课件第 22–23 页">Slides 22–23</span></small></div>
+
+        <section class="note-section" id="ResearchAgents-1">
+          <h3><span data-zh="让另一个模型接得上手">A folder that another model can read</span></h3>
+          <p><span data-zh="假设我要在 CIFAR-10 上比较 SGD、Adam 和 AdamW。我请一个模型设计实验，再让另一个模型去实现。后者看不到前面讨论方案的对话，项目目录里得留下什么，它才能接着做？">Suppose I want to compare SGD, Adam and AdamW on CIFAR-10. I ask one model to plan the experiment and another to implement it. The second model cannot see the conversation that produced the plan. What would I need to leave in the folder?</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/research.webp" width="2100" height="946" style="aspect-ratio:auto 2100/946" alt="Slide 22 · A research workflow I sketched for class. GPT handles implementation, plots and reading. Claude plans and reviews." data-alt-zh="课件第 22 页 · 课堂上的科研分工示意。GPT 负责实现、画图和文献整理，Claude 负责计划与复核。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 22 页 · 课堂上的科研分工示意。GPT 负责实现、画图和文献整理，Claude 负责计划与复核。">Slide 22 · A research workflow I sketched for class. GPT handles implementation, plots and reading. Claude plans and reviews.</span></figcaption></figure>
+<p><span data-zh="在这个例子里，项目目录承担了交接工作。计划里写清三种优化器、三个随机种子和需要记录的指标。执行者跑九组实验。画图和复核都读同一份结果文件。图上的一个点，换个人来也应该能追溯到文件里的相应记录。">In this example the shared folder carries the conversation. The planner writes down the three optimizers, three seeds and the metrics to record. The coder produces nine runs. The plotter reads the same results file the reviewer will see. Someone else should be able to trace a point on the chart back to its row in that file.</span></p>
+<div class="note-table" tabindex="0"><table><thead><tr><th scope="col"><span data-zh="文件">File</span></th><th scope="col"><span data-zh="我会检查什么">What I would look for</span></th></tr></thead><tbody><tr><th scope="row">PLAN.md</th><td><span data-zh="比较条件和指标定义写清楚了吗？">Are the comparison conditions and metric definitions explicit?</span></td></tr><tr><th scope="row">src/train.py</th><td><span data-zh="脚本实际用的配置和计划一致吗？">Does the script use the settings named in the plan?</span></td></tr><tr><th scope="row">results/runs.csv</th><td><span data-zh="每种优化器和每个随机种子的组合都有记录吗？">Is every optimizer and seed accounted for?</span></td></tr><tr><th scope="row">figures/loss.png</th><td><span data-zh="数据、坐标名和单位对得上吗？">Do the plotted values, label and units agree?</span></td></tr><tr><th scope="row">refs/related_work.md</th><td><span data-zh="找得到论文和支持这句话的原文吗？">Can I find the cited paper and the passage supporting the claim?</span></td></tr><tr><th scope="row">REVIEW.md</th><td><span data-zh="哪些问题还没解决，怎样复现？">Which findings remain open, and how can I reproduce each one?</span></td></tr></tbody></table></div>
+        </section>
+<section class="note-section" id="ResearchAgents-2">
+          <h3><span data-zh="有九行记录，就跑齐了吗">Nine rows can hide a missing run</span></h3>
+          <p><span data-zh="图里的复核者发现了两处问题，一张图标错了指标，还有一篇引用查不到。再想一种情况，Adam 的某个随机种子重复跑了一遍。结果表照样能有九行，却少了一组该做的实验。只数行数就会让它通过。">The verifier in the drawing catches two problems, an incorrectly labeled figure and a reference that cannot be found. Here’s one more. If the same seed appears twice for Adam, a results table can contain nine rows and still be missing an experiment. Checking the row count alone will pass.</span></p>
+<p class="finding"><span data-zh="练习 04 · 逐一核对计划和记录中的“优化器、随机种子”组合。练习用的是模拟日志。课件里的实验用于说明分工，不能据此判断哪种优化器更好。">Notebook 04 · Compare the planned optimizer–seed pairs with the recorded pairs. The exercise uses a small synthetic log. The slide outlines an experiment design and makes no empirical claim about which optimizer wins.</span></p>
+        </section>
+<section class="note-section" id="ResearchAgents-3">
+          <h3><span data-zh="最后想带走的三件事">Three things to take away</span></h3>
+          <p><span data-zh="最后一页把机器人和科研协作串在了一起。看智能体的能力，模型和运行环境都得看。提问时，要想清楚怎样检查答案。最难的那一步，尽量用手头最合适、能力最强的模型和工具。">My closing slide brings the robot and the research folder back together. Look at the model and the environment it works in. Ask a question precise enough to check. Give the hardest step the best model and tools you have available.</span></p>
+<figure><button type="button" class="thumbnail"><img src="../content/2026_learn_ai_agents/images/recap.webp" width="2100" height="1182" style="aspect-ratio:auto 2100/1182" alt="Slide 23 · The original closing slide and the three points I left for discussion." data-alt-zh="课件第 23 页 · 分享结束时留给大家讨论的三个要点。" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption><span data-zh="课件第 23 页 · 分享结束时留给大家讨论的三个要点。">Slide 23 · The original closing slide and the three points I left for discussion.</span></figcaption></figure>
+<p><span data-zh="假如我只把机器人日志或实验目录交给你，不再额外解释，你能独立验证到哪一步？这是我想带到下一个项目里的问题。">If I gave you only the robot’s log or the experiment folder, what could you verify without asking me? That’s the question I’d take into the next project.</span></p>
+        </section>
+      </section>
+          <div class="note-end"><a href="../learn.html#2026_learn_ai_agents">← <span data-zh="学习笔记">Learn</span></a></div>
+        </div>
+      </div>
+    </article></main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year">2026</span> <span data-zh="江俊">Jun Jiang</span></span>
+      <a class="inline" href="mailto:jasonjiang@connect.hku.hk"><svg aria-hidden="true"><use href="#mail"/></svg>jasonjiang@connect.hku.hk</a>
+      <a class="inline top" href="#content"><span data-zh="回到顶部">Back to top</span><svg aria-hidden="true"><use href="#up"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="popup" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button type="button" class="close" autofocus><svg aria-hidden="true"><use href="#close"/></svg><span class="sr-only" data-zh="关闭">Close</span></button>
+    </div>
+    <img id="preview" alt="" hidden>
+    <div id="cover-preview" hidden></div>
+    <a id="original" class="more" target="_blank" rel="noopener" data-zh="查看原图 ↗" hidden>Open full-size image ↗</a>
+    <div id="reference" hidden>
+      <pre><code></code></pre>
+      <button class="inline" id="copy-citation" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite"></span></button>
+    </div>
+  </dialog>
+</body>
+</html>

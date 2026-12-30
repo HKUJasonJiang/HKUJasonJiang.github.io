@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 3,15 * * *'
 
 permissions:
   contents: read
@@ -38,6 +40,11 @@ jobs:
           test -s assets/site/site.js
           test -s assets/site/research.js
           test -s assets/site/research.css
+      - name: Aggregate Learn views and downloads
+        if: hashFiles('.github/learn-topics.json') != ''
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: node .github/scripts/learn-counts.mjs
       - uses: actions/upload-pages-artifact@v5
         with:
           path: .

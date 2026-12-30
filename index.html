@@ -38,9 +38,8 @@
   <a class="skip" href="#about" data-zh="跳至主要内容">Skip to content</a>
   <header>
     <div class="container bar">
-      <a class="brand" href="#about">
-        <img src="assets/site/mark.svg" width="38" height="38" alt="">
-        <span data-zh="江俊">Jun Jiang</span>
+      <a class="brand signature" href="#about" aria-label="Jun Jiang · Home" data-label-zh="江俊 · 首页">
+        <img src="assets/site/jun-jiang.svg" width="246" height="80" alt="Jun Jiang">
       </a>
       <nav id="navigation" aria-label="Main">
         <a href="#about" aria-current="location" data-zh="关于我">About</a>
@@ -48,6 +47,7 @@
         <a href="#projects" data-zh="个人项目">Projects</a>
         <a href="#experience" data-zh="个人经历">Experience</a>
         <a href="#awards" data-zh="荣誉奖项">Awards</a>
+        <a href="learn.html" data-zh="学习笔记">Learn</a>
       </nav>
       <button type="button" id="language" class="inline" lang="zh-Hans">
         <svg aria-hidden="true"><use href="#globe"/></svg><span data-zh="English">中文</span>
@@ -279,16 +279,16 @@ freq = np.fft.rfftfreq
 <li class="work-entry research" id="entry-seismic-fno" data-entry="seismic-fno">
       <span class="ink-note featured"><span class="sr-only">Featured</span></span>
       <button type="button" class="thumbnail" aria-haspopup="dialog">
-    <img src="content/2026_paper_sefno/images/fno-model.jpg" width="960" height="540" alt="SeFNO layers for predicting floor acceleration from ground motion." data-alt-zh="SeFNO 从地震动预测楼层加速度的网络结构。" loading="lazy">
+    <img src="content/2026_paper_sefno/images/fno-model.jpg" width="960" height="540" alt="SeisFNO layers for predicting floor acceleration from ground motion." data-alt-zh="SeisFNO 从地震动预测楼层加速度的网络结构。" loading="lazy">
     <svg aria-hidden="true"><use href="#expand"/></svg>
   </button>
       <div class="entry-text">
-        <div class="entry-meta"><span>SeFNO</span>Computer-Aided Civil and Infrastructure Engineering (CACAIE)<span class="year">2026</span> <a class="venue-metrics" href="https://akaturk.com/journals/18144?lang=en">2025 IF 9.2 · JCR Q1</a></div>
-        <h3><a href="work/SeFNO.html">Beyond Fixed-Grid Accuracy: Fourier Neural Operator Surrogates for Deployment-Oriented Seismic Response Assessment</a></h3>
+        <div class="entry-meta"><span>SeisFNO</span>Computer-Aided Civil and Infrastructure Engineering (CACAIE)<span class="year">2026</span> <a class="venue-metrics" href="https://akaturk.com/journals/18144?lang=en">2025 IF 9.2 · JCR Q1</a></div>
+        <h3><a href="work/SeisFNO.html">Beyond Fixed-Grid Accuracy: Fourier Neural Operator Surrogates for Deployment-Oriented Seismic Response Assessment</a></h3>
 
         <p class="authors" lang="en"><span class="author"><strong>Jun Jiang</strong></span>, <span class="author">Chao Dong</span>, <span class="author">Yixuan Ma</span>, <span class="author">Chen Xiong</span>, <span class="author">Xuguang Wang</span>, <span class="author">M. Shahria Alam</span></p>
       </div>
-      <a class="inline entry-paper" href="https://doi.org/10.1016/j.cacaie.2026.100284"><span data-zh="原文">Paper</span><svg aria-hidden="true"><use href="#out"/></svg><span class="sr-only">SeFNO</span></a>
+      <a class="inline entry-paper" href="https://doi.org/10.1016/j.cacaie.2026.100284"><span data-zh="原文">Paper</span><svg aria-hidden="true"><use href="#out"/></svg><span class="sr-only">SeisFNO</span></a>
     </li>
 <li class="work-entry collab" id="entry-seis-mllm" data-entry="seis-mllm">
 
@@ -347,9 +347,9 @@ freq = np.fft.rfftfreq
     <svg aria-hidden="true"><use href="#expand"/></svg>
   </button>
       <div class="entry-text">
-        <div class="entry-meta"><span><span data-zh="程序化城市">Procedural City</span></span> <span class="engine-label">[Blender]</span> <a class="resource-tag" href="https://github.com/HKUJasonJiang/SynUrbanSAT#2-build-a-scene">[<span data-zh="GitHub 源码">GitHub Source</span><svg aria-hidden="true"><use href="#out"/></svg>]</a><span class="year">2026</span></div>
-        <h3><a href="work/ProceduralCity.html"><span data-zh="为 SynUrbanSAT 程序化生成三维语义城市场景">Procedural 3D semantic scenes for SynUrbanSAT</span></a></h3>
-        <p class="entry-description"><span data-zh="为 SynUrbanSAT 开发的 Blender 城市场景生成工具。基于 OpenStreetMap 数据，程序化生成并控制区域内的建筑、道路与植被，为遥感和计算机视觉任务提供对齐的二维与三维监督数据。">I built SynUrbanSAT’s scene generator in Blender. It uses OpenStreetMap data to control buildings, roads and vegetation and produces aligned 2D and 3D labels for remote sensing and computer vision.</span></p>
+        <div class="entry-meta"><span><span data-zh="程序化城市">Procedural City</span></span> <span class="engine-label">[Blender]</span> <span class="engine-label">[OpenStreetMap]</span> <a class="resource-tag" href="https://github.com/HKUJasonJiang/SynUrbanSAT#2-build-a-scene">[<span data-zh="GitHub 源码">GitHub Source</span><svg aria-hidden="true"><use href="#out"/></svg>]</a><span class="year">2026</span></div>
+        <h3><a href="work/ProceduralCity.html"><span data-zh="基于 OSM 数据程序化生成三维城市场景（附带语义、高度信息）">Procedural 3D semantic scenes generation based on OSM data</span></a></h3>
+        <p class="entry-description"><span data-zh="本项目是为 SynUrbanSAT 论文开发的三维城市场景生成工具（基于 OSM 数据和 Blender），基于 OpenStreetMap 数据，程序化生成并控制区域内的建筑、道路与植被，为遥感和计算机视觉任务提供对齐的二维与三维监督数据。">I built SynUrbanSAT’s scene generator in Blender. It uses OpenStreetMap data to control buildings, roads and vegetation and produces aligned 2D and 3D labels for remote sensing and computer vision.</span></p>
 
       </div>
       <a class="inline project-out" href="https://github.com/HKUJasonJiang/SynUrbanSAT#2-build-a-scene" title="Procedural City · GitHub" aria-label="Procedural City · GitHub"><span>GitHub</span><svg aria-hidden="true"><use href="#out"/></svg></a>

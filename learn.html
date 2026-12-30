@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn | Jun Jiang (Jason)</title>
+  <meta name="description" content="Here I share slides from past talks, video tutorials and selected study notes from my larger knowledge base in Notion. I’m also releasing the accompanying code as open source.">
+  <link rel="icon" href="assets/site/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/site/fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/site/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site/site.css">
+  <link rel="stylesheet" href="assets/site/research.css">
+  <script src="assets/site/site.js" defer></script>
+  <script src="assets/site/research.js" defer></script>
+  <link rel="stylesheet" href="assets/site/learn.css">
+  <script defer src="assets/site/learn.js"></script>
+</head>
+<body class="subpage">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="scholar" viewBox="0 0 24 24"><path d="M1 9 12 3 23 9 12 15Z" fill="currentColor"/><path d="M5.5 12v5c3.8 3.1 9.2 3.1 13 0v-5M22 10v7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.1c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.96.11-.75.4-1.25.73-1.54-2.55-.29-5.24-1.27-5.24-5.68 0-1.25.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.42-2.69 5.38-5.26 5.67.42.36.78 1.06.78 2.14v3.1c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+    <symbol id="orcid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="currentColor" stroke="none"/><path stroke="white" d="M7 10v7M11 7.5h2.5a4.75 4.75 0 0 1 0 9.5H11Z"/><circle cx="7" cy="7" r="1.2" fill="white" stroke="none"/></symbol>
+    <symbol id="wechat" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M8.8 2C4.1 2 .5 5.1.5 9c0 2.2 1.2 4.1 3.1 5.4l-.9 2.8 3.2-1.7 2.4.5C7.8 11.1 12 7.7 17 8.1 16.5 4.6 13 2 8.8 2Z M16.4 9.2c4 0 7.1 2.6 7.1 5.9 0 1.8-1 3.4-2.7 4.6l.8 2.5-2.8-1.5c-5.3 1.4-9.5-1.8-9.5-5.6 0-3.3 3.2-5.9 7.1-5.9Z"/>
+      <g stroke="none" fill="white"><circle cx="6" cy="7" r="1.2"/><circle cx="11.5" cy="7" r="1.2"/><circle cx="14" cy="14" r="1"/><circle cx="19" cy="14" r="1"/></g>
+    </symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.5 20 12 6 20.5Z" fill="currentColor"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 4h5"/></symbol>
+    <symbol id="braces" viewBox="0 0 24 24"><path d="M9 3H7Q5 3 5 5v4q0 3-3 3 3 0 3 3v4q0 2 2 2h2M15 3h2q2 0 2 2v4q0 3 3 3-3 0-3 3v4q0 2-2 2h-2"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+  </svg>
+
+  <a class="skip" href="#content" data-zh="跳至主要内容">Skip to content</a>
+  <header>
+    <div class="container bar">
+      <a class="brand signature" href="index.html#about" aria-label="Jun Jiang · Home" data-label-zh="江俊 · 首页">
+        <img src="assets/site/jun-jiang.svg" width="246" height="80" alt="Jun Jiang">
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html#about" data-zh="关于我">About</a>
+        <a href="index.html#research" data-zh="学术研究">Research</a>
+        <a href="projects.html" data-zh="个人项目">Projects</a>
+        <a href="index.html#experience" data-zh="个人经历">Experience</a>
+        <a href="awards.html" data-zh="荣誉奖项">Awards</a>
+        <a aria-current="page" href="learn.html" data-zh="学习笔记">Learn</a>
+      </nav>
+      <button type="button" id="language" class="inline" lang="zh-Hans">
+        <svg aria-hidden="true"><use href="#globe"/></svg><span data-zh="English">中文</span>
+      </button>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="navigation">
+        <span class="sr-only" data-zh="导航菜单">Menu</span><span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="content"><div class="container library">
+      <div class="library-bar">
+        <h1><span data-zh="学习笔记">Learn</span></h1>
+        <p class="library-intro"><span data-zh="这里收录了我在组会和课堂上用过的幻灯片、录制的视频教程和学习笔记。更完整的个人知识库整理在 Notion 里，我会陆续在这里公开分享更多专题，并开源配套代码。">Here I share slides from past talks, video tutorials and selected study notes from my larger knowledge base in Notion. I’m also releasing the accompanying code as open source.</span></p>
+        <div class="learn-tools">
+      <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.3 15.3 6 6"/></svg><input type="search" placeholder="Search notes" aria-label="Search notes" data-label-zh="搜索笔记"></label>
+      <div role="group" aria-label="View" data-label-zh="视图">
+        <button type="button" data-view="gallery" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-zh="画廊">Gallery</span></button>
+        <button type="button" data-view="list" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg><span data-zh="列表">List</span></button>
+      </div>
+    </div>
+      </div>
+      <div class="note-grid topics"><article class="note-card topic-card" id="2027_learn_generative_models" data-topic="GenerativeModels" data-index="Generative Models 生成式模型 From the calculus of variations to flow matching, how do we learn a distribution when all we have are samples? 从变分法到流匹配，手里只有有限的样本，我们怎样才能学到它们背后的分布？  From functionals to inference 从泛函分析到变分推断 How do functions, functionals and operators differ? How do we optimize over functions? 函数、泛函和算子有什么区别？如何在函数空间中寻找最优解？ ELBO · KL · Bayes 贝叶斯 后验 Functions, functionals and operators 函数、泛函和算子 From a curve to parameters 从变分法到参数化 Bayes and the cost of inference 贝叶斯推断为什么会变难 Approximating the posterior 用变分推断近似后验 Why the ELBO works 为什么可以优化 ELBO Autoencoders and VAEs 自编码器与 VAE What does a digit lose when we compress it into two numbers? 把一个数字压缩成两个数，还能保留哪些特征？ AE · CVAE · β-VAE 潜空间 latent A two-number code 用两个数描述一个数字 Sampling a neighborhood 从一个点到一片区域 Where the condition enters CVAE 把条件加在哪里 Varying β 调整 β 的代价 Why does β affect disentanglement? 为什么调大 β 会影响解耦 From VAEs to diffusion 从 VAE 到扩散模型 Why train a network to predict noise we added ourselves? 噪声是自己加的，为什么还要训练网络去预测它？ DDPM DDIM CFG Heun 扩散 去噪 A corrupted digit 给手写数字加噪 Why predict the noise? 为什么要预测噪声？ Why use many steps? 为什么要分很多步生成 Changing the sampler 换一种采样方式 From DDPM to score matching 从 DDPM 到分数匹配 Can a deterministic path and a random walk produce the same distribution? 一条确定性轨迹和一次随机游走，能得到相同的分布吗？ SDE ODE score matching DSM 分数匹配 Reading a density field 读取概率密度的方向 From score matching to DSM 从分数匹配到去噪分数匹配 Drift and diffusion 漂移和扩散 Two ways back 两种回程 From continuous flows to flow matching 从连续归一化流到流匹配 Training uses straight lines. Why do generated samples follow curves? 训练时给的都是直线，为什么生成时粒子却沿着曲线走？ FM velocity continuity equation 速度场 连续性方程 Moving a distribution 让分布动起来 Learning the velocity 速度场从哪里来 Constructing a target 构造速度标签 Conservation of probability 概率如何守恒 Control and model comparison 条件控制与生成模型对比 What does guidance change? How do four models learn the same distribution? 条件控制改变了什么？回到同一个分布学习问题，比较四类生成模型的解法。 ControlNet guidance conditional generation 条件生成 笔画 Asking for a digit 先决定写哪个数字 Pairing the seeds 固定起点再比较 What do generative models learn? 生成模型究竟在学什么 When does a paradigm change? 什么样的创新算范式转变 The same mathematics across fields 跨学科研究中的数学同构">
+      <a class="topic-link" href="learn/GenerativeModels.html">
+        <img src="content/2027_learn_generative_models/images/generative-models.png" alt="">
+        <div class="topic-copy">
+          <span class="note-meta"><span data-zh="54 页课件">54 slides</span> <i></i> <span data-zh="6 个练习">6 notebooks</span></span>
+          <h2><span data-zh="生成式模型">Generative Models</span><span aria-hidden="true">→</span></h2>
+          <p><span data-zh="从变分法到流匹配，手里只有有限的样本，我们怎样才能学到它们背后的分布？">From the calculus of variations to flow matching, how do we learn a distribution when all we have are samples?</span></p>
+        </div>
+      </a>
+      <div class="topic-tools">
+        <div class="learn-counts"><span class="inline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><b data-stat="views">—</b><span data-zh="浏览">Views</span></span><span class="inline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><b data-stat="downloads">—</b><span data-zh="下载">Downloads</span></span></div>
+        <div class="learn-links"><a class="inline" href="https://github.com/HKUJasonJiang/Learning-Notes/releases/download/v1.0.0/Generative-Models.pptx" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>PPT<span class="sr-only"> · <span data-zh="生成式模型">Generative Models</span></span></a><a class="inline" href="https://github.com/HKUJasonJiang/Learning-Notes/releases/download/v1.0.0/Generative-Models-Code.zip" download><svg aria-hidden="true"><use href="#braces"/></svg><span data-zh="代码">Code</span><span class="sr-only"> · <span data-zh="生成式模型">Generative Models</span></span></a></div>
+      </div>
+    </article>
+<article class="note-card topic-card" id="2026_learn_ai_agents" data-topic="AIAgents" data-index="AI Agents AI 智能体 What can an agent do with a robot kit, a camera and a week to build a demo? 一盒机器人零件、一颗摄像头和一周时间，我是怎么和 AI 一起做出演示的？  From chat to action 从对话到行动 What happens between asking for the weather and getting a live reading? 问一句天气，模型怎样才能拿到实时观测？ LLM LangChain LangGraph LangSmith ReAct function calling RAG 大语言模型 工具调用 检索 A question with a missing observation 回答之前，还缺一次观测 Who takes the next step? 谁决定下一步 A chain, a graph and a trace 链、图和执行记录 Inside an agent 拆开一个智能体 Follow a bug fix through the context window, tools and execution loop. 跟着一次修复测试的过程，认识上下文、工具和执行循环。 Harness engineering skill MCP loop graph context prompt agent Codex 上下文 提示词 智能体框架 Five questions about one task 同一个任务，五个问题 What surrounds the model 模型周围有什么 Watch one test run 看一次测试怎么跑完 How to check an answer 怎样判断回答靠不靠谱 A cup blocks a drawer. A math answer is off by two. What could the agent check? 一个杯子挡住了抽屉，一道计数题差了两个数。智能体能怎样检查？ LLM reasoning MATH CSV self-verification 推理 自检 数学 角色 What makes an agent capable? 智能体的能力从哪里来 Open the drawer 把抽屉拉开 A second way to count 换一种方法验算 Which role do I need? 这次想让它扮演什么角色 Seven days with PiCrawler PiCrawler 的七天 From a box of parts to a browser dashboard with vision, voice and a digital twin. 从一盒零件到能看、能听、能动的机器人和数字孪生面板。 robot raspberry pi digital twin DeepSeek Codex 机器人 具身智能 树莓派 数字孪生 Day 1 · A box of parts 第一天 · 一盒零件 Day 2 · Ask for the map 第二天 · 先问清楚路线 Days 3 and 4 · From parts to a computer 第三、四天 · 从一桌零件到一台电脑 Day 5 · A second agent 第五天 · 让一个智能体搭好另一个 Day 6 · Give the robot a dashboard 第六天 · 把机器人接进数字孪生面板 Day 7 · The demo 第七天 · 交付演示 Who did what? 这周的代码是谁写的 Two models, one folder 两个模型，一个研究目录 Can another agent check an optimizer comparison using just the files it finds? 只看留下的文件，另一个智能体能复核这场优化器对比吗？ multi-agent GPT Claude AdamW optimizer study 科研协作 多智能体 多模型 CIFAR-10 A folder that another model can read 让另一个模型接得上手 Nine rows can hide a missing run 有九行记录，就跑齐了吗 Three things to take away 最后想带走的三件事">
+      <a class="topic-link" href="learn/AIAgents.html">
+        <img src="content/2026_learn_ai_agents/images/course.webp" alt="">
+        <div class="topic-copy">
+          <span class="note-meta"><span data-zh="23 页课件">23 slides</span> <i></i> <span data-zh="4 个练习">4 notebooks</span></span>
+          <h2><span data-zh="AI 智能体">AI Agents</span><span aria-hidden="true">→</span></h2>
+          <p><span data-zh="一盒机器人零件、一颗摄像头和一周时间，我是怎么和 AI 一起做出演示的？">What can an agent do with a robot kit, a camera and a week to build a demo?</span></p>
+        </div>
+      </a>
+      <div class="topic-tools">
+        <div class="learn-counts"><span class="inline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><b data-stat="views">—</b><span data-zh="浏览">Views</span></span><span class="inline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><b data-stat="downloads">—</b><span data-zh="下载">Downloads</span></span></div>
+        <div class="learn-links"><a class="inline" href="https://github.com/HKUJasonJiang/Learning-Notes/releases/download/v1.0.0/AI-Agents.pptx" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>PPT<span class="sr-only"> · <span data-zh="AI 智能体">AI Agents</span></span></a><a class="inline" href="https://github.com/HKUJasonJiang/Learning-Notes/releases/download/v1.0.0/AI-Agents-Code.zip" download><svg aria-hidden="true"><use href="#braces"/></svg><span data-zh="代码">Code</span><span class="sr-only"> · <span data-zh="AI 智能体">AI Agents</span></span></a></div>
+      </div>
+    </article>
+<article class="note-card topic-card" id="2025_learn_3d_reconstruction" data-topic="Reconstruction3D" data-index="3D Reconstruction 三维重建 From matching photographs to rendering new views, what do we actually recover about a scene? 从匹配照片到合成新视角，我们究竟还原了场景中的哪些信息？  From photographs to points 从照片到三维点 Which quantities can we recover from images taken at different positions? 从不同位置拍下的一组照片，能恢复哪些几何量？ LiDAR SLAM SfM MVS COLMAP camera point cloud 点云 相机 多视图立体 What are we reconstructing? 要重建的到底是什么 Sparse first, dense second 先找稀疏点，再补稠密点 Coordinates or colors? 要坐标，还是要颜色 Neural radiance fields 神经辐射场 NeRF Why can a five-dimensional query describe the color of a camera ray? 相机有六个自由度，为什么 NeRF 只用五维输入？ NeRF MLP position encoding volume rendering 位置编码 体渲染 KAN Storing one scene in a network 用一个网络记住一个场景 From a ray to a pixel 从一条射线到一个像素 Why five dimensions? 为什么输入只有五维 Driving through fog 雾里开车与体渲染 What happens to fine detail? 纹理为什么容易糊 3D Gaussian Splatting 三维高斯泼溅 3DGS How can millions of overlapping Gaussians give a real-time view? 大量重叠的高斯体如何实时画出一幅图？ 3DGS covariance rendering rasterization 球谐 协方差 渲染 光栅化 Give a point some extent 让点占据一片空间 What does one Gaussian store? 一个高斯体存了哪些参数 The connection to NeRF 和 NeRF 相通的地方 Two moving views 看两个运动镜头 A scene I tried 我的装载机实验 From SfM to VGGT 从 SfM 到 VGGT Can a pretrained transformer predict geometry across several views at once? 预训练的 Transformer 能一次预测多张照片的几何关系吗？ VGGSfM DUSt3R DINO ViT attention Transformer VGGT 视觉几何 深度 Which steps can be learned? 几何流程里哪些环节可以学习 How images exchange information 多张图像怎么交换信息 Reading the outputs 如何读懂四类输出 One image or twenty-four? 一张照片还是二十四张？ Compare the demonstrations and decide what a credible measurement requires. 对照实测示例，看看从渲染结果到可信的测量还差什么。 VGGT DPT CoTracker registers measurement 点跟踪 实验 对比 The same loader, fewer views 同一台装载机，减少输入视角 What happens inside the network? 模型里面还有哪些细节 What do I need from the scene? 我到底需要场景给我什么">
+      <a class="topic-link" href="learn/Reconstruction3D.html">
+        <img src="content/2025_learn_3d_reconstruction/images/overview.webp" alt="">
+        <div class="topic-copy">
+          <span class="note-meta"><span data-zh="41 页课件">41 slides</span> <i></i> <span data-zh="4 个练习">4 notebooks</span></span>
+          <h2><span data-zh="三维重建">3D Reconstruction</span><span aria-hidden="true">→</span></h2>
+          <p><span data-zh="从匹配照片到合成新视角，我们究竟还原了场景中的哪些信息？">From matching photographs to rendering new views, what do we actually recover about a scene?</span></p>
+        </div>
+      </a>
+      <div class="topic-tools">
+        <div class="learn-counts"><span class="inline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><b data-stat="views">—</b><span data-zh="浏览">Views</span></span><span class="inline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><b data-stat="downloads">—</b><span data-zh="下载">Downloads</span></span></div>
+        <div class="learn-links"><a class="inline" href="https://github.com/HKUJasonJiang/Learning-Notes/releases/download/v1.0.0/3D-Reconstruction.pptx" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>PPT<span class="sr-only"> · <span data-zh="三维重建">3D Reconstruction</span></span></a><a class="inline" href="https://github.com/HKUJasonJiang/Learning-Notes/releases/download/v1.0.0/3D-Reconstruction-Code.zip" download><svg aria-hidden="true"><use href="#braces"/></svg><span data-zh="代码">Code</span><span class="sr-only"> · <span data-zh="三维重建">3D Reconstruction</span></span></a></div>
+      </div>
+    </article>
+<article class="note-card topic-card" id="2024_learn_unreal_engine" data-topic="UnrealEngine" data-index="Unreal Engine 虚幻引擎 How do you turn a BIM model into a building digital twin that shows live sensor data and simulates earthquakes? 怎样把 BIM 模型做成一个能看实时监测数据、能做地震模拟的建筑数字孪生平台？ Bilibili First Blueprint in UE5 UE5 蓝图入门 Blueprint communication 蓝图通信 Smart building · BIM models 智慧楼宇 P2 · BIM 模型 Smart building · User interface 智慧楼宇 P1 · 用户界面系统 Smart building · Live sensors 智慧楼宇 P3 · 实时传感器数据 Smart building · Particle heatmap 智慧楼宇 P4 · 粒子云图 Smart building · C++ plugin walkthrough 智慧楼宇 P6 · C++ 插件开发（详细版） SmartSZU · Project demo 智慧荔园 · 项目演示 Blueprint basics 蓝图入门  UE5 UE4 Blueprints Actor 蓝图通信 SmartSZ 建筑可视化 电子沙盘 Event Graph Who receives the event? 谁会收到这条消息？ Preparing BIM models BIM 模型处理  Revit Datasmith Direct Link 元数据 模型导入 楼层剖切 SmartSZU Can I still find room 404 after import? 模型导进来，还能找到 404 吗？ Building the UI UI 系统  UMG Widget Blueprint Widget Switcher 用户界面 事件分发器 SmartCCTE One room, two ways to select it 从列表和三维场景选中同一个房间 Live sensors and SHM 传感器与结构健康监测  SmartCCTE DHT11 ESP32 温湿度 IoT 数字孪生 digital twin 实测 传感器接入 SHM structural health monitoring Seismic Digital Twin 抗震数字孪生 加速度 实时传感器数据展示 From room temperature to floor acceleration 从房间温度到楼层加速度 Niagara particles Niagara 粒子系统  SmartCCTE 粒子云图 Emitter 发射器 温度云图 heatmap particle system How do a few sensors colour an entire floor? 几个测点，怎么画出整层楼的温度云图？ C++ plugins C++ 插件开发  DLL BlueprintCallable SmartCCTE Blueprint Function Library 蓝图函数库 Can a Blueprint call a C++ function? 怎样把 C++ 函数变成蓝图节点？ Earthquake simulation 地震与物理模拟  SmartSZU 智慧荔园 UE4 地震模拟 振动 earthquake rigid body 刚体 physics simulation Chaos 楼层响应 抗震 What moves with the floor? 楼板动了，物体怎么动？">
+      <a class="topic-link" href="learn/UnrealEngine.html">
+        <img src="content/2022_project_smartccte/images/ue-ccte-2.webp" alt="">
+        <div class="topic-copy">
+          <span class="note-meta"><span data-zh="7 节">7 lessons</span> <i></i> <span data-zh="8 个视频">8 videos</span></span>
+          <h2><span data-zh="虚幻引擎">Unreal Engine</span><span aria-hidden="true">→</span></h2>
+          <p><span data-zh="怎样把 BIM 模型做成一个能看实时监测数据、能做地震模拟的建筑数字孪生平台？">How do you turn a BIM model into a building digital twin that shows live sensor data and simulates earthquakes?</span></p>
+        </div>
+      </a>
+      <div class="topic-tools">
+        <div class="learn-counts"><span class="inline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><b data-stat="views">—</b><span data-zh="浏览">Views</span></span></div>
+        <div class="learn-links"><a class="inline" href="https://www.bilibili.com/video/BV1Ua411L7dw/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#play"/></svg><span data-zh="第一讲">First video</span> · Bilibili<svg aria-hidden="true"><use href="#out"/></svg><span class="sr-only"> · <span data-zh="UE5 蓝图入门">First Blueprint in UE5</span></span></a></div>
+      </div>
+    </article></div><div class="empty-library" hidden><span data-zh="没有匹配的笔记。">No matching notes.</span> <button><span data-zh="清空搜索">Clear search</span></button></div>
+
+    </div></main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year">2026</span> <span data-zh="江俊">Jun Jiang</span></span>
+      <a class="inline" href="mailto:jasonjiang@connect.hku.hk"><svg aria-hidden="true"><use href="#mail"/></svg>jasonjiang@connect.hku.hk</a>
+      <a class="inline top" href="#content"><span data-zh="回到顶部">Back to top</span><svg aria-hidden="true"><use href="#up"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="popup" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button type="button" class="close" autofocus><svg aria-hidden="true"><use href="#close"/></svg><span class="sr-only" data-zh="关闭">Close</span></button>
+    </div>
+    <img id="preview" alt="" hidden>
+    <div id="cover-preview" hidden></div>
+    <a id="original" class="more" target="_blank" rel="noopener" data-zh="查看原图 ↗" hidden>Open full-size image ↗</a>
+    <div id="reference" hidden>
+      <pre><code></code></pre>
+      <button class="inline" id="copy-citation" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite"></span></button>
+    </div>
+  </dialog>
+</body>
+</html>
